@@ -129,5 +129,16 @@ window.SITES = [
     desc: "문화강좌 검색창",
     tags: ["문화강좌", "수강신청"],
     added: "2026-11-25"
+  },
+    {
+    url: "https://jangan-stats.netlify.app/",
+    title: "장안구민회관 통계관리",
+    category: "업무관리",
+    status: "통계",
+    audience: "내부",
+    platform: "GitHub Pages",
+    desc: "장안구민회관 통계",
+    tags: ["문화강좌", "통계"],
+    added: "2026-12-02"
   },     
 ];
