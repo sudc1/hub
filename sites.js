@@ -141,4 +141,15 @@ window.SITES = [
     tags: ["문화강좌", "통계"],
     added: "2026-12-02"
   },     
+     {
+    url: "https://sudc1.github.io/longterm/",
+    title: "장기요양신규",
+    category: "장기요양",
+    status: "운영",
+    audience: "공개",
+    platform: "GitHub Pages",
+    desc: "",
+    tags: [],
+    added: "2026-12-07"
+  },
 ];
