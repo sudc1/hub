@@ -141,6 +141,28 @@ window.SITES = [
     tags: ["문화강좌", "통계"],
     added: "2026-12-02"
   },     
+  {
+    url: "https://sudc1.github.io/hub/jangan-stats/",
+    title: "장안구민회관 통계 (단일 파일)",
+    category: "업무관리",
+    status: "운영",
+    audience: "내부",
+    platform: "GitHub Pages",
+    desc: "서버 없이 열리고, 내려받아 오프라인에서도 쓰는 통계판",
+    tags: ["통계", "장안구민회관"],
+    added: "2026-12-11"
+  },
+  {
+    url: "https://sudc1.github.io/hub/privacy-masker/",
+    title: "개인정보 가림 도구",
+    category: "업무관리",
+    status: "운영",
+    audience: "내부",
+    platform: "GitHub Pages",
+    desc: "AI에 올리기 전 주민번호·전화번호·이름·주소 가리기 (브라우저 안에서만 동작)",
+    tags: ["개인정보", "AI"],
+    added: "2026-12-11"
+  },
      {
     url: "https://sudc1.github.io/longterm/",
     title: "장기요양신규",
