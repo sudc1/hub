@@ -1,0 +1,1922 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>장안구민회관 통계</title>
+<meta name="description" content="장안구민회관 프로그램·이용·수입 현황 통계 (오프라인 단일 파일, 엑셀 갱신 지원)">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+:root {
+  --bg: #f6f5f1;
+  --panel: #ffffff;
+  --fg: #1d2433;
+  --muted: #667085;
+  --line: #e3e0d7;
+  --accent: #1f4e79;
+  --accent-soft: #e8f0f8;
+  --up: #1b7f5c;
+  --down: #c0392b;
+  --grid: #ecebe5;
+  --c1: #2f6fab;
+  --c2: #d9822b;
+  --c3: #3a9d82;
+  --c4: #8a6bbf;
+  --c5: #c4506b;
+  --prev: #b9c3d0;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Pretendard", "Malgun Gothic", "맑은 고딕", system-ui, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+.top { background: var(--panel); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+.bar { display: flex; align-items: center; gap: 14px; height: 60px; }
+.logo { height: 30px; width: auto; }
+.site { font-weight: 700; color: var(--accent); white-space: nowrap; }
+.top nav { margin-left: auto; display: flex; gap: 4px; flex-wrap: wrap; }
+.top nav a { text-decoration: none; padding: 6px 12px; border-radius: 8px; font-size: 14px; color: var(--muted); }
+.top nav a:hover { background: var(--accent-soft); color: var(--accent); }
+
+h1 { font-size: 26px; margin: 28px 0 4px; }
+h2 { font-size: 19px; margin: 36px 0 12px; }
+.lead { color: var(--muted); margin: 0 0 4px; }
+.basis { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 0; }
+.chip { font-size: 12.5px; background: var(--accent-soft); color: var(--accent); padding: 3px 10px; border-radius: 999px; }
+
+.tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 18px; }
+.tile { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 16px 12px; min-width: 0; }
+.tile .lb { font-size: 13px; color: var(--muted); }
+.tile .big { font-size: 30px; font-weight: 700; letter-spacing: -0.5px; margin: 2px 0; font-variant-numeric: tabular-nums; }
+.tile .big small { font-size: 14px; font-weight: 500; color: var(--muted); margin-left: 3px; }
+.tile .sub { font-size: 12.5px; color: var(--muted); }
+.yoy { font-size: 12.5px; font-weight: 600; }
+.yoy.up { color: var(--up); } .yoy.down { color: var(--down); } .yoy.flat { color: var(--muted); }
+.spark { display: block; width: 100%; height: 34px; margin-top: 8px; }
+
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; min-width: 0; }
+.card.wide { grid-column: 1 / -1; }
+.card h3 { margin: 0 0 2px; font-size: 15.5px; }
+.card .note { margin: 0 0 12px; font-size: 12.5px; color: var(--muted); }
+.legend { display: flex; gap: 14px; font-size: 12.5px; color: var(--muted); margin-bottom: 6px; flex-wrap: wrap; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+
+.links { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.links a { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; text-decoration: none; }
+.links a:hover { border-color: var(--accent); }
+.links b { display: block; color: var(--accent); margin-bottom: 2px; }
+.links span { font-size: 13px; color: var(--muted); }
+
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+th, td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+thead th { color: var(--muted); font-weight: 600; background: #faf9f6; }
+.tbox { overflow-x: auto; }
+.empty { background: var(--panel); border: 1px dashed var(--line); border-radius: 14px; padding: 36px; text-align: center; color: var(--muted); margin-top: 24px; }
+.cov { background: #fff7e6; border: 1px solid #f0d9a8; color: #7a5a12; border-radius: 10px; padding: 8px 12px; font-size: 13px; margin-top: 12px; }
+.foot { color: var(--muted); font-size: 12.5px; padding: 36px 20px 48px; }
+.bar-row { display: grid; grid-template-columns: 110px 1fr; align-items: center; gap: 10px; font-size: 13.5px; margin: 7px 0; }
+.bar-track { background: var(--grid); height: 26px; border-radius: 13px; position: relative; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 13px; background: var(--c1); display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; min-width: 0; }
+.bar-row .in { font-size: 15px; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; letter-spacing: -0.2px; }
+.bar-row .in.out { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--fg); }
+.bar-fill.over { background: var(--c3); }
+.bar-row .v { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+
+@media (max-width: 900px) {
+  .tiles { grid-template-columns: repeat(2, 1fr); }
+  .grid { grid-template-columns: 1fr; }
+  .links { grid-template-columns: repeat(2, 1fr); }
+  .bar { height: auto; padding: 10px 0; flex-wrap: wrap; }
+  .top nav { margin-left: 0; width: 100%; }
+}
+
+.logout { background: none; border: 0; font: inherit; font-size: 14px; color: var(--muted); padding: 6px 12px; border-radius: 8px; cursor: pointer; }
+.logout:hover { background: var(--accent-soft); color: var(--accent); }
+
+/* ---- 보고서 ---- */
+.report-bar { display: flex; gap: 14px; align-items: center; margin: 18px 0 12px; flex-wrap: wrap; }
+.btn { padding: 10px 16px; border: 0; border-radius: 8px; background: var(--accent); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.btn:hover { filter: brightness(1.1); }
+.report { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 28px 32px; margin-bottom: 28px; }
+.r-head { display: flex; align-items: center; gap: 14px; border-bottom: 2px solid var(--accent); padding-bottom: 12px; }
+.r-head img { height: 36px; width: auto; }
+.r-head h1 { margin: 0; font-size: 22px; }
+.r-meta { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+.report h2 { font-size: 16px; margin: 26px 0 10px; padding-bottom: 5px; color: var(--accent); border-bottom: 1px solid var(--line); }
+.report h3 { font-size: 13.5px; margin: 0 0 6px; }
+.report .bul { margin: 0; padding-left: 20px; }
+.report .bul li { margin: 5px 0; }
+.r-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.r-note, .r-foot { color: var(--muted); font-size: 12px; margin: 8px 0 0; }
+.r-foot { margin-top: 28px; padding-top: 10px; border-top: 1px solid var(--line); }
+.report .tbox { overflow-x: auto; }
+
+/* 용지 방향·여백은 PrintButton 이 @page 를 덮어쓴다(위쪽 여백 1cm). 아래는 기본값 */
+.print-ctl { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--panel); }
+.seg button { padding: 10px 14px; border: 0; background: transparent; font: inherit; color: var(--muted); cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button.on { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+.report svg { max-width: 100%; height: auto; }
+
+@page { size: A4 portrait; margin: 10mm; }
+@media print {
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { background: #fff; width: auto; overflow: visible; }
+  body { font-size: 11px; }
+  .top, .foot, .no-print { display: none !important; }
+  .wrap { max-width: none; width: 100%; padding: 0; margin: 0; }
+  .report { border: 0; border-radius: 0; padding: 0; margin: 0; width: 100%; overflow: visible; }
+  .report h2 { break-after: avoid; margin-top: 16px; }
+  .report h3 { break-after: avoid; }
+  .avoid, .report table, .report svg, .bar-row, .report tr { break-inside: avoid; }
+  .report .tbox { overflow: visible; max-width: 100%; }
+  /* 열이 많아도 잘리지 않도록 표를 용지 폭에 맞춰 줄이고, 첫 열(이름)은 줄바꿈 허용 */
+  .report table { width: 100%; table-layout: auto; font-size: 8.5px; }
+  .report th, .report td { padding: 2.5px 3px; white-space: nowrap; }
+  .report th:first-child, .report td:first-child { white-space: normal; word-break: keep-all; overflow-wrap: anywhere; min-width: 54px; }
+  html[data-orient="landscape"] .report table { font-size: 9.5px; }
+  html[data-orient="landscape"] .report th, html[data-orient="landscape"] .report td { padding: 3px 5px; }
+  .r-grid > * { min-width: 0; }
+  .r-head { padding-bottom: 8px; }
+  .r-head h1 { font-size: 18px; }
+  .r-note, .report .bul li { overflow-wrap: anywhere; }
+}
+
+/* ---- 모바일 ---- */
+@media (max-width: 700px) {
+  .wrap { padding: 0 12px; }
+  h1 { font-size: 22px; }
+  .report-bar { flex-direction: column; align-items: stretch; gap: 10px; }
+  .report-bar .note { font-size: 12px; line-height: 1.5; }
+  .print-ctl { flex-direction: column; align-items: stretch; }
+  .seg { width: 100%; }
+  .seg button { flex: 1; padding: 12px 10px; min-height: 44px; }
+  .btn { width: 100%; min-height: 44px; padding: 12px 16px; }
+  .r-grid { grid-template-columns: 1fr; }
+  .report { padding: 16px 14px; border-radius: 10px; }
+  .r-head { align-items: flex-start; }
+  .r-head img { height: 28px; }
+  .r-head h1 { font-size: 18px; }
+  .r-meta { font-size: 12px; }
+  .report h2 { font-size: 15px; }
+  .report .tbox { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 -14px; padding: 0 14px; }
+  .report table { font-size: 12.5px; }
+  .report th, .report td { padding: 6px 8px; }
+  .bar-row { grid-template-columns: 84px 1fr; gap: 8px; font-size: 12.5px; }
+  .tiles { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .tile .big { font-size: 24px; }
+  .links { grid-template-columns: 1fr; }
+  .top nav a { padding: 8px 10px; }
+}
+
+
+/* ---- 단일 파일(오프라인)용: 탭 화면 전환 ---- */
+html.js .screen { display: none; }
+html.js .screen.active { display: block; }
+/* 탭 이동 시 붙어 있는 머리글에 제목이 가리지 않도록 */
+.screen { scroll-margin-top: calc(var(--hdr, 72px) + 6px); }
+.top nav a.on { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.top nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.offline-note { margin: 0; }
+/* 수입 상세: 좁은 카드에서도 합계·달성률 열이 잘리지 않도록 이 표만 살짝 좁힌다 */
+#revenue .grid > .card:nth-child(2) .tbox table { font-size: 12px; }
+#revenue .grid > .card:nth-child(2) .tbox th,
+#revenue .grid > .card:nth-child(2) .tbox td { padding: 7px 4px; }
+
+/* ---- 자료 올리기 ---- */
+.up-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+.up-grid:first-of-type { margin-top: 18px; }
+.up-field { display: grid; gap: 6px; margin-bottom: 14px; }
+.up-field label { font-weight: 600; }
+.up-field input[type="file"] { padding: 8px; border: 1px solid var(--line); border-radius: 8px; width: 100%; font: inherit; background: #fff; }
+.up-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.btn.danger { background: #8f2a20; }
+.btn:disabled { opacity: .65; cursor: wait; }
+.cov.ok { background: #eaf6f0; border-color: #b9dfcd; color: #14573f; }
+.cov.bad { background: #fdecea; border-color: #f3b9b3; color: #8f2a20; }
+#store-summary p { margin: 0 0 6px; }
+.saved-note { margin: 14px 0 0; background: #fff7e6; border: 1px solid #f0d9a8; color: #7a5a12; border-radius: 10px; padding: 8px 12px; font-size: 13px; }
+.saved-note a { color: #7a5a12; font-weight: 600; }
+#upload-result div + div, #export-msg div + div { margin-top: 4px; }
+@media (max-width: 900px) {
+  .up-grid { grid-template-columns: 1fr; }
+}
+
+@media print {
+  html.js .screen { display: none; }
+  html.js .screen.active { display: block; }
+  #upload { display: none !important; }
+  .saved-note { display: none !important; }
+}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iMjE4IiBoZWlnaHQ9IjE1OSIgdmlld0JveD0iMCAwIDIxOCAxNTkiPgo8dGl0bGU+7IiY7JuQ64+E7Iuc6rO17IKsIOuhnOqzoDwvdGl0bGU+CjxpbWFnZSB3aWR0aD0iMjE4IiBoZWlnaHQ9IjE1OSIgaHJlZj0iZGF0YTppbWFnZS9wbmc7YmFzZTY0LGlWQk9SdzBLR2dvQUFBQU5TVWhFVWdBQUFOb0FBQUNmQ0FZQUFBQ2ZpTWNFQUFBQUFYTlNSMElBcnM0YzZRQUFBQVJuUVUxQkFBQ3hqd3Y4WVFVQUFBQUpjRWhaY3dBQURzTUFBQTdEQWNkdnFHUUFBR2NQU1VSQlZIaGU3WDBIbkJ6RnNUNElnNDFOa01uSkJBTVBiR01NRGpqYkJFZWUvZDV6VGdRYmpFazJ0Z0VuQlNTQlFDS0RCQ2hMU0VnaVNVSTVoOHM1NTdTWDl1NDIzRzIrelh2My9YOVYxVDB6dXhKL1N3TExZYmVrdnAzWTA5UFRYMWQxVlhYMVVjaFJqbkwwRDZlak1nL2tLRWM1ZXZjcEI3UWM1ZWdJVUE1b09jclJFYUFjMEhLVW95TkFPYURsS0VkSGdISkF5MUdPamdEbGdKYWpIQjBCeWdIdGtHZzg4OEFSb0gvR00zUDBibE1PYUFkSjQ5emdVOUx3clcyZnQ4Y3lBRUhiY2gxdDBWazVUYm1rQTJkYzMzdkFmR2lmbmlsWFlsenUxa2t1bHoyNXk3cXRpUzdLekZjZlY5Y2FaWHU3YTNQMFRpa0h0SU1sYXREalk2cGg4d0hWT0JWNCtMeHhzWnhUaDh4bWErNGx4d0Z2YkF5Tm5oaTI5NC9pemU0UXR2YUgwQmRLR0EwL0hTU1VuOHBUWjJOY2w1bXNmNjM1NkZJSXFEVHNwWnpwOStmbzNhVWMwQTZXVkJzMG02STBYbXRqdFlLUW0zSUc4NHVteHVHTnBXQWZUYUxSRzhmT2dRaGViUExqVDJYRHVMZlloVWRyUmxEdGpxcWJ6THl0M0lld25va0g2elhtTVFHbWNZVnhvejZudUxPMTJEbjZoMUVPYUlkRVk5ejhUZDVndG0wTk94TVU1cmFtTmw4TXIzY0Y4R0RwQ0w2K3hZNVBydTNCZDdZUDR0RWFEM1lPakRJM0N5Y2xkNEdabFhSK0ZnQ095eEV0WEZwSk9KYTFwTmJ5N0Y4Mms5N3VlSTdlQ2VXQWR0QWtqVE5ONU5LSDB5UkhheU1kWis2MWI0ZzRsdysvTDNiaGY3WVA0TlByK25IOVpqdHV6eC9DL0JZZmlod1JESVdUU0JFTFZCbW13OHdLRURrVEd3TmNzVEUwQlpQSTg4U3h3Um5ENm9Fb0Z2VkY4SHgzR0k5MWhqQzlMWWpwN1pJZTZRemhtZTRRNXZlRzhZbzlpbldPR0xZUFIxSHFqYUZyTklWQVFqOHZCN0ovQk9XQWRraEVZN1FVSndOc2pEK05OQUZDbkVYRU1YUUhFbmpkRnNJOVJXNWN2TG9icDc3Y2hUTmZzZUZUYS9zd3BYSUVCWTRJWWltTGdrWG5vL2U1emRPZkZGTGpZd2lueGhsY1BlRVVhZ0lKckhmRzhJeHRGUGMxQmZDREtoK3VMZkhnRS9rak9HKzNHeWRzZGVMb2pRNGN0V2tRUjIwYXduRmJIRGh6bHdzZnp4dkI5U1UrL0xRbWdMc2IvWmpSRWNCS2V4VEZuZ1RuNjBtTUljYUF6OUc3U1RtZ0hTUngwN01DUVhNWmd4R01ZVnlsM21BQ2Eyd2gvR0x2RUs1ZTI0L1RsL2Zndll1NmNOa2J2Yml0d0lXOTlqQjZBZ21FRW5KOW1yakdDZytWdjhFbXgrRk5qYUVxbU1CenRoQnVxL1hqSzhVanVHeXZFK2Z2Y3VLc0hVNmNzczJKazdZNWNQdzJCNDdiNnNLRVRRNGN0WEVJUjIxeU1PQ08yVGlFWXpjN2NOWk9ONjdNOCtENjRoRjh1OHlENzFiNDhQMXFMNzVUNmNXdGRRR3NISWlpSzN3Z1lUUkg3NFJ5UURzbzBsekdDaXpaMTR3c01UYU9vWEFDdXdkQ21GazlqTzl1SDhDSFZ2ZmcvVXM2Y2NxeUx0eXd5WTVwMVNNOEZ2UEh4a1JNMURjYjROVzd4QzNINEUrT29TV1V4TnFoS0daMWplSlg5UUY4dVhnRUYrMXg0OFJ0VGt6WU5JaWpOdzVpd3NZaEhFMXBrd01UdGpqdzNpME9YTERiaGM4VkRlTzdGUjdjVXVQRmZZMCtUR2tMWUhiWEtGN29DV05wM3loZTdnL2paWHNVUysxaHZOUWJ4ckwrQ01wOENiamphYVBRSEwwTGxBUGFRWkZGbk9OZDBrTElmbXA4SE5Ia0dMcURDYXp2SGNWdkNweTQ3RFViamxyUWhxTVdkZUhrWlozNDhvWmV6Ry94b3QwZnMrUmp5ZE95U2RsR1V1TVlqQ1ZSNEl2aCtkNVJmS2ZjaXcvdEdzYlJtNXc0YXJQRGtnaGNRM2pQcGlHOGY2c0RwKzEwNDhON1IvQ1pBamR1cWZWaVZsY1Fid3lHVWVLTm9pK1NRRUtKdkVJSFVIcGs3T2JvM2FNYzBBNldGSmNSVzVyWjQ1T1dzQ01ReDR6cUVYenVyVDZjdGJ3TDcxdlVpYU1XZE9Lb2haMzQ3czRCTE9ud3dqNmFRQ1JwMnRhTWJDM2J0RU1tZ0taZ0FqTTdnL2hXK1FndTJPM0V4RzFPSExlRlFPYms4ZFpSRzJuOFJmdERuRTdjN3NSVkJjTzR2UzZBK2IwUjFQamo2QTRuNFlpbDRJMlBJWlNrY1pmV1Fpck9lY0FDRUIwQWdEbDZ4NVFEMnNFUWN4d0ZORmFteXhqR0hrcGlXLzhvL2xMaHh1Zlc5K0hFcFYyWXNLQUR4eTNzd0VXcnV2SExQQmRXZGdVWWlNbXhUQU8yYk9udGFHb00vZUVVWGgyTTR0Nm1BRDViT0lMVGQ1QjRPTVNKdVJrblVuQTQ4SjdOVHB5OHpZa3ZsM2hZR2JLd040eGQ3amc2UjVOSVpCamI1TG0wblE0MFVlaG9VT25yY3lEN1IxQU9hQWRMRnFBbHgxTHd4VlBZMEJQQ25mbE9uUGxLSjQ1YjNNRWM3S2lGSFRqbmxTNzhkTmNneWwweDFqNGV1UDFTNnhkVHdXZ3FoZlpRSEt2dEVkeFk3c1B4MjF5WXNORWhZeTZWYUp0QnR0bUJFN2M1Y05FZUY2NHI4YklxdnptWTVER2lTVnJCSXB6WGhMU3B3SkU5ZWlNcktQY3I1THRJLytqOC83VXBhNEZHQ2dkcFlnZHFBTmFlWDl2T3RQdlZHTnpSQkRiYlEvako3a0djdnJ3VHh5N3V3TkVMTzNEVUFnSGJUM1k3c2E0N0JGOWMyY2FVdmtQblpKTGtWKzZMNCtHT1VYd3N6NE9KMjl4NHp5WW5qdDR3Z0tNMmttcWV3Q1VpSTQzSEpteDA0aXZGSGp6YUdVSnRJQTVuTE1YaUpoZk5rcXM4VkQ5TjNqSHRMWGxIbm45QWNmRkExYUxJOURqNS81SEt3SGdPalErelY1dVpuVUJUS25TeitWa2JqbXA4cWpGcDhVbzNVekpBcitzSjRXZDdITGhvZFRlT1d0Q09veGUwOCs5cHl6dHg0MVk3bHJVSDBCZEtzcUxFYUcrY3JHNVJ3SEI4REZ2ZE1UelFFc0ExaGNONDcyWlJ4Uk0zRTVBcDlmd21KNDdkNHNUNXU5MzRhWFVBODNnY2xrQ2N4RkZkNVBRTlZXSUJtdkVHR1FBeDN6MzlPSjlUWmJaZVl1U1Zscy9meVZPL3Q0WERaaU5sSjlENDYxdkZxdlJ6Yk50U0lOSG5hSXpsajQ5aFEyOFl0K2U1Y2NMaUxoeTlvSVBUaEhrZCtNRGlEbngrZlM5V2RualJIWWlaZVZvYXFkbDZBVjlpRFB0RzRyaTVMb0NMOXJwdzFLWUJIRTFwSTZuc1NjbWh0SXFiSFhqUFJnTFpNSDVjNDhmT2tRU2NXaHkxUENMdFlXcGJkdzdHVVdWU29COVNqb1NTS2ZnU1NYamlDUXpING5CSDQzRFRyMDdSR0x6eEJJS0pGQ0xKRk9Kall4alRuWWVSYzdvNGF1MlVOQWxUdDFSRSt1bXNvT3dGR3ZYMkZvNlRKajZsTlFZNVBoeE5ZVnQvQ0QvZFBjaWNhOEtpZGh5OWtMaFpCNDZaMzRtcjMrekQzOHJjNkE4bEVETkVPYXVXMGpvV0dzTkdaeFMzMXZseDlpNDMzcnZGS1dNdzRtZ2tJakxRSkwxbkM0M0pobkZQWXdqN1BIRjQ0eWtreGpMTGFtMjVrcisxTlp1dkl4MElLMTVHbzZqd0JMQjV5STFWdlVOWWFyTmpRVmMvNW5YMVlYNVhIeFowOVdHaHJROXI3RTdrdVh5bzl3WGdqTVFRVHlranUwb2FWdFlTNkdmeVh5VyttdFZwQldyMlVOWUN6ZWg1TlpleGVMZnJhM1J5UnBMWTBqZUtYMWpFUmJhVExlakFzUXU3TUhHWkRYY1h1ckIzTUN6akpmVUVFMmptY3dLSkZLcjhjZnkrT1loTDlnNHprRWcwSkhXOUtEeElYSlJFbmh3ZjNqT01PeHRDMk95S1lTU2h4RkZMMHpWMmpUS2JZcTgrUklxU2tWZ0M5VjQvOWpxSEdUeExiQU40cHEwSE01bzY4WmU2ZGp4UTI0WS8xclRnOXpWTitFTk5NMi8vc2JZWlV4cmFNYnZGaGpudHZWaldiY2Q2dXhPRmJpK2FBMEU0b2xFa2xRaXVpNlJLb0k2WlplVi9HYUp6TmxGV0FpMnRxZktHaUl1Wll3OFNreEtwY2V3YkRPTVB4UzZjc0tSTDdHT2s5SmpmaHFQbWQrRGtaVFpjczc0UHE3cUNHRTJhbGlvRGFMcjFrYmlXR2tOemtCUWZRWHl5WUVTVUhNekZaR3pHbkV4cEYybjd2RjF1L0t3NmdISmZDdDZFS0JQU1MyaDVEeVo2aHhSekRTbzdpWHErV0FJOW9TaUszRDdNNytqQlgrcGFjVnRGQTI0dXJjZE5wWFc0cWJSVy9kYmo1cko2M0Z4YWc1dEw2M2hienVsRTE5VGhqc3BHUE54a3c3THVBZXgxamFBL0hFVWdrVlNjVGhnV204WFQ4Q1IxYTQ2THM0K3lGMmpXVnFxU1pqd21NTVl4RkVuaXIyWERiQmM3aGczUnhNbGFSUUV5dngwZmZiMkhQZkRiZkhGREt1S0d4Qm1KYU1Wd0d4OUhiM2dNUy91anVHeWZFeDlncDErZEJGZ0NOTEdYVGRnd2hEdnEvU3d1K2hOalNCcmlwMG1tUHRUU2ROVno0Mk5KOUVmQ1dEL293aE50TnZ5aHRobDNWVGJndHJJRzNFSWdLNm5ETDBwcjhZc3lsUWhNSmJWOGpoSUI4UmRsZFh6T0NyWmJ5dXB4UjNrajdxMXN3bDlxVy9GVWF5OTJPb2RoRDBlUVRFa0ZjRDJhQlpJT1FybXJaYW5rbUsxQVV5S00wb1lKRkRLQk5zN093YzgxK3ZEbERmMTQ3MEpSZkdpZzBlOTVLMjI0YWM4UUdrYWlDTWIxZUNWOUxNYk5qTWRGNDNobElJYi9xZlRqK0swaUdqSW40MFQ3cHBieGxPMHUzRkRpd1NzRFlRd3JjVkc0Z2Z3ejM4TUtaUkVaU2NuaGlNWlFOT0xGeXoxMlRHdnF3RjFWalFhZ3JCenNGNlVFSkpVVXh5S0EzVnpTZ0p0S0cvRHpNZ0ViSGVkcm1Rdlc0NWFTT3R4U1VvdGZsZFhobnNvbXpHenV4TXErQVZSNWZCaU94VEtSWnRiTGZsSkQ5bEJXQWswK3ZUUk9FY2ZNMmNiNlBHbmF5T3ZqbW5YOW1MaXMweEFWZVh5MlVNRDI5YzM5ek0xR2szSy9nRURuWlQ0amtocURMVHlHMitwRE9INmJHMGNyUlFmYnhRaG9td2R4RkNVMW5lV3EvR0YyOG0wTnhRM2JrOGtOVENXT2xGamdSbzA0UHBiQ1lEU092UzR2WnJkMjQ3YUtSdHlzdUpXVmN6SDNJaEF4Mk9wNVc2ZGZsTlRocGhMaWVBcG9DbHg2bThSS0F0bk5pc3ZkWENLL2QxYzFZazVITjBwSFBQREY0MncvMUppU2VxRzZvSGZKSEF0bkIyVXAwRXd5dUlSU2hzaDJFdmxEbzdpL3hJM1RsblhoUFl1MFFWb1VJRHhPbTkrT3Y1UzdXV1FrMWIrWm9jNVJ3MkFNZmVFazV0Z2krRUtoRjhmUXVHeUxnTW9jbHlsMS9rWVhMdGp0eG0xMVB0akNZb2pXM0VIelNObTI1cSs0TUlDK2NBeGJoa2J3dDdwMi9LYThFYmNRbHpMRXdqb0doVTRNS0FVaUxTSUs5eUtPUnRlcThadTZua0ZsQVpad09ibWZydjFsU1QzdXFtekJvMDFkV04vdmdEZVdFTER4UHdVd0pkYm1nSloxcE1SSC9wRW1RYUFKeEJPWVhUZUNxOWIyNGpnQ21USkk2M1RDMGs1YzhVWVBscmY3MVp5eWpGd3R3QWlueHBBL0VzTzN5anc4RjR6SFlGb0Jvc1JHdlUzbmZsanB3NXVEVVo3a3FZdW9nYVlQbURDVGM5RlVDdlpJR0JzR1hYaWt1UXUzbFRZb29HZ3dFWmZTU1lGTGlZb0NtRnI4dXJLZXRZd1BOM2ZpNmJadXZOalJ5MnIraFp4Nk9iM1EwWU9uVzIyWTBkU0JCK3RhY1dkVmt5aE5GREJKNUx5cm9nblRHenV3WWNDQjN0R0lxbGVhTEtzN0RLUEx5Q3JLWXFBcExxWUg2ZXJ6azFHNndoM0YvKzBjRUJGeG9WYmx0K0ZvMWppMjQveFZYZmh0a1FNbHpvaUpxRXhTNE9nSkp6R3ZONFNKTzdUYVhyendEWEFwRVpKVStlUWsvRlRYS0lacHZwb2x6L1RzMHprQzJkUUdJMUZzZFRnd3Zia2RONVVwYnFRNEZqVityV0g4UlFtSmhqTCt1cm04RHIrdWFNQnZxNXJ4UUUwelpqWjNZR0YzSDdZNjNDanorTkVjR0VWbktBTGJhQmpkbEVLamFBb0VVVHJpeFpZaE41YjFET0R4Tmh2K1ZOZUNlNnViT0s5YmxTajZ5NG9HM0YvWGpCME9ONEx4Sk1iUzZ0blNTV1FSWlNYUWhDT2txOTQxUjJ2eXhuQlg0UWd1ZmEzWEFKZ0Fqb0FtL295Zlh0ZUhYZjBodUNKSmxaOXB1TTE0RU41eWhQSFRHZy9ldjgxaUk2TXhtdG9XYmVNZ1R0L3V3TGZLZld6SUp2Q2tjVW1yNktnUHFMMmhhQlM3WEc3OHVhNFp0NWNMaUdRTVJpcDZwZUFnYnNOak1SSWxTWE5ZaDlzcjYvRllheWZXMm9kUU4rSkhieWpNM2lEK1JKSTlSbWhjU1lvVmE0cWtVandlOWNlU2ZHMXZPSUpxcndldjlRL2hrV1liYmxmY2paNzV5L0phUE41cXd4Nm5CK0dVMWpydVYwTlpROWtMTkVOa05CTjVmNnp0RHVJVGEzcHgwdEpPSEQyZlZQaUtteTFzdzRRRmJUaDF1UTAvMnUxQVQxQjVnQ2pRcHNOc25BMjVwSmFmMWg3RXBYdGR6TEZNY2RFRW5kalFobkQ1WGhmbWRKTUNKR25SMnVuOE5ZdzE0c1JPUmg0ZSs5ekRlTHl0RTdlVm00MWNBMHFMaG13WFUyTGtQVlVpSHE3c0hVQ2gyNFB1VUppNURrL2pTWU53T3FVZFU4TXRtbzdqVDhUUkdRcWowTzNENjcxRG1OVnN3NzBzVXRiaHQ5WE5tTlBlaDg3Z0tFYVR5UU4zUmxsQ1dRazBvODFhT0FVMWdjcmhLS1pXRHVQRXBRS3FDYVJsSkxBcHgrRUpDMXJ4Q1Fxc1UrVmxFZE84VjN0L21BOElKbE5vQ01ieG8yby9lMzVRdUFIeXZEOTZrMHZOTFJQRDlJUk5MaHkveFltdmxYclE2RTlnbE1QTlNVWWF4RWFRT3hMQmxDYWZablhUR0doZVZ3OXVxNmpETGFXTkNrdzFpcE1wUlVVWmNiazYzRnBXajdzcm12RkVhdys3WFpFN0ZSblE2VkZ2YTl1eUhFd0RvSjZSb1BXSTQrSUxHb2luc00vcFlZK1QzMVczNEpkbGpmaERUU3MyRHJqUU54b1dwNEJNMEdZSlpUWFFqSzVaRGRnWHRIcnhsWTEydkZjNUROUGNNazdLZWZqbytSMzQwYTRock9rSklxeDZhSjJmMllBRUtQM1JGT2IxUmZDbFlxOEpMUFlFY1NtSFlURk1rOEg2OHIwZS9MRnBGTzRZT2UyS0dsekVMR3VUcEczVE5PMk14dkJxN3lBbTFiWGlWdVpZalFwY3BCRVVnL1BOU3ZGQlFMdXZ1b205T2FxOUFmamlDU1RHVXVJZ3JLdUQ2MEhzaVFaWkhxOTV0bkdJQjF6amhvY1pHMHJHeVN5U1JGdGdGTXQ3N1BoelhTdCtWZEdBQit2YWtPLzBJSmthMjgrUWtpMlV4VUNUaGtzNzVBdElIT3JCVWpmT1hHSERNV29DSnlsQ2lKT1JDRWtnby9UbnNtRzArR0xwanIwNlN3VUcybW9JSm5GemZSQVg3YUZZSCtLRkwwQlRjVCswcTlVbUI3NVI2c1dDM2doQ0ZDZWNqYnBxVEdNeHBodnlMY1o1L05UZ0QyRjZVd2Z1ckNSbGh4cURHUzVWNWphTjEvNVczOG9OdjlFZlpKRHA4VkthRWR4d2ZyYVFSdForM0QvalhGcE5VSGlIRkZyOElhenBkK0RSNWk3Y1VkR0VGZDBENkE2T21sTjdzb3l5RTJqY2JrMVFVUERRK3BFa2ZyRFRvUXpTQWpKS0V4aGs3VGhtUVFmZXY2Z1RjNXQ4ckxMUGJDeG1ZeU9ONFJqeVBYRmNVZWhWcmxhRE9IcUxDcWlqRlNCNkl1Y21jYlhLRzRselBFWCtwN1YwMXNtU3VyZ1l3MUEwaG0yT1lmeW1VaWsrOXZOSkZNNTJhM2t0N3E1dXdDdTlkclFGUW1vV3RzcElnMGZYZ3dGa3l6dGxva3VkemdSV0p2SDVNWnE3RjhYV1FUZitXTk9LeDF1NnNIM0l4U0RNUnNwYW9GbUpZaXcrVSsvQk5XLzFLWkIxR1NLak9CRjM0djFMdW5EcHF6MVkxUm5rTVVsbVMrTkQ2cGcvTVk0MWcxR090OGp4RlptTEViQUdPYkVkVGZzMmJoN0VJeDFCRG95cVhBVU56bWpoTjVhSEFGVWpBYnpRM292Ynkrdnc4N0lhL0p4ZHF4UVhJNjFpS1kzTDZuRmZkUXRXOUF5ZzJSOWl4UW5uWTB4dk1jbVVVb1dMN3ZkeWNzcElWakZTcmxTbDVsbnJrdWgvTEpWRXoyZ0l5M3NIOFVoVEYrYTI5Y0lmVDJUbW5CV1UxVURUemJoMkpJb2Y3eDdBK2F0c2hnby9QWFhpOUJVMjNMaHRnTjJ5TWh1KzBkd1VVK2dJcGZDc0xZS0oyMmxDcCtaZVZwOUdBdHdRejZnK1k2Y2JDL3JDRXFWS0FjM00zTnFZNVpkRTF2VURUanhRMjRwYnk5S0JwcldMTjVjMjRLNUtVbngwbzhFWGdEOUJqZHVhaXhaSnJZb1hzejRzaFVnblZaaE1SbWNlTkVWUzRjaGpHRTNGMFJJTVlaSE56b29ZNHF5aHBKaEZzb215Rm1qU0RNZy9jQXg3QnNQNDZKczJuTENrSTAzVEtOTmg1UGVDMWQwY083L1VGVEY1ak5IU0xBMTJmQndGSXduOHNUbUVFN2FMWHlOeHNRa2JUQU8xQnR0SjI1ejRWSUY0Z29pNG1GYkV6TmJNNm5SdklvNzV0ajdsSUV6dVU3VnBRR08zcTVJR1BOVFF5WFBId2lscTFMcDgrZ0gwQm5UY1ZFMmtnY3h5cWZXdXRITUhLcXV4VFRzYXlKTDJ1RHhZWUxPamNOakRUcy9aUmxrTU5HbG1qa2dTeTlzRE9HTkZGNDVoY2RFY283RktuNVFnQ3pwdzJldTllTExleXdadGE2dmlObWZ0NGdHc2QwVHg4Mm9mQnpVVlRxYmlNZXBJVm9xem5ibkRnZTlWK0xERFJSN3ZtWTNWOHNzNEdVY29tVUJMSUlpbjIydzhOcFA1WStSdTFZQmJTZ1JvN050WVZvTlZ2WU1ZRE1mVlJGSEtSbzM5MGtDbmt4WlRMWWYwZTFsSmorbXN0MmFRSERZeU1OamZRRGlLS3E4ZnhTTmU5bVRKTnNwcW9GR0RLSFZHOFpleUVaeXdsQ1oxYWs4UURUVHlCcEZ3QlI5ZjA0Y1Y3VUZldUVLM3NMVG1hcEg3bHZTRmNYM0pDTjVMaWhERFFHMmRQVTFqdEVGOGFLY1R2NmtQb3RCRGl3L1MvUUlDeVMvOUFaUy9OeDVIb2N2RGpydGFxeWdnVXphMHNscmNYbEdQdjlhM29jRGxOVU1xR0pMZDJ5SEVzdi8vT1dYczc1ZUZlZEQ4cCt0RTZvVzhTa1ppTWZTSEl3am1STWNzSW00b1kxamRFY1QvYkhQZ2ZZczEwRm9aYUFJdzJoZlJrZDJ1K3NKdzBRSVFCK3JVallZTVh1SGx5dnhoSEx1RnhtaldtZE9tdnlNZHUyaTNDMzlwR1VXbGp4b2UzYXVuMit6UEpXblhGWWxqZmI4VFV4bzZsTzlpdGVITXF6M3dmMWZUakdXMkFiUUh3bkxyZmdYOU8zU2c2dzUwVEpHY29yL3A0ejRwdnNFbkQ3RVEvM21VdlVBakdnZm1OdnJ4bVhYOU9IYXhPQXpMbUt4VGNUTUJIUjMvNmdZNytvTGlxaVJrRWJkVVhucG5kdWNvTHVONElOb0RSSS9MVk1UaHplUWQ0c0FsZTF5WTBVN3hHY240cmRCMEFHSUZBeG5Cd3hHODFObkgzaGJpZlU5QUk2NW1UbmY1YTBNcnlrYzg4TVN6Ynh6MHIweFpDelJwdW1PWVZER01zMTRoSTNYNlZKaWo1MU80QWdLYXhBaTVmcE1kd3hFMTNjT0NLdG15R29DQnY3YUdjT29PRnlib3FGWTY4Znd6VW9nSXAvdm9QaGNXOUk2aVkxUUI3UUE5dmpYL3Z0RUlubXZyWmJXOVRIV3BVVTdENGdWQy9vNlB0WFNpUDB4YXpPeTBWLzJyVXRZQ2pZekswVlFDdnk1d0dJb1B3MU9mWW9JUTBJaTdzWmRJWnhyUURENm1oaURzamFqWFJ3TndkMlBBTkU0YklOT3hRUlRRTmcvaHFud1gxZzJGTVJEVnE3eWsyN0EweVBnNEF5Mks1OXY2Y0Y5MUt3UHQ1NlUxaXJOUmVJRjYvTGFxQ2ZPNmVoR3dqSUgyaDI2Ty9obVVwVUFiWncrRlRuK2M0elRLbkRNVjNZcTJGMm5WdmtvTDJuSDlwbjRNUi9WWXl0S0NyZmhReCs1cERNcWNNK1VCb3NkbHB0WlJETmhYRmJoNWlkdUJxUGJNU1BjRTVDd1ZsNlEvek5IYWUzQmZWYk1FMTJFTkk0bU1vbldjVXQrQk5YYUw5MFVPWmY4eWxMVkE4OFZTS0haRWVVMXA4YzdYb2VTc05qUktFb2lIMXB3V29LVmxrNTRVM2RNUVBFQ3NSdXRxTURJbjdiSThONTdyaWFJbEpBb1dyUTQzL3VtcFBPcFpCTFJuMjd2eHUrb21EakhBdm95c0JCSFZQdmtWN25TTXNDL2tnY3FWbzM4ZVpTblFBR2NraFhVOVlYeHRpNTJCTkdGaEo0NVc0ekdEazdGaXBFVUJiVUJFUnl0cDlYVUczZE1RWUpCTjJPaTJUSW5SNjV1SmFwODQzWVY3aHZGQXl5aktTZXVvUUtIVjhOYXBOeHFETkMzR0FKckZ0MUZpZDlUaXFWWWJ6ekdqMEFZRzdWKzhIUDBUS0d1QlJoTTNuMm4wNEpyMXZUSjdlaUVwUDBpdFR4cEhLOUJFeFgvOXBnRzRvMllETm9FZ29EQkdidVBBdlFRMDlnTFJQbzFhQWFLMGord3Q0bVRQL2dkYlFyeWFqQmlUTmQ3bzc0R0J4cUtqQXBvWXFWWDBxckphUE5kbVE5bXdoMzBNdFhJbVIvOGFsTFZBNndyRThWanRNRDYxcnNjSVZhQkJaZm80S2cwa2F4MEphT2srZ3d3eGk3WlIwOVMyRU03ZTZjSXhITzViL0J6Tjhaa2tPbmJ1TGhmSDM5ODNFaldpRUp2UzN2NktFWW9LL0VKSEgzNWYwNkxjclJUUUZFZDdvYU1YMVI0L29tTWFhTmI4Y3ZUUHBDd0dXZ0tQMVk3Z1UrdUVvNG05ak1aanluYW1rdVp5QWpTeVRRbm5JYko2cW11aXpXZHRZVnlWUDhKTExXbnRveUUrMHRpTjB4Qk8yZTdBOVdVZWJHVC9TZEZZdmgzUWlBWWlNU3l4RGJKRHNSVm9XblI4c2FNUDFkNGdpNDRhYVB2bmtxTi9CbVV0MEd5QkJHYlgrdGpqZ3oxQW1LT1phNTN4ckdvQzJ5SUJJWS9Sb2lydWhVVkR3YnhNdFdUNkllSHlHVnNFVitkN2NCeU55WGdacGtGTTJFVGpOYkdmRWZobytzd0pXNXk0ZEs4Ykt3Y2l4dHhwQTJoV2RLaHRWeXlPdHdaY21NeWVJZlc0dWRnTUgwZEFlN3F0QjRYRFBrVEpXMStKalNad2MvVFBwQ3dGMmpoc2dUaG0xM2taYUFhd1ZESTBqMnJ5SjZVdmJPaEh6VENGL2paakZLWTNZeVZLWWd3djJ5UDRacGtYNzl2aU1teG5FaXRFYXh4RmRDUWducnpkeGN2akJwTmtpOHNFUlhyK3ZrUUNwY00rekdxeENiZ01rQW5RWmxIVUtaY0hVYktqNWNabi8xS1V2VUFMeGpHcnpvTlBFZEJZUktRNElVb1JvbzNYN0lZbGZvOVhyZTNCR2xzUTlwQjFuS1p6MDM5SlVFdGh1enVDWDlmNzhRRmFpM29UclVldHZQZFZLSEFSSC9XMEdSZW10b2JRTzBydVhXblpXdktVN1dncWliNVFoTWRwc3RxTEpheDNhUzJtTjNWeTRCMXk0RTNMSWtmL2RNcFNvQUcySUVVakp0R3hYMmtabFdvL3c1bFlmQjdiOExFM2VyQ2dPWUFPZitKdHhERU5pbkZVK3VPWTJoYkV4SzJrNHRlQW9oajdhc3JNWm9wWVROeU4vQitkdUwzT2o3emhHSWN5MEZ4TS85VmpOOW9qN3hOYUhtbEY3d0IrVlNIeDhYOUJjUnpWRWt2MzE3Ymc1WjRCaEJMYUxtY3RXN29XVWl0d0pGbW56N3dEc2tUSFNzdkp1dk1PSC9IdlN0a050RnFyNkNqYVJVa3FRckdPSGJLZ0hSZS8ybzJwbFI1VUQ4dXl1UUlDczFYcGZkcnRqeWF4c0c4VXAyNFQwVkdQeTB5L1J4SWpoMlNkNm8wT1hGZml3ZHp1VVFTU09nYzlYY2JNMDlwOGR6bUg4VkJqTzYvbW9tTTNFbmU3bzZLUmJXa1VJY3QwZmpiaHhIbHFMYW5XU25KU0crOFVCWHk3dGN6NnNkWjgzK0V6L2swcGE0Rkc4OHBtMTNyd2FhMTFYTlNLQ1dxaXAvZzhraXVXR1c3dW5KVTIzTHpQZ1gxREZKOVF3R0RZcWhUZU5FOElqOUVpOEZGY3RIc1l4N0g5VEllV2s2akV2SUlNaFROUTYxVmZzTnZGQVhxR09HNkl6c25DWVRMYUprV1lvcWhTZDFhUUxVMDgrRzhxbzNCemRaaGMzNFpHZjRERHZxV1hTcEVHbHRyT3ZFUWZPbnpTR2VyZHpESzg4eWY4TzFKV0ErMXhBdHJhZmhFUmFVMXFQVTJHdVppSWt4UG15N2p0NUdXZCtPdzZHOTdxOW5ORDBmb1Fnd01aQ2hKWlVMM2FsOEFQS253NGI5ZXdNbFpibklvM2lsTXhMZGRFSVE0b2RnaHh0UVova2xjTkpUS2FvcVY5YW9CNzQwbmt1N3djYW80OCtDVVNsbkMyKzJ0YThKWmRGcGlRY3BLcTM3SXVtV0pleFBBMG5PVTRYYXVEdFI0NkVQZ080NDg1cnBSdFdVMUc3eDE2N3YvK2xMVkFZL1UrYXgwRmFGcTFuN2x5ek5FcUpQaHhpOXR4NW9vT0xHNzFHckh4cFVGbUFFMkpZYmJSRkdhMmhkUVN1dHFXcG9QMG1ENlBldnZ5Zlc3TXRZWFJHclQ0VTNKZTBtaEZzcE5uMGZNN2dtRTgwOWFOMzFiVElvTnF1a3hwTGEvcU9iTzVDK1VlUDRlWEU2NnJaaFlvd0tXSmplYkRsTTcwY0dDbVNBcHBnWklXSXhXODludG05bERXQXEwbmxNVHpUWDU4YnIwQ0dzVnZKSi9ITktBUnlNalhVUnlMNmJySGFqMXdSMmtWVHNwRjk5Rm1ReEtGd0RpR1l5bHNkVVJ4WTdrSEV5aW1vMTdSVTluUWhMUHBVSFFPbkxiRGlSdkx2TmpnaUZtQ2pCS0ExUlFhby8zS3M3enhCUEpjSTNpc3BRTzNscXVWT2ltV1kxa3RMMEJJOWpaUFBHRlpYRjZBcHY4WnpkMW85WExkNFlOQU9nVmpmR2JKWHUvVGVtbWhPQ2wwRHY4cC82NlV0VUFqNC9NT2V4QTNicldMMWxFWnJJVzcwUUlYbE5SeEpVcVNHSGxIZ1JONURwcFlxYm1DcGNmV0RXdGN1QTR0Y2tGK2p4UkVsUUtsR2x4TnhYUmtoWWdLckVxenNVL2VOb3hIT2tmUkUwMGhidlQ4d3BHRVc1aEUrWTlFbzFqZE44QXVXYjhzb1lVSEd5UmdUMWs5NXJiM29ITEVpOWhZNXRRZUthOTFsVk9ER1J2WEhCNUpYVmpCYXVUS1AvNVlDa1dPS1BwcElZOHNveXdGR29VQVQ2SFNIY2IzZHNnMG1jeVVLVWJxME9EWGJlN0gzR1lmUmhPV2FMOFpyWk1ibXhMUlh1Z0o0NXJDRVJ6SFlRMHNZRk5SaWswL1NGR1kzRmp1dzFKN0JDRWpHakw5dFlaTkVGQlQzc214RktxOWZpeTAyWEZYUlROdTVRVXR4TDcyUUcwTGxuWDM4N0pPTXR0YWpac01EbWVaKzZZN0RDMVBIaUpKanVxZkFwc0pNdlVXNHlLdVAxUTVqTHloY0dZVy8vR1VsVUNqaGtEcmZCa1RQMGtzWkcyakRnVk8vbzZhazRrSXlTci8rYTI0WUxVTmR4VzY0STZrb01QdlcvcnQ5T2VNajJQZlNCejNOUVZ4RXNWNHRIcUdzR2UvQTBkVHZNY05XbEV5aExOMnVQRFRhai9hUnhPSUdDS1dBRTJncDBDalR0RjZaaFVlUHg1dXR1SHVxbVp4TXFaSm9hVjErSE45Ry9MZEhqaWpFWXhaSjVYeVQ3cjRxTWR5aDZPdTBFQXo5dFZZMHBwL0pEbUdJbWNFMzlqY2o1V2RBZlBtTEtFc0JacU1GMkxKY2R5Ujd4VE9aV2dhU1VTa0tUUEtqa2FHYkdPZHRIWWN0NmdUTjJ3YVFLTW54bHhOZW5Fcng5RlBrRDFhdmZQMWdTak8zKzNHZTdkUUhCR1pYYTFYK3RUVGFEVFFhQjIxaitZTlkzYlhLT3FET3BhSXRmR3J2S2t4ajlGeVNTbDQ0ekhVK29KNHRyMFh0NVhUQXZFU3JmalhGVTM0UzEwYjhuaU9tcmhBcDROSWM2QjNtYmhzT3V5RFBMTGRGOFd5Tmk5dTNEYUUxMjJoekR2KzR5bHJnYVlscU1ubEl6aHJoUTBUZFBnQzVYS2w0em5xWTZ3c1VWR0xQL0o2TCtZMCtkRHFpNW5hdkRTWTZYODBsaHBIclQrQlg5ZjdjT2xlV2xsR3picFdxMzZtaHpzUUwvK0oyMXo0WXFFSDgzckQ2STBtZVZGRHMrQjZROCtpRmhIU0gwL3lwTSs1SFQyNHE2b0J0NVRSS2pNTitHVlpBK1oyOUtKazJNZStrbm9WSEYwSGhxaG41UDB1a2NIVnBKeWJlb080djhTSjIvSmMyRzRuMDBOMlVmWUNUVzNNYmZUaHN4eHV6dXBNTEVzMFNYQWVVWTVRNHBWbEZuVGd0QlUyZkd2cklEYjFocERraHB1ZXVSVm90RGNjVDJLck80TC9yZlRpZlZ1ZE9JYkF4c3M0NllVdVNDa2lpaEZXLy9Qc2JDZCtYTzNGR21jRTNzU1llSHFvZ2h1NTZ4ZFIyZ3gvUEk0cWo1ZVh6S1hWTnZXWWpkYXBwZ1hnS3oxQnVLSzA1SlNzamFZN0crdHM3bmVEekd6SXBwaENPREdHeCtzOCtOWldPMlpVZVZEcHpyNVFlTmtOTkFCcnUwUDQ4ZTRoSEwvRUtqNlNxS2htV1Z2RDBQRk03SFljdTRnTTJGMTRwc0dMa1NnMVdqUGZ6TEVKRVMrem0wemg0YzRnTHM4YnhuRThaWWFBSnA0aDRxSWx5aElkbG82T25iM0xoUjlWKzNnR3RwZjlGNVdDeEFCSStydVFLcC9HYkszQk1KYlk3UGg5ZFRPdlYwMnJmZDVaMllSSkRlM1lQT2pHVUNTR3BEWmk4ODM3bDlsS2RNaHFZVE9lbTNtdlBtdFpaeTJVR09ORlJHN1pONFNyMS9SZ1JidGZSWHZPTHNwS29CazBEbFM2bzVqTXkrbWFnWGxrN2VyMFdkWWFhTVprMFBudHVHWHZFTGJiUTRpeHQ3d1N4eklhblRSUzJTN3d4UEJBU3dDbmIzZmhQVVk0T2gweTNCUWR0Vy9rc1Z1ZCtQQmVOKzVzQ0dDTEt3cFBQS1hzZHpyM1RGeklxcHUwZmx1VFA0UU5BMDdNYWUvaGxUZC9YZEhBY1I4ZmJ1ckNxbDRIU2thOEhKQ1ZKNG51QjVUMGJSNXlhYTJrUHFQRnpveDQvbFplVHZ2OW9RU2VidkRoeXh2NjhmbTNlbEhtakNBUXo1QUNzb0N5RzJoamdDT2N4TXUweU1YeWJsN2tnbzNXOHlUbXZ2WnoxRk5seE5ZbW91U0VlZTM0eEpzOStGdTVDODR3T2ZGcU9Ga2FvN242TkxmRGFHb2MrU014WEZzeWdqTzJPM0hNUmpKZXkyeHJ3NkN0dVJ2WjE3WTRjTXdXSjA3WTVzSzlqVUhXWU5JNmF1TGxud0V5M2pGaFRVVCtqclhlQUM4TVA2T3BIWCtzYnNKZGxVMGNGL0x4MW01c0dYS2pQVGlLNFZpQzE5d20wRWw4U29VdXc1OVRhUkt0NGlYalNpdUNOTmkwZGxTSTF1TXVkRVR3N2ExRCtNaHJ2ZmorOWtHdTcyeWtyQVNhYm83MG0waU5ZODlBR0I5N294Y2ZXRXBqc0JaTW1OK2lQUGpOWUQyaTNpZk9KdU0xNG5Edlg5eUphemYwWTQ5OUZPNklubXlwbGtuaWh5aU9vSjVMdTg1WWlyblQ5eW84K01BVzhSSkpOMlJMaEN5OURPL1JtNTNzV2ZLaDNXNGU0NjBjR0VWWE9QNDJVMXNVT05TZWNMY1VlNGgwaEVheDFlSEVncTQrVEd2c3dEMVZ6Yml2cGdVem1ycXdzcytCZkxjWG5hRlJqQ1pTckpFVkVKbVJtY1hBclRvVHl5T3QrbGE1MGl4U2hUdUdoNnE4T0hkbE56NjFyaCtUS2tiZ2llMC9ueThiS0d1QlpxUnhvSDRreHA3NUY2MjJLWnVaRmhlMWJZMUFwOTJ3TE1kcDNiUlYzYml2eUkyQ29RaTdGb20xeTFRMFNDTTFqNUY3bFN1V3d1TCtNTDViNGNIeFc5Tmppc2hzYkczVWx2Z2lCRGhhTU9PY1hXNTh1OXlMV1owaDVveUI1QmlQLzR4SE1SQmswcWY1am5LR2pOYjJTQmoxL2dEYjF0WVB1TENpMTQ3RjNYMTR0Yy9CWTdmeUVSK0dZM0hFakxpUWxwcFNLOTBZZGNnZGlGVk1ORjZYRlRlQlJCSXZOSHZ4eFkzOU9INXhPNzYzWXhDdmQ0VVFNbVlWWkJkbEpkQ1l0REpoSE93U3RLRFZoeTl1VUg2UGk5Umk4Y2E0akF6WTJvaXRvbVVwci83M0wrM0V4YS8yOGppa0x5UStrSnJYQ0JISUpGaU9CUkhvaWFTd3pCN0IxUVZ1VE56dTVEajlSN0dTeEJRbFpmeEdudjRxOGJZVG44Z2Z3ZTlabEV5Z0o1eENNS2tjcXBnRFNVTTJJV0lDeEFDOE9qSWNqNklsNkVmcHNCZDVUZy9LaHYxd3htS0k2cmo5cXF6OG83bWMyZ3dueHhCTVNQZ0ZmWkhlcEhBUGxjTWgzSlEzZ09PWHRlTjlpOXJ3cHhJM1dqeHhYdmd4QjdSc0kvVzlTVFBXNUluaVJ6c2R5blpHM0V0cklDa0dmNXVwNmxmS0VGNmdjTDQ0SWI5M2NSZHUzRHFJUlMxK2JvQjY3R0krSkYxYlNJazRXMzgwaFUxT1Vmc2Z2OVdGbzlVcU0rWXlUK0pCd3E1YXlvdUVBRWdMSEo2ejA0MVBGM2d3cFhXVVZ4aWxPWEI2SEdYb0I2M3RXU0ZFRzZncDBiZ3lta3d4bDZIeDNHZ3lpY1I0eWhBK3BlVEVJODFlaWNUUlVKS21BY1ZST0JMbGNXY210ZnZqdUxmSWdZKzgwWVAzTGVuQ09TdTY4RktURHhHZTJKcWRsS1ZBazZhbWUzY1dkZUlwUEZUcHdTV3Y5dUE5RnFXSDFrS3lnN0ZGWkJUZlJ6VnVtOStKODFaMjQyZTdoMURnaUdLWUFxMGFIRXcxN2dNb0ZBaHM3bGdTeSsxaC9LVEdoN04ydWZCZXNxWHBvS3ZHVkJvMWJtT1BmOWsrWnJPVGcvOThNbjhFdjZ6MTQvR3VVYXh6Uk5FUVRCZ2lwZm11aXVPb01xVDl5OUFtcHFOVGdFYktGM2RzREtYZUJGWVBSdkdrTFl3WGV5TFk2b3dobkFHMEZuOGNMelQ3Y2RXYVBweTB0QXRuckxEaEo3dUdzTU5PYTM5cmlHY2ZaVFhRZE0rdlAvMjY3bEg4WkpjRHh5L1dTaEFTSVUzWExNTytadUY2b3Vxbi9UWjgrRlViL2xicFJZa3J4ajI5Z1NzTk5sTUhhZExZT0N0SU5ycWkrTjhxRHk3YjY4Yko3TzF2anRYSTNpYWVKRHFpbGpZSmlKajV2aTBPbkwxekdQOWI2Y1BqdGhEMmpjVFFIRXlnTDVLQ001YmtXUVRrTjBsZUtxeW10MmdJdVFaTUxJSjhwUWs4dnNRWWw0dEUweHAvZ3FmdlRHa2J4ZmVxL1BocXFROVQyOExJSDBrYS9walVXWkdqOXVMMkFMNjViUkFmV05LRjl5enN3QlZ2OUdKcGU0QUQxaDZ1TCtWL0FtVXAwREpJZlhjS0UvNUNrdzhuTDlXYVJvdUQ4WDcyTkJVbGk4VkhDb1BRaXZjdWJzZlpLN3N4bzlxTFZsK0NOWm9tVjFOanRUUmxoVHlZQURBU0gwTmRJSWtudThMNFJxa1A3Mk5SVW1aaHAzRTFDdXlqNXJCcE94eVpDSTdkN01MRTdTNmN0OXVGeS9hNThhMXlEMzdYRk1DelBhTXNuallGNHZBbFVqeEdzb3FQakRQRjVlaWNNektHR2w4YzZ4MmplTm9Xd0cxMVhueTVlQVQvdFhjWW55Z1l3UTlyZkZnMUdFVlRNSWxRZ29BcmRlZUpwckRkSHNSUDlnemg1SmNKWkcyWXVLd0ROMjRiUUt1ZlJFemRyZVdBbHAxaytlWTB2aUpWUDYzdWVkckxwSUcwR3F5dEljUFRwOUhvU0ZrNmVoWVpaeWtlQ2ZYaTVINWtjRFFPSzZBOVBCUTNVWWs0RFlsb0RZRWtWdGdqdUxNaGlHdUtSbkRLRGxLVUVPY2F4QVFLNW1OWmxVYThTQ2hJcTFyQzE1Sk8zZUhrV2R0ZktobkI5NnU4SEpQa3p5MEJUR2tMWWxwN0NOUGJRcGplUG9wcG5PaFlrTS9kM3hqQ2JiVisvRitGQjE4c0dzWi83WFhoNGoxdWZLM1VpeisxQnZHR0k0cWVTQktqcEpsVVpCOU5ZVVB2S0c3ZU44aEJqS2dPYU94NnpWdDllS1RHQTA5TUJaN05yUEFzb3V3R1dyb2lrRGU2L0FuTXJQYmdVMnY3TUlISGFMU2Nrd0NPZ2NWS0VLVU0wVkd5MkFkU24yL0greFpUSSt2QjhrNC9XcnpLeTkvQzJkSm1JaHM2U2xONVFzRlVhd01Kek93WXhkZEtmYmhnendoTzJlN0U4VnUwQTdLSWphSWtJYURKakFEaGJtb0dOL3RTYWk4VGN5VWJEY2dKTkRYSHNzSU5YOHZiTGh5ejJZWGp0N2h3K25ZM0x0L3JadEF0NkEyanpaaXdLVnhKeE1VeGJPd0w0NDRDTjA1Y0ptUGFZMGdidThTR093dmR5SE5FV0JTMWN0QnNwS3dHbXZIaFdhSVIxQkZYNnd6RWNXc2UrVDhxTUNrUVRaaW54Mk02Tm44N2psNUlvcU1FV2pXY2p4ZDI0S1JsbmJqaXpXNDhYRDJDR25lY3hVTjVsand3dmVIUnZza2h4TkE4anFGb0NpV2VCSjdxQ3VQSDFUNWVUKzFZY2o1bWdJaXEzOVJTYW01SHh6VndCRHdTM2s2YkNNeTViOFFsOWRqUDRKUWNQZG1OaitkNWNGdGRBTXZzWWRRSHlTTWxpYWdPc2FBS1QzNmUyK3hoM0xUWGdkT1gyM0NNbXBsKzRwSXVmR0pOTDVhMCtSRk1wTml2a3JzV2N6aVlkWlRWUUNQaXBxTzFGbHFFUzQxaGJwTVhYOXpRaC9jdU1vT29zdmJSR0tOcEorVE1LVFVpUGhMWWFNejIyYmY2OEdEcE1QWU9qc0pwY1Q4U2ppYmdzbTZiQ0pTZFVES0Z4a0FTbTV3eHpPMFp4WU10QWZ5ZzJzZGlKVVhZK2dDTjVRemJtMWFRYUVXS3ljRzA4a1NMblZxalNUNlhGSmI4NGozRCtFS1JCeitxOHVLdkxVRXM3QXRqNTNBTTNlRWtZalN1eXhoYk5ZekVzYkRaajUvdEdWTGlvdExHenUvQWhhdTY4YmVLWVZTNkpSS1huaWxnVkhNV1V2WUNUWDF3czVGYk5HSmo0eWgxUmpDNVloaG52dHlGWTJtdUdubnU2M0ZZcG9MRThJbWtmUXJtbzBSTTVXVkMzaU8vSzNaaVMzK0lGMEFrelo3MDhYcldzeElrTmNpTXhramxNWTNIc2RRNEhCVDB4eDNGek00Z2ZsYnR3NWVLZlBqSVBnOEQ1ZnpkNUQzaXdwazdYVGhqaDVQVDZlcjNqQjBPbkw3RGhUTjJ1dGlNY01GZU55N1pPNHdyODBad1E1a0hkOVFIV0JHejNSbUZQVUpqS2xVZkJodVNtSk5rY3lTbDBkUDFQbnhsZzUzRlpOMjUwTHVTY3phdDkxM29DTU1iVTRvZjYzdGxLZEt5RjJqUzE2b21UditrY1hFekdDZUgzQlIyRG9ady9lWituUEZLRjArUEVTTzFLRDlNOWI1Mk50YWcwOEFqc0RWand2dzJ2RzlSSjg1WTBZMXZieHRrRHhKSFpJeHRhTktRTFFzT0d2RVdhVWZLcG8zSFJNUVpFdU1VOUNlRm9XZ1N0bkNDeDAxbFByRnZQZGNkeHRTMlVkelRGTVE5alg3YzIram45YlRONU1lOURYNzhwU1dFQlgxUnZPVklzTEc3SlJSRFR5VEJwb0NBMGt4YVFhK3g1bytObzNBd2lsL3RjK0RqYi9iaXhHVmRtS0E5WmFoVFdkaUtMMjJ3NDhrNlAzY29Fb0ZMVmFoSzFxQkEyVVJaQ3pUOTJjMWZFWS9raUtpOCswZmpXTmJ1eHcyYjdUaHVVUWNtR0Z4TE55NDlYck9vL2cydzBiYnlLdUhqblRqekZSdSt1cWtmMDZzODJOSS9pdDVRWEx6K2pRYXR0Wk5hWWFKbmdlbHlxcEliZGpuNVIyTW5lM1FNTGFFa0t2d0o3UFBFMlphV054TGpYL0w2SjNjdFBqWWNRNmszanM0dzJjbkV5NE04OWpWSDV5Y1p1SkRua0RHL2NqaUtoUzBCM0w3UGhZdFc5K0Q5U3l6cmZTOXN4L3VXZE9CRHE3b3dxV0lZTmJTT2dMS3YwVjlUOVNON09hQmxFZTMzcWZtQWJoRFNpNU5XTFpRY3c3VEtFVnl5dWdmSGtTSGJHSmVaWGlJR0IyTXVwdHkzbEt1V2VWeTJhZHgyMW9vdTNKcm53TXF1SU5wOGNmWWtJVHVUeEZ0VVhFNkIzeG83T0szTWl2T2xIOWNOV1RkbVN1WmNPZk9Qdms5ZHd6L3k3c3Fsa1QzNHc4a1VCc01KRkRqQ21GYnR4cGMyOU9HRUpaMmlqZFVHL0lVZE9IWnhKODViMVkwZjdwYjVlZklPaWtNckZ5NTVsaHFIWmlGbExkQ1lMR0tidFlGcWlZY2J5aGhRT3h6SFl6VmVuUE5LcDR6WEZKQ0VxN1ZpQW1rZmpkN2RZbStqeGVkNUFYcmx5cldnRGNjc2FNV3hDOXR3Nm5JYnJselRqNXYyT0xHMExTZ0dic1BoVmtSSEtadVNKdzAwV1lHa1NYTkI2M1htT1oybHNXdGRDVlNmVTl4TG55ZUg0ZHJoR0taVmtRZStIZWV0N01BSlM5dFViQlhwYU1TODBZRXpWM1RoLzdZUElvL2N6OWhteG9OUW96anlhQUdhSVUxbUdXVXgwRlFQcXh0enhreGhuZWdmMllvS0hCSGNuamVFU3d3Tm16SlVLOUZRUEVrMEI3TUFqVUdtVEFHR1VWdCt5ZFhyL0ZYZCtNYm1RZnloZUJnTFdyeThpQWJOQWhDUjBteXA2U1d5SUVlQmhFWE5ES0FaVitsM3pEak8rVmllSWM3VmNhenZDZUhKT2cvdXlIZncrbkU4RnRQdnBUMWlXTFBhemxyWjcyd2R3T0lXUDl4UjdXTjVZTUNuanppemk3SVlhRVFtc01RUFR6ZEJBWjFWZEhOSFU5amFGOEpQZHczaHRKZEZDV0I0OVJQUUZuWnlNc1pzcXJjM3ZFdjB1TTJ3eTFGSU85RmVrdTNwNUNVMlhMMm1HL2NXdWZCS1I0akQyZldGRW5CRktNS1Z6S28yQWFJQlpOM1I0cVlRSDFhdVZwYUxqTGVqSVZRa05RWmZMSW1oY0pLRG05SnM2S2NhdlBqZTlrRmN1TktHOXpEMzBockY5UFhqNlAxUFhOYU9qNzNlZzJmcnZlZ0xpc3VaZm40YVNXR01MaUliS1d1QnBodWNickJtdzVXZVZ6ZE1mWTRNenRUZ04vUUVtTE85MzRpYXBjY3FXdVd2SEpGcE8yMUd0Z2FoNVQ1OTc0SU9kc0E5WVFrdHBOR0Z5MS92eFEwYkIvQzdRamRlYlBMeHVLZC9WQlpBVEd1cEdqOThUSlhaTExabFhHUTlUcHJMY1FSU1FLTTNqblhkUVR4Y05ZSWY3UnJBMVd0N2NQN3Fia3hjMW9uamFIV2RoZVFWSXpFdFJUVFdaVzdEZXhlMzRlcDFQVmpXNWtlYkw4WUxKQXB6MVBWbkJiNXd6bkZ5YXJZb25MS0pzaFpvUkVZYnpUeWd4UjlycTFWa0gwMWdYVThRUDkvandLV3Y5YkEyMGpSaWEwMmtWdi9yZlZJZVdMZ2RjUVhseW1WeVFHWDRYdGlPOXl6cTRNWisrZXZkdUhaVFAzNjBhd2kvTDNaaFZxMEhpMXNEZUswcmlFMTlvOWd6R09HRkVkdDljWFFINDJ6ZjBvbjJLUkp6L1VnVXhjNElkZzZNWW4xdmlLTlFQZGZneGQ4cVBieU93UDl1SDhCbjF2Ymg3RmRzb3V5eGlyNEdCMU5UaFZTSFFFN1gzOWhpeDVQMVhuUUdFaHdiUklOWmEwTjFwY21XS2FKbko4eXlIR2dISktPTlpNRFFzc2xpcEQyTVgrYzdlY3pHM2lOYXhjOGNTb0JtS0VqNHVEbCtrNG1qS3RxVzlwYzBUQVRhdGN0cUZKZlpCQ2N0N2NSVmEvdnh0YzBEREQ3eUpaeFI3V0d1dDZRdGdHWHRsUHhZMnVablRyT2cyWWZaTlI0OFdPYkdiZmtPZkgvbklMN3dWaDh1WE5tTjk1Q1l5L1Bwck81ak10RlZnMHZHWkZRVzhlMDhkbUVIemxqUmhhOXN0R04rY3dCOW9aU3hzcWkxeXRMbnQ5RWgyazhYYmJPTmNrQTdLRks5TkxjU0NtWXE0NllLZDVTNXpObXY5SmdCV0EyZ2lSaHBUcmRSU29UNXB1R2JyMTlrV2NiWE1nNHl4VkpSc2xBZXh5eHN4L3VYMm5EU3NpNTg4T1V1bkw3Q3hpdVJra0xsd3RVOW5DNWEzWTBMWDZYOWJseXcwb1p6VjlyWWZrZEJYK21lRTVaMkNlZmk4VmVyekNEWElpRS8wenE3WEpWRGRRUUVzdTl1SDhEdWdRZ0dSMU5HakpTMFhpaEhCNlFjMEE2S3RDSFpOQlFUa1NHM21zQlc1OFUzdDlweDFpdGRPSVlWSWhhZ0dKeEJjU2Z0Nlc4TjBHcHdMc3YxVnJFejdaak9XeWZMTVoybndaMDBnQ1JwN1dqNnZzVTBrWm1mMmo5eFdRYyt1YllYOXhXN09PQ3NsNVlBSm53eDVZQjJNSlFEMmtFU1NVT2loN1JveWkxRzdjVnRQdnpQZGpzdVdOWEwzdXNVSTlKc3VDUUdXaHF2SHN0WnhFa0RqTmFrUVdIc3k0bzJJdklwNHppTGZucGZpNmdXQll5aCtiUUNpNTdkSmJQSTZYd2E1eEtnMFhYSEx1ckU2Y3U3T1BEcFZIWVNqaHJ2clRkeUhPM2dLQWUwZ3lScFN1bU5pclpJVFU2OU95MXNXT1FNWTNxVkYxOTRxeDhmWUM4U2k1ZS8ydGJUYm5SajFzQVE5YmtwcGtsNE84MkI2SG9yNk5TK0FTNE5abHIwM3VSS0FpZ3pUMjNyTTdpYUFTeDZsaWh2Uk14dHgzRkxPbkRtSzkzNFRiNGI2M3RHMFV0S0R6MkpsZCtkdWgwZDl6RkhmNDl5UUR0SU10WFdxbUZwVzY5aDh4V2Z3S3JoR0NzaGZwMDNoQ3ZYZE9PREx4OVk5RE5GTnF1SXAwR1JidUFXSTdjR2h4VWcxcFFlRHM4VUU5V3pXYmxpNVhiNm5Ba3lYYlpMWCt2RzkzWU84b0lVTy9vamNJUXBxS3F3Y2hHZkxVRExjYlNEb2h6UURwcW9nVms4ejQySm5QcUkyZ0hnaTZkUTRnemp6K1V1WEx1cEQrZXU3T0xwSThjU1FJajdLREFaaWhMbWJOYXhrajdYcHRacTB5QWdrRm5zZEdsaXBna3d6YzNNL0JTWW1CTUswQXdRc2hqYXluYkJNNWJiV0l0S2F2ODN1NE53aFVYaFlSVVY5UXViSFU5MmV1TWZLdVdBZHRCRWpja3lsU2Jqakd6UUZzM2JHa01va1dLYjIwNTdHRE5ydlBqcTVpR2NzYUpIS1VCTU1WSm1aMXVBeERZMytyVnlNNVB6R1Z5UXJ6TkJaWTdGT2prQUxMbEhVZDU2ekdXSW5SWWdtNXl0bGFlOTNGWG9abHRiTTYxZUU2TjVjK0xaTDRCS0o2TmJTZlBEek5IYlVRNW9CMHNzTDJsYmtCNm42S1RrUitPY0lVL3lkUC9ha1JoV2RZVXdzOXFMMi9ZNThlVU5mVGh2cGFqWmFTWjJtaGhwaUhZS0ZNcExYaHU0VFRGU2c4UzZyVGdZZTNWSWdCd3pEK0ppQXU3M0xPckV5Y3M2Y2RXYVh2eGcxeEFlS0hOalhvc1Bld2ZEN1BMRkljRlZoMkk2b3FuM05GQmxjcmNjMFA0KzVZQjJzR1EwS0FOYXhwWTE0STRoU0tVaFVacXNMMGJtZ0JpZWEvRGg1N3NIMmVYcHd0VzlPSHRGTjA1WjFvWGpGM2NxODREbVBnSVFBWm9DanZZZ1NlTktNZzZVNDhMRkNHaWlEQ0YzcWk0Slp2b3kyZHg2OGJFMyszSDk1ajVNcW5CaFMxK0lnNlBLUkZSNUwrVU5xWmlWaUlnYWV2b0tlVEUxbHk1SGY1ZHlRRHRjc3FKSmNTLzZTUnV4Nk5PcVVYTFFuZVE0ajMxb01iNFNad1R6Vy93Y1UrUjcyNGR3eFp0OW1NaktFKzBucVRtV0htc0pkNUxJeWVsaUlCdkIxVFdpT1ZUaTVQeE9EcVZ3L1dZN2ZsM2d4ck9OZm16dEQ2UEpHOGZBYUlLWDVDVVRoV0xJbVM5b2dDN3RuSHAzY2EyeUhNL1IyMUlPYUlkQW1RQXlOeXlLa2JRaGl4WWtEUXVjY1lhSUltNTErQk1vZGtSNGFzcUMxZ0Flcnh2Qlg4dGN1QzNQZ1IvdkdzSi9ieHZFdFpzR2VHYjI1OWYzNGFPdjkrSGlWNGtUZHVPaTFWMGMzNTZXUlBycXhrRmN1OUdPYjJ6cHg0OTNEdUdYZVE3OHJzU0ZxUlVqbU5Qb3hhdGRBZXdhaktEWmwyQnhWc0lNN0lldURETEx2dC9yV2d6NE9mcjdsQVBhSVpEaEVKdlJ0akxWL3RiajFxUlBwdDF1YWNINmJEQ2VSTTFJRkR2dG8reEEvRkpMQUhPYmZYaWkzb00vbGd4ekRNVmI4MXo0VmQ0Z2ZsL2l4TFJxRDU1dkN1TEZaaCtXdGZtd295K015dUVJZWtZcFZJS0pqdlJpN3cvOC9Va0xpNVo3TGNNeXNha2RURDQ1eWdIdFg1QkV4QnpqSldoSiswZE96SzVvQ281SUV2MmpTZlNHa3VnSlVrcncwcldENFNRck1keVJGSE1ydW84ODZtbmNsWVBBdndibGdKYWpIQjBCeWdFdFJ6azZBcFFEV281eWRBUW9CN1FjNWVnSVVBNW9PY3JSRWFBYzBIS1VveU5BT2FEbEtFZEhnSEpBeTFHT2pnRGxnSmFqSEIwQnlnRXRSems2QXZSUEJ4cjU0Z1dpU1hqQ0NReVBVb3FyWDBtamNUTjI0RHVoZUhJTW9WZ0sza2dDSTZNSmVNUC8vN3hwTlpWSVlnd2pScmwwMmVKY1ZuMHYrZFJTS094b2NnemgrQmpDaVZSNmlsTTZ3UEcwODVicjlIWmlqSi8vdG1HMkZkSHpZOG5NY2txaVk3NUlrczhmaUNoL2J5U1pjWi9Vdjc2UDFtVFRSTzlzcllmTTU2V2ZPOUQ1L1krRmREMm1sU3lkNkZ0RUUyT1dObUxtOS9mZWtlNmo4L1ROMDhzUTUrUG1HbTcvV0RyaVFLTzVXeExuWG9oZWVrZUhCNnRxbkZoVU5vakZaWFlzcHQvU0lTd3VkYUtzTjhpVkpBdXRpSHM4VjQzcEsydkovQUNiYXFQZkUwT1J6WWMzR3B4NHVYSUlyOWU2VU5IdjR3cFAvOG95KzhvWFM2RFJHY0x5eWlFc0todVFWRzdId2pJN1hxMTFvS0l2d0dXbkQrd0l4dEhxQ3FONklJU3FnU0NxQmdLb0d2Q2plc0NQR25zUTFYWTVYajBRUkEzLzBya0E3OWZhZzNJTkh3K2gxaDdnUk52TnpqQUdmREZ1YU5iUzZRTFQzMWh5SE4wakVheW9Hc0xDc2dFc0xodkFrbEw2SGNUeUtnYzJOZzJqeHhOUm52YVdHV1hqUUtNamhMVU5MaXlwR01TaU1ucFBCNzhqM2J1MjNvMGV6eWhHNCtaeXdDVzlmcTZIaFdYOVdGaHV4Nkp5ZVI0bG80N0s3RmhVMXEvcWlxNVYzMUxWSHoySHY2KzZyN2lINnBGaWtsaW1sdW9wRU9xSE91Sm1ad2dycTZpTWcxaFVybi90ZUxscUVCc2FSMkFiVVJHNk1xalpOWXAxalM0c0szZGdVZWtnRm5IZFVMSmpRNU1MUWJVcUtWR204L1IrN2VzZDBCRUNtbGxpYTF4RUlxckUyc0Vnbmkzb3h5OWZhOEgvTEszRGZ5K3V4WGNXMWVLN2krcXhwSHdJM1o2SU5EWkw1WE1leHB3VTA4TmNuNk4vMUFOVzI0UDhVYVpzN2NhdlgyL0ZEMWJVNDMrVzF1TUh5eHR3NTVwbVROdlJpWmNyQi9rNjZoMzExSTlJSW9WMmR4aUx5d2R4ejlwV0x0Ti9MNm5sMzl0ZWI4YlM4a0YwdU1PS0l5ZlE0aHpseHZtSDlXMjRhMjByN2w3YmhydnBkMDI3cExXdHVHc3RuYVBqTFNxMTRwNDE3YmhuVFJ2dXByU1d0dWxZSys1YzI0WnBPMng0czg3Sm5NOGs2M3VPSVprYWd5TVF4NDZPRVV6ZTFvWHZMV3ZBZHhmWDRUdUw2L0RqVnhydzRNWjJGSGY3OWdjYXhqSG9qMko3MndnZTJOaU9uNzdTaVA5ZVhDOTF2N2dPOTY1dFExRzNWem9pUlF0S0I2UWVGdGRJWFN5aGIwWDNXRk10Ymx4Y3cwbXVyY04vTDZMamRmanZKWExzUms1MXVIRnhQVjRxR1VUWFNBU0psTG1LbW54Uzgvc1M1KzN6UnJHNVpSaC8zdHpGOTMySHkxQ0RINjVvd1AwYk9sRmc4MlY4ZlhuTGZwL2NkOTliSGZqUmNucEhWZjdGMWJoL1F4dGNJUUtvcmhHOXBXai9TWG9IMkQ4NE9vSkFVNHZUWlJTVkY3eUxKekczcUIvWHphdkJhZE1LY1BLVWZUaDU4aDU4Y1BJK1ROM1doVWJIcUloNDZtWnJkVXJ1NWg3OXBaZ2QwV1FLSmIwK3pOelZnNnVlS2NmWk00cHh5dFJDbkRVOUgrYzhYSWl6WnhSaTRwUzlPR1A2UG54K2JobG03dXBHYWE4ZklWcmZTejFuT0pUQWp2WVIvR0I1UFNaT3pzUEpVL0p4OHVSOFhQbFVHWmVyeGg0dzNzM3VqV0I1K1NBdWZhd0lwL0IxQlRoNVVoNU9tVktBTTZjVjRjT1BVU3JoZE1sanhiajRzU0tWU25IeFl5V1NadEV2blN2R1JZOFY0L3I1Vlhoa2w0MDdJNk1halRxZ1B4THVqY1JpWnlpT3YyenB3Z1V6UytUNVUvSncvc3dDZkgxK0ZUWTJ1VlNqdFFZa2tHM3FJSDd6UmpPdWZMS1UzM0hpNUh4T1g1aFR5VDMrZ0Q5bWZLK0hkM1ViNWJ0NEZxVVNYUHdvbGI5TUVtL1RleFRqdzQ4VjgzdGVTcitQbHVEQ1I0dHg3c01GbURobEgwNmNUQ2tmSjA0cHhBT2JPbEUvR0VBc1NmRllUS0FaVytyaGtlUVl1cjB4M0xlK0UyZE9LOFFway9kaTR1UjlPTytSSXR3d3Z4YnJHbHhHNEFYcnRDU3FtOXFCSUc1YTNZeVBQQ0h2ZVBMa3ZUaHA4bDVjUDY4Sy9iNVJOV1hJckY2VDVOc2FSL2xuLzZzT2hvNEkwQ1RtQlBWWVJLcndhdUU4K3Y0MER0alE2TUt2WG0zQzZkT29JdWlEVTlxSEtkdHNhSFNFa2VTbFd1bWxaUkppV2w3NnhkVnlsUVJjbXp1Q0J6WjA0ckxacFRodE9vR3FBT2M5WEl3dnYxQ05ieStxeDFkZnFNRnBEOG1IUDNONkhpNmJYWXdwV3pzWmJMUXlDdVZKYTVUNW8wbmN1NjZkeTNUaXBIMDRhWEllcm55NkRBOXQ3eFNnTVNySCtJTVdkZnR3L1lJcW5EK3prTXRPbmNYNUR4ZmlpM09xOEx1MzJ2REF4ZzVPRDlMdmhuWko2dGdER3p0eC80WXUzTCt4QS9kdmJNZjlHenN4YTA4djNtcHljNCtlOXFwR0JjaDc4OXJXWXlrOFc5U1B6OHlweEtrUFNXZEY1Zmo2Z2xwc2JIS2J5MUlwUnFGcnNzY2J3Uk43ZS9EVkY2c1lZQ2ROS3NESmsvZmg4M1BLc0xISmljR0FGc25Hc0w3UnhlWDc0NlpPM0wrcEhROXViT04zdVg4VEhaUDNvSExmdjZsVDNrZTl5d01iMjNESEc2MWM3OVRwNkc5Nzh0UUNQTWhBQ3pMUXJBMVlYbGQzRGpSV0hHTXhmVzZoSFo5OXZoSm5US1BPYkIvT2ZiZ1FYMXRZaDNXTmJ1TmVNNGNVeHNmRzBPZUo0dkY5ZmZqcVM5WGNVVTZjWElDVEp1Zmp1dmsxelBHTXkvbEhoZzZ5NmczVnV4bFN6MUxsaDB4SEVHaDYycVFXQ2RKbjUyNXFjdU8yMTVweCt2UUNuS1E0QjZXcDIyeG9jb3dxcFlESnVZU3NyYzlzZkgzZUNPWVYybkhEU3pVTUVHcDBaMDB2eEhVdjFmRDQ0STA2RjU3YTE0OXJucXZrWHZZa0JrVWVybjJwQ2svczYyV2xpZlZaZjl6UUlmbW82d1JvWGFnWklJNG1uNEN1SXhINGV5L1g0NUpaeGVyYWZmam80Nlc0WlhVenRyV05vS0RiaTBKT1BwV3MrMzRVY1BLcDYzeW90QWZRTlJLV2R6ZXF6ZXpseldmTHYza2xBL2ppQzlYY2dSQkgrOURNSW54OVFRMDJOaFBRVkgxYlB3SEcwZStMWUc3UkFHNllyK3FLT1BIa1BIeCtUZ1UyTkExajBCOVRGVHNPMjBoWWxVL0txY3N1eCtTZDVKeGZ2WTkrRnkvZXFIUGlMNXU3Y040alZEZlUyUFA0T3orNHFVTUJUUVZqNVVlWlBNa29zSHBwR3VOOTVjVWFuRTZTeitROGZPaGhlc2Q2ckdzWXR0U0l2a002YzNxSEY0b0g4UFdGOUk3MFhlamVmRncvdnhwOXZxajVXSFczMFZyTlNqY3IvRERwaUFETmJMTG1LcGJwMVFlc3JuYmkreTgzTVBlaEQwQTlEdld1ZjlyWWljcStnS3kvcGErMzNtak1BamFmVldYMzQzOFgxK0xpUjR1WkE1MDhaUzh1Zjd5RXVVb2dTbU9PY1JaSGYvVmFLejcyWktrQWJVbyt6cGhXZ0I4dXIrY1BZMmo3eG9FL3J1OWdNWkI3NFNuN2NPWFRwWmk2dzhZS0RQVlcvRnMvRk1MUFZqYmo4c2RMRmNEejhjbG5LL0RYTFYzd1JrVTBraDdhU21iNTVSMTBqcVlJUkJ4THprc3pzRjVwMWkwd3YyUUFYNTVialRNSWFKUHpXYXk2ZGw0VjFqZEpieThkbTZvcC9obGpvTTBwR3NUMTgydFVoME1nTGNEbjUxWmhRNU5IQVMxRDdGZmJGSTZPdExoRGdSaHpEUnBIOVhxanpDV2N3VGhyVC9XekNLUUxTKzBzRXN2M3pjT0prL040ZkZnL0ZHQ0pRQjRnWTBrVGFPbEVRUHZ5aXpYTXRVK2FsSWZ6WnhUajYvUHE4UllCVFVrWDlKN0dTR01jK3dOdEVuWGllU3lhVTZlczN5dXRqbzNPeUt5eWQwSkhCR2hwWktsTS9RYjBRclAyOU9ES3AwcHh5dFFDSlVmbjhjZjQ4WXBHcktweElKcWdoZmgwVDVNT1dMTmhDdVYzZTNIWkV5V2NGNEdWeGdOZlcxaUQ1NHY2RUk0bitMbTJrUWdlMjkySEw3NVF5UTJNeEFsNjduWHpxcERYNVlWN05HNDA0ZnMzZEtneEdqWEV2Ymp5cVJKTTNkNk5tZ0ZhR04xOHJmckJFSDYrc2hrZmVieE1PUEtVZkZ6OWJBWCtzcVVUL2lnOU43MmMrajV6dzhLZDlVZFhFYll5engzbzQ4OHZHY1NYNTliZ2pJZWtJWjA1dlFDZmVLWVVyOVk1VllQSnlFTXBDK1lXOXVPNitkVTRhY28rZkpERXVpbDUrTUxjS214dUdzYVFuMFFyVldiK2RuSWZWYjg3Rk1mNkpoZVBiMG1aYzg4NlVRRDljVU03bnR6Ynh4cFdUZDBqVWRiNlhmeG9rV3JzbEV5Z3NYcGU1YzgvRm9uSDdHQ0FKV1VEK09xTGxUaHRXaEYvMTNPSm84MnZ3VnM4UmpNYWhMclBCTnFMeFhZV282a0RKMjVQMy9INmVaWDgvdVpyMFY5VjM2cUpHV0MzbE8xdzZNZ0RqVXNyaWY2UmJhWnpKSUk3MTdUZ25CblUyS1dSVUdXY05DV1BPY0xmdG5UQk01cGd4WW5XbnNuOXV2bFpXZ0FCemViRkpiTkorWkdQa3dsb2t3cndyVVcxZUxHNEgrR0VqQVZvYlBKc2daM0ZSUmxQRVFmTnczVXZWZkZZeXhOT0I1cUlzaUkrVW9mdzBEWWJxK1dORHpBdVFQdlpLNDM0eU93U1E3Rnc5Yk9WcktUd1I2aWowUDlVUFJqQTArVzNBa0dPbVEzTzhvNXByMnZ1a09qNHBSZXFjUHBESXJhZU9qVWZIM3FrRU1zcUJ0TVVCRllTb05seHd6d2F2MUNISXlMNzUrZFVzamh2QlpvdWk1YW1nakhTR1BzeGFXc25YMDhpOWNlZktzUG41MWJpcGxWTjJObnVNY3BJSGR0Q0F0cGpTcXdtb0UzT0U5RnhpRVJIdldLbzhlYm04eXkxOXVTK0hsdzJ1d2luUEpUUEhQR2NoNHZ3TlZLRzhCaE5yckhXRnQwMzZJL2dwYUkrZkdOK05ZT2IyOWJrZmZqTWMyVllWKzlrMFZhTHY1M0RZUjQ2eUJMaVVtdWNVMXFkSHpyOWM0Q21Ta3ppbWMwVHdjdFZRL2lHd2RieldLdDAxb3hDbkR4MUg4NllYb0R2TEs1SGFYY1FJNkVreHRpNGFjS0x0eklxb2FUSGo4OCtYNEZ6S0E4bGdwSVM1TkhkUGF6eUp5VkgrL0FvcHUvc1p1MGFBWTI0SnpWTVVvMjNPa2Rab2FJcm1NZG9TdHloajBSYXg0ZFk2NmlBcG5vL0ZoMWZhY0RsczRzNVQycTBuMlNnMmVCam9GbUxTU1VuMFVxU3ZKTlZERFpCa2ZsOWRTTTA2MUx1SWMzdE5jK1g0ZFNIOXBxZ21aU0hlU1g5U0kybkxPTmtsYys0QUcxT2tRQnRJamQra1FBK082ZVNsU2lrRE9FYTU2cVFmMHJueEg4b3p5ZnpldkRSSjByeFFlWVUrVGgvWmpHK1ByOGE2eHZkeGh1MHUwZnhRbEUvYXlPbHc1SzYvTk9tVGpRT2hYaU1wdC9kV2txVHE0blM1NjliT25EUzVEMHNYZEQzSU8zeEYrWlc0L1U2NG1qV0d0RTBoa0YvR1BNS2UvSE4rYXBUVlRvQUdrdmY5VVlUSHRnZ2lpcnFVTitzZDZQZkZ4ZmxteUY1bVJMVTRkS1JBVnI2bXh1SHlOQzdwc0hGNDRqelo1SklJZU1nVWxKODVjVnFuUDVRSG4rOFMyY1Y0eWZMRzdHMXhjTWFPS3UzUW1hK2RLREpHV0o3RlFHQ2VrNzZJQmZNTE1aUFgybGlCWVlyRk9jQk8zRTVVanRUejNqUzMvYmh2MllWNCs0MXJSZ09rb0hjelBnUEd6dVl1OUpZajBTT2p4TkhZMldJRm8ya2FkUU5oZkRUbFkyNC9QRml2cFk1MmpNa09uYkJUMlBEakk4bHpVa25pMGhwZlNlMWJhMUNOWExiendEOXlFNGJMbnEwQUIrY1RPVlU1b2dwK1poVGFFY2tubEpyQjRnd3BLdXczeC9Gbk9JK1ZnendQWk5vN0xRUG41MUx5aEEzMjlxMEVrVURMYTFBNDhCTHhRUDQvSndxbkVZU3hPUUNmT2lSRWhibk5oQ1hVWmVYOXdYdzBMWnVuRCtUdUwySTZXUmVtYnkxaysyUmNZc2RUWjVsdmk4OW53emE0VmdDZjlwRW5SNXhKT2xFUHNpS3JnSWVueHJsTWtoeW9jNkNPTnJYRjFiaFJCYi9CV2luUHBTUEN4OHJ4SWRua1ptbEVKZk1Lc0RVN1Yxb2NJeW1pYktXckRLK3hNSFRrUUVhRXhWdURNRm9FaDNERVd4dDllREpmWDM0MllvbTFoeDljR28rdi9DUGx6ZmdxYncrUEp2Zno3M2lSWThXNGZScCtXeVQrZVdyTFZoUU9vU1NuZ0Q2dlZHRVNUdVk5dkx5cVFoSW01cEhjUE9xSmx3NHM0akhITlFJcm42cW5IdXRoM2YyNExmck9uRHA3R0tjTmkyZno1LytVQUYrdHJJUnEyc2NpTVJNTVliKzBwakQ2SVZKNjBnY2JidE5BWTJ1a2tZaXlwQW1Wcnh3cHpGSkswUDBHQzI5Tm96UGxjYVNMYUsxaFd1bFgwSC9CRzYweFd1MFJWTTgzamx0bXBoR2RHT2lja3piMGMyaVd6S2x3N3VhRFVVNEdnR3R5dENxVXNmMHVia1Z3dEZJZE5SQVl6RXVZN3cyVG9ic1FYenBCZW9ZeFFaMy9zUEZMTTZ0Ynh4bUVZeThWMnJzSVN3dGQrQVA2enQ1UEhmdk9ockx0V0Z6OHpCTEdRUWtzMVRtbG40SUtWWmFYU0g4NXMxV1ExRTJrWUEyYVM4bVR0ckxZM3h2T0NuREMrTSsrUzZEZ1JoZUtyYmpHd3VzbXRWOG5QZHdJV3RieFlndGljWnlOSlRoMVV6VHE4cFNua09uZnlqUXFLQWtIZzRHNG1oemo2TFZGVUJlbDRkbDlWdGViY0dWVDViaHRDa0ZPSGQ2TWY1cmRnbSt2N3dlYStwZHJISWxrWktBK04ybGRjeml5YjVHUGRkbm42dkVwQzAydkZydFlJK0hKdWNvK253UmVDTnh0U0NETkx6UldBcnppd2ZZeStHeXg0dHgzdlFDbkRXMUFPZk5LTUtIWmhUam5PbUZPR1hxUHB3OUl4K1hQVjZDTDcxWXpTNURwSVdUc2FBV1c4WncvNFoyMVhpcEp5N0FKNTR1dDNBMGZpSmYxekFreXBETGxUSms0cVFDZklyR21Gc0phS1lyazFFLytrL2FCNVZubW8wNlE2Uk11MG1JR21HYmN4Uy9lcjFaOWRpaUJEcHBFalg4ZmJqOTlSWnNiL01nRXRmaXFIbXZWb2JjUUdJVmNXd1cvMGk5VDZMak1Hc0xmWkU0RysrSFF6RzRSNk9zS0hMemZvSzNuODd2NDNFWmQxcWtjcDlSaEsrK1ZJc1ZWVTQ0QTNIMGVLSW83d3RpUjd1WEhRQzJ0dzlqVjhjd2lydjk2QnlPaVA5aEtNNUE0ZkZSbXRKR3lrdnViaHVhaDltamh6b0NmamNHbW96M0h0aEFab0lRKzV6S0hmUlhPRGkxdjVlS0IvSE4rYlY4ejBRV0hmZmg0MCtXc3RKR1hNTElQWXZhbEo5ZC9yVC9wUlpkM3lrZEZ0Q01UMldJRTFvemxsNG82c2tjd1FRZTN0V0xhMStxd2VmbVZPSlR6NVRqWTArVTRzSkhDM0RHdER3ZXJKTWhrY1pQNUVaREwwbXFmTzFEU1BhblNkdTZXSHQyN294Q25QVlFBZjVyVmhHdWZMSUVuMzZtSEo5OXJvb055bTgydUxpU3BWaXlDa3EvUDRadGJSNzhiVXNudmpHL2h0WDlwQlltYlNSeHNITm5GT0M2ZVpWNGNITTd0clVObzljYllUV3pkT0F5aHFLOGFJekdIL1Z2d2kxWXZiKzlROW5SQ0pUQ0tUVFFMbnU4ekZCaGYvS1pNdngxY3p0OEJ0QW9jNnZNbnprV283K2FXNm54bTc1V1gyK0ljbkw5VUNDQ2x5dnMrT2JDR2hiN1JNU1Z4a2lOOEl0eksvSEl6aDc0STFJR2FVQlNtbjVmVEpRaEpEb1NTRWxad0o0aHBONGZ4czcyRWZhNklIOUk4VjIwczVyZTZ2LzV5OWVhMkY1SVhqRFVnTWtCNE9OUGwrRytkUjFZWERxSUJhVjJ2RkRjaitjSysvRjhZUytlTCt6RG5NSit0dC9OcDd6WWI5TE85azN5Zll3cWhaWHh5Z0NiRFdidTdzV1hYNmhpRGphUnhHTWVwNG00K3YxbERWaFJPY2hlTk5aT2tuSWdqdlppRVVsSXd0RzRRNW04RjE5NW9SSjFnNkYwSitmWTMzZHlQaHc2VEtDcC9sV0xFOHBSMk9oMUZaR2RoVVFtRXNkdWZiV1pYWFBJVStNenoxWGcyNHVxMldlUS9QbFdWRG1ZTzVBM3RiVk5VVzdrV2xUYTUrZVAvSmZObmZqNUswMzQ1b0lhWFBOY0JidFcwVUI0MXQ1ZTdPbjA4TGhyV2NVUWUxU1FLRUV1UTMvYzJNSCtrMWM5WGNiS0Vlbk5TTGJQeDVuVEN2RHhKOHRZWkNCUGh1azd1dkhZbmg1T3MvWjBZMW5GQURxR3c3ampqWlkwMFpFMGExUEpNMFFackxXb3A5WDdJanFLR0hiUm84WDQycndhVE45QmVVcTVLRy81N2NWamZFd25lclljNCtPN3U3R2szSTQyZDVoRmJrR0g5Tks2emtuelI1ejlWNnViOExFbnlsVERrekhNU2NyNGZPSE1Zdng0ZVNNcSt2d1pTaGt4V05NWTducWxkZFR2U0ozaWhtWTMremVTL2ZIL2xwcmlsZW12S050WFAxUE8yai95dnFGN1Q1MUtodVJpZlA2NVN2WlpsZXZKdDVGOEkydllUNUdQTDZKOThvRWsvOG9hL09iMVZzd3JIbUx1YjlWdWtxMXVWOGNJdnJ1MG5sMjhSTHJZeCtZSUdUc1g0SW9ueTNEWG1sYTBPRU9tL1U2OXBRQk4xUHZ5ZnFLVnBYY202ZWxJMExzRU5BR1k3b2ZsR3QwbnBlQU1rbU9uR3o5ZDJjQ0FJdytCZVNWMjVIZjUySmZPcW5qZ2U2MDlrdEh6ZzUxOGFldzF0MkFBZjkxaXcrODNkT0NoblQzc0xVOGU2cy9tazdxZWVpMVRRMmhvQ3kzakQrbTF0UWloM1k2VWhsSmZNemtQWDNteEVsdGJoM25zSnVZR01hUi8vRWtTSGZVWXpYaFp0RHJEN0x6NitlY3JjTzZNZkp6OWNDSE9tVkdFYzBoVW5WR0NNNllWY2lNVWM0TGtkK0xrQXB6MlVDR0xzdWVRZUR1akNHZk5LTVpaMDR0eDluUWFRMVJqYTlzSUhNR1lraHFJeTVLM2U1SnRndVRIOTF5K0hSK2JYWWJUcDFMK2hleHFkdUdqcGZqUXpCSWUrOUo3WGZWMEJaN042MFZsdng4QkZzK280R1N3RHB0QVk2Mmp2T1BuNWxaaVk0dWJ4OHNFMGs4OVhjcitrQ1R1MCs4VlQ1WGlZMCtXY1VkMXhWUGwrTmhUNWZqSUUyVThCQ0QveGtzZks4VWxqOUp2RWRzVlAvWkVPZGViNUZHS1R6eFp5dmQrL0tseTdyaG8vN3VMNmpCclZ4K1AyZWo3aytZdkdFbWhsSHhXZDl0dy9xTkZYRFo2UjFKaVhmaG9FWHYyeUR1U0thZ2N5NnVHZUpqQ0lxUmkyd3kwNGdGOFkwR3RnSFNTZkdOeXdmcVhCcG9WUnZzZnoxQ0hraDllYW94Rkp4cDNrYnh1OThmWTJFbHNPcEZVdWFqdWkvbWlvUWhJSjZvOHlzY1ZpbUhBSCtIZW1EUks1TjB1UUJOL05nR1phQnYxdHU3bHhkbFhORmJpQ1NISHJQWTc3UXYzcFJlckZOQ2ExTmlGVk9ha0RNa0FHaE41U2NTUlovUGh3VTFkdUg1ZUxYdGJYRGV2R3RkeXFzT25uaTFuN1JacHlnenVNU1dmZStQclhxcVdORStsbDJwdzdid2EvUHFOVmhhblJ0aUFyajBteGhHS0o5SG84T052V3pwdzlkTmw3UHRIK1g3NHNVTDhjSGtEN2xyVGhwK3ZiTUpaTStTZFNBMys2V2RMMlhpK3U5TXJZdmI0T0N1VjVoWU80UHA1NUJraTRLYzZvVEVhYVIzM2RYbXdyWFVZcjlVNnNhcDZDS3VxQjdHU2Z5V3RyblpnWlkwVFN5c2RQQU5qK3ZadVBMaXhVM3dmTjdWajZyWk92RkJzNTZsSnEraGF2cytCVmRVdVRxL1VPUEZLclpQem9ERmhWYitmSGNLcGRkR1liWGU3RDM5WTM0NVBQRjJLVXgrUzczbkpyQkxjdGFZWmQ3elJqQnNYMWVCTTVmZDQxb3dDWFBOOEZaN002MFdyTzhTYVRQb3VCRFFxdzljWGFGdWhmTWNiNXRYdyt4K2dJYi9yOUk2QXRoL1lyQjRNNWlVWlpCN1Vvb0ZjTDhuS0xUUHZsYWZwNXlvd0trQ1RTRVE5MzlLS1FUekdvcG5OSXFKMTQzdkw2bkhwTE9YWlBqbVBHK1pIbnl6QmJhKzNHR0liZ2VlMzY5cnd2MHNiY09PU092enE5UlkyOW41M1NiMXdScVVvK0FTTGpsYWdTWmxvYkVsS2dueWJINnVxcVdGU3czTGdGZjUxWWRLV0xueHJZVFZPblNZTlJvdDVwRW1qNjNTU2h1amtPWHBiV2tkZzk4VjRvbXF2SjhJS2dXVVZEank1cnhmM3ZkV0t6ODhweDJrUHliamo4aWRLOE5PVlRUelhiaytIbC9QNnYyVjF1SFIyRVNheVRUSWZuNXRUd2UvOFhFRS92OXZDMGdGTTJkYkZobTdtWmdiUXFyQysyWVUyZHdpT1lKUjdmbkpYb2tUR2ZoclBraDltbFQzQXo1bXkzY1lLTGhvcmtRTHEyMHZxdVE3cCtiZSsxb1JwTzIxWVZldGdteGwxdUwzZUdQcThNZlQ2b3VqMVJkRHJpNkYrY0pUTFRhQmVYRDZFMlh2N1dOUDg2V2NyY0JwcE5LZmtzWHNiZFh5YlcxdzhmaVRSOXNaRnRXd0lKMU1RK1VCK2JYNE4yOFdlTGV6anNTVk5kWHBrZHc5N3YyaXhrZXJkQU5vUm9NTUVtcVowYlZqYXBFNDFqNGdHMitRRFo2YXdTdUlYSjRuMnFmSnBXejZpOVI0NUhsUEg1WnkrbDMzc1BGRjJzeUh0V0N3bGhsbFowMHVMbmVUMTNZOHZ6aVZiajNBbThtd241Y0dXMW1GRFRDVXVTKzVYazdkMjhmUU5TalNmaTNwM2FvQW5zUGhJbmlFRXRHNmVuSG1nZWpCSWViSndqWXdETzlwRzJFWHB6QmswUlVTTm9TYnQ0OFp1ZENHYW0xdnlvZDFBSklHeUhqL1B2U0puNlE4L1NwMEdOU3p4L3JqODhTTDhZblV6bGxVNldWSWdJckY4VWNrZ2ZyS2lIcGMvVVl6elpoWnpneVUxL0gvTkxtV0hZd0xCYjk5cVlRQXlWMWRBKzl5Y0tyelY0c0pBSU1JbDAyOG9OUVZlUUlPVVZUdmFoOW1zUUdQbVV4NHFaREdPWEwvT2Y3UVVaODhvRXU4Y21nM3dRZ1grdEtXVEo0K1MrY1djMld6MnFMYmhLRjZyY2VQbTFjMDg5djd3TEJGOUNUeGtCeVhPZi9QcUZpeXBjUEFjUUNvTktieWVMK2czT2xLYUxVRytucVRzdW5oMkNhNWZVTTNLbWo5djdzUzE1TDJ2aGhLVVNGd21xU2o5by8xajZCMENMWjAwcjVHUEFwNGgvUHNOWGJpTEpqU3FkQy9aVUdpUzQ1dXlmL2M2bWhEWndnTlptZnpZSVJNbTE3YkllWjRvMllaNzFuVGdyalh0UEttU0ptS0tYMTBiaTBpVXlNdWZES1FFUW1ud0psZWtuN2xGZG56eGhTcWNPbFY2TS9wdzMxcFloNjB0STBZOWt6L2VrckpCZk9McE1wbHJOYXNVbDh3cXhObWt0aVpSYzZwb3VvaWpQYlMxMi9BTTJmOHpHYkF6RzVJQzJqMXIyM0QydzJTY0Yxc081VWZhTytibXhuclIrbTVwMW5TTXZGbjZ2Ukc4VWpISUhPTVVkaHpPNDhiM2c1Y2I4T2p1YmhielJzSms1aEJPSDArbXVQUEk3L2JoMmNKKy9HaEZnM2h3cUhIT3phODI0N25pZnVudDU5SDRoVVJtY1IwanJTTnh0QUUxVFVhOFFlaVBHSEpkb1FRMnQ0eXdvb004WVVoOG0waEtrSmxGdU9iNVNuYllKbHZheFkrVzRMUXArVGhyV2dFKzltUUpxK2RwNmcrSisrUGF4VVJWRlhtSE5EaENQTTNtczNNSXVDTDJrOUgvVjYrMnNtYXlyTi9QMmtFOUVaaTB4RFNVMk5UaTVqbUNQM3E1RVZjOFhvWlRKcE50TkI4M3JXNWtMZWRqdTIxc2x5V3VxSjBZZUl6bS9UY0FXbWJ4cE03TVJsYmM0MlBGd0JWUGlROGNweWRwVUZ3aHYzeXNGRmZvZ1RHZm84RTFEYlpwZ0Z6TzNJT3V1L0tKY2x6eEpBMjY2WHdKSDlPRGNEcis3WVgxZUM3UGptYkhxQW4yREtCOVlXNGxQamhWZkNndm1GbkVITTBLTk9JQTVKejZvK1htak9IdkxLN0ZSMmVWNG9PVFNLd1NUUmQ3aG1nWExIbHpzdzRNbUZuQklsczBtNWs4VDBoQlloMFQwZ3h3dVV4Zm0zbXY1RWEyUVhJUG85bmRrN2ZaR0Z6elMrenM2a1Jsb1hHY0lYNGJtbURBRTA3eVZDTWFjNUUvSkUyR25iVFpoamZyWGRobjgrS1pnajQxVFVhNEdYVXFYM2hleG1neUgwMlZ4d0kwY2pqNHpabzJYRWdUWGFmbXNmaDZ5V01sUE85c2FjVVF0cmQ2V0p0TTQ3Vkx5YXhDVGdNUDVmSEVWK29ZQ2FUMFB1WTd5MU04cEdIczlPQ1ovRDc4ZVZNSEh0MXQ0L3JaMXVwaFA4UUFUY3pWZCtpaGd4cUhsZmY1dWJOZFVHekhvenU3TVhtTGpVMEdCVFl2bnN2dndUZDRqS2ExeHpSTnB2WmZYQm1pM2k5Tm9hOTZQS3NTbzZ6WGg2Ky9WSUhQUGwrT2ErYVU0eHIrcmNRMWM2cnd1ZWZsT0tmbktyaG5KamVzaVZQMmlFdlU1SHh1M0I5NXZJVEZtczgvUjlmVHZaVzRabTRaOTVvMDhQM00zRXA4ZGs0VnZyK3NDUzhVRHZLTVliRkFTY25JSmtMcVloSWRDVmlYektaWnpzWDQ1TE5sK05HS2V1enE4RWpaQVRaRk5EcUNlSmxqYUVnY0RZcDNjZVBDZW55UURNQnFhZ2QxQkZOM1dOVDdoaTNNSW1LcEJxK0p0Z2hveExsSncyaE1mcHljTDBETElPTk9Nd3VEZ3BFa1BLTWtmaW5WaUdyOGtreUZrb0RPYkpBNksrSUM3a0NjUFd2c1pMQm16eEJwaEZwMVRtTS9LOUNFeEQ1SlF3THlFNlVwTHhOSlFhRW1tVkk5YldxU2pvc2VTYlpRTXMyUU9lYUNSMGlySzdZOU1rT1E3Wk5NTjFJcTlWZmpoZ3pVb1RqczNpaDdzMGk3TXFwWWxVVDlWV1lsazJoN2pCVWhybUFDb3pFeVdKTm5TRCtMeXRLWlVGa0tjTU84V25QaTV6K1lEZ3RvWnRXSU15eHZaMVFFL1k3R2ttaDNoOWkyUVFBZ0Z4b0tsa0lpWmF0amxIdG5UcTVSTENnYnhFOWVhY1FaTEM2b05Ia2ZadTN0UVlzcnhQZlNkUzJVbk9xWGs1enJHZzdERll5cjJjampTaXloY0FSeDdHd2RZYVBzcEswMlk0WXppUm5QRi9XajBVa2NVTW9ya2E5U2xvaEpraWltQjA5VVZHRDd1REpZVTRBZFhSLzZBMXRCcHoxR05ESFExcmJnN0JsaTJHVU4yS1E4bmo0aW1TaXhrVnVWMlkzcDhxbFd5T1VrVVZLTG1mdVI1WFBJUHRXSkpRZ05hNEpKeFU5MnRCZzdGWk9HVkh1MTB6Ui9FMmhtS0FNaWlsclZNRFRLbkl0TUZjSWQ5dUxxWjBveE4zOEFMWTZ3UElQRlRabUUrMXgrUDQrSFJBTk1JbDBlYXdzN1BHSEVPU2lQNnFRdHp5SFZ2amdQcUtPU29VVzgxaVRIQktYR0VSNERrbGNTL1ZKbm9kWDdCRFF5cVZCWnlCdUd2SW9PV0lmdk1oMFcwSVFzamNIazRPWTV0Wi9lcTVzOXZuR1R1bzdVNkw5NXM0VW5YNXJzUFkvVnduS0g1UUg4by9mTnBNc2l1NUkvZVFxUWRuRDJubDZlMjBiakd6S1cvbVJGQTN1RVVJOXI5cVE2My9RR1RQNXZScUNaak9BOE5NRnhUYjFvR0xXbVVXc2JWMVlQV280N2Vib1BjVlZTWUdpUVVicnp6VmJqUHEwQ045WGdjaThsOGgya3lhYlVFVmdxSW0zVFdpTW1LYzVuT2FJN1J4Tm9WckZLejdDbW1DRnFCcktxV0JyelVWUXAwaVpxZXlDOXk1ZGVxTUMrVHE5Uk52M05TSndsOGZ5SHl4c1ZONkY3OXVMTEwxU2dvTWZINGU3MDE5dXY1R25mUmUwYmJjSDZzdFlMOVJWbW16SHRhT0laSXNaOE5mR1RnZmFQcDhNRG1yVSsxSGJtaDlVZ3NsNW1EdlBscUZYRHRxM1ZMVUI3U0h2eDA2QzFBQzlYT294ck5jbW10UkRxdUpITXB5WEh4eEZLSkRGOWgwMjVDVWxERXExak5RTmNsMU9WeXZDKzBGVFU0N09FVXh2QWF6Vk9WUFFGV1pWUElQN2VzbHBjOTFJdHJuMnBqdTFmYkFON3NSclhVVkw3WkNQNzFETVZyQndnUTduNDZZbVdqMFJSc1orSjNZMXRiMnhYcTJIN2xxUmFWbXUvVkdKblRyNGZLUTYrZjYwUXBUVlBkVVRxVWV4by9iaGhYcFV5V0ZOSFY2RHNhRTdEcVZoekRRTGVnckorSHUvSVpGZ0JEMDJZcFZrVEpCSEk4NFFia2R0WGNZOGZONjFxVnROMkJHaWZZNDQ1ekg2SVVpNVRHdERsbEsrWXZtKzhYOXFPbFN3ZHVMcEFnS2JzYUdURFZDWWUxanIrZTZqM0Q1S3NGV0twSVBtUmo3SzF4WTNmdk5HQ002ZnArVW95bjRxQXRsOWQwbjBITW1wYjhqUU8wUlNMOFNTZXplL0Y1NTZ2WlBVKzljU2lES25GMXRZUjQxcjlxUzFza1krVHVweEVVSEdvalprQlZGUGo3SVI2eFJObEhHV0xFazFlUFhzNnBjTDlFcW1kVDZXUFRKNHBsa1FxZHpLMjB2M25UaS9DdWRNcFdoZEY2cUpqbE1pN3BKQlY2RE4yWmhyS0Q1S01LakZyaU9xbTN4dE9CeG9iOGd2d3ViblZ5bnVmUEZKVTNaSW9QcHJBcGphS0ROWWczMGsxV3ZJYnBKZ2haTzh6SHFhdTM5Zzh3cHBSeWwrUFRjbi9jbGU3bHpzcnVmd0FZdk9CUHZ6QmtQbnBtRGlVUVZFL3ZyWlFacEdMR1lNNDJuOFkwSFIvbXZHdExadmpodWg0NW5RWk5Fc1NvQmxYNnZ2NG95dVIxWktkN0tzbkdlZmx3NGtkclpJbmQ5TEh2dUNSSW54elFhM1kwVlJoakdMcHpOSUthaDBmcUdNOG9UR01QMjN1NHBpTUVyK3hoVFdMaDVKSVFTS0o0anFxT0k4NkxxUWxrV0daQXA2U0Y4eWhrZVU5VkgzSWx2WjFKS0FwRnl5bCtoYnZmWmZpYUdZVzFNRzB1TUpjWHVvNFdGMU84KzZlcnNEeitmMW9kcEJ0VVYwOER2UjZvaHd5Z3B5QnRhR1lWUDBrd3ROWWo2SXo2L3JXOVdzYWlLemxQaFF5NzZOOGlBdXpVN0V4VFVaeE5Bck84NThFTkd2VkhZZ0lOQVMwT3hsb1N1MnRla3NUYUZvY05jVk4rWmFXVDZKVjIzeTVBRTBMZ0FLMENtVkF6Y2Y1ajlBczRCb2ViNHdteUcvUUVwbzdwdlk1WkxkNWpxTDJ5cjRjSTRVRU9mWFdPMVNVWW80NGJFWWhQdGpFa1kzdGxDaXFzVFdpTVNYS1MvS2t5TUtrSmFUR2ZtZ2tOYVNibnJYeDhoaXRRTTJ3Vm9vUUFzUVhlSXltUlVjeko0N0RHVXRpMXU0ZVhQRkVxVktJNU9PaW1hWDQ0Y3NOV0ZQbjRrQzA1Q0pHVTJqMmRubzU2QkpOM3RWdWNXU2FJYmNxT3E5SmN6STlZMEoza0pyVEhSckp2ZnF0eWVoT1dzZHZ6cTlSNDJMUkE3QXloTzFvLzNnNklrQ3pmdHUwejZ4MjZJZUJ0cVpaK2EySjBaVEdNTXN0b3FOVXYxUysrVEgwZUVvRHpwS3Bmc1Q0T0UvenAwQTg3QzgzSlkrRHVueHBiaFZQMWFnZURFbkR0dnM1U1VodkN1TWRNa0hEUUFqd0x4Mmo2MmtlRldtMUlwbEFmUWVKUUNTQVRwZ2dWekg2YVQ0WnFjeXRJY0lQbWpKdTBaMVZ2emVHdVF5MEdvdkpnWUxLVm1CRHN4blhVWDgzU3FSTjNONDZqTHNwenNzaklvYWRPcldBNi9UMk4xcXh1c2FGa3I0QXV6Nzk2clZtRGg1THRqYlJPdWJqampkYnNidlRZOFJ2TVlvbkg4dDgzbUc4cGhDWFVtMUpSR2FhK1BsMUZoMzNjcnY2NEtROGZHMGVLVVArZ3ppYVNaWktUTnZRV3NkbUNZeXB2TzU1akZaQldrZDl1M0F6ZzJ0eFk5RTlucjVLRFNiU3Z0STRGcGNQY0Z3U0dnL1JCeWNYblVzZUsrVXBOT2tpR25ta3RIQlliaU9jTjRmc1ZxS2VJZEsxY0JBZ2VYS0d0dE1zOFNHVHppLzluZlJySFdCY2VraVVYaWRVVmdIYUFOdVVKUFNCaE5Sam9EVTUyVFBFTEkxWkpocmJrS0g4MTIrMjhPUldpaVZKcG9Hcm5pN0g5MTl1eEcvZWFHUHhrSndSQ0dRa1NaRGIxODlXTmVHMU9pZjdUMHE4ZlV2SnJLLzlUbDdUa2dIOUpVY0VFUjFKR1NKS0tPSnMvL0xUWkE2VnpOYzJ4UUNwV0JNUTVKNUVEcjAwRllJQzg1QzNPZjJTUTY3UnRyVG9hTTMwUUI4a0RZQkVZOWpVTEZwTjh2eW02TGFrWkRocmVoSE9ucDZQczJlUWR6c3BIV2hhU3lIT25aR0hjNmNYNE54cHRFOUtEbEZLMERsS2ZPK01mUnl6bjU3QWVqWXVDd0ZCaHdzNE5QcjdkNWlLZ29PNStzQms3WlJFRkNlSDVYa2xRK3dGUTlONnpueTRBR2M5VEJOaXE3Q2wyWVVoQlRRbW8xNkZTQ2xFa2E0b09qR0ZwL3ZJN0dKOCtORWlEbVZ3M25UNkxjUkZqeFhpc3RrbEhBZUdBc2xTTUZlN1g5bXVMSzloUHVNZHZGNEc2ZG9hQ01Td29NU083eTZwWThYU3VkUG91eGZpMjR2cmVDYkprYUFqQWpTajh2YXJXRGxJa2hDcGdCL2IzY05jUjlUY05iaitwV3Blb01CNnU4RE1zTVlkb09HWmVlcWo5RXRlQ052YlBiajk5WGJjdUtRZVg1MWZ4YUhtYUFvTFA0dWZXY3VKVmV2R3NTcVYxTEdYcW5EOVM1VWNVSWdNdXNZVEZjZlp2enlIUXVwZVZYYmhsSWM3VGprUUtSRmJsWk4reVRHWXZQM3ZYZHZLY1E2L09vL2VyUnEzdmRHQ1FwdVh3eGRRR2JqRytTWE4zR1NCanpoNzhlL3VITUhzUFYzc2gvckRseHZ4alhtMStQR0tldnh1ZlN0bTcrbmh1aUpIQTVyRXFZUGg2cnpreDFKM3hzbDM5czQ2QjdMOXZWSHZ4TDNyMnZqZDZEMXBadjNkNjFyWURub2s2TWdBamNpb043MWhKdnBMUFF1RmlaTjVUOXJ3TzhUK2JjYVZsbzMwdTYwa0RUTlR3cUxaM2hSUmQwZWJoeXQ5WmMyUVNqU2ZTcVZxcDVGb2lvcWtRYXd5cnFOeURXSjE5UUNYand6V3VsRG00ekxMY3loa0lNeDROejBtZldmNWFwSWNkZTNSUHhvUGt1Zk9qclpockZhR2NqSzJiMmtaWVJjb0dpZEtLY3o3ZEY0NkpjZG8zYms0NmdiOTJOdnB3ZnFtWWJ4YTQ1VDViRFlQYWdjRGNBWXArclArTHRaU1dOODF2WFR5M3UrRXBDSnBmRXZlUXhTdmhLY2gxUXh4MnQ0MmZCaUtwY09qSXdjMGczUUZ2azNqc2RTK1ZaVnVnc3lRZW96ZGRGSjU3MzlDWldvcVQ0eGpSc1JEODBOYno5R3YrU3hML2txVWZkdDNPUVF5N2xZUDBzOHpHcHg2WVd2cERvblM4clFjNUx3bHBZMy8wc3FoZ2JaL3ZSbmJGcEZTbjdGOFBYT1BENWh2cHNucXlLL1A4dlBTQzN3SVpIMm0yczdneUllWDcrSFJFUUdhdG8yOEhhVi9YN05oczZMWHFPZ0ROV1lsV2xtK2tGUXBMMUZqUWFkY20zYVJVZWZHSFdidXhxUGtuUFc1Y3AzT1E5K3J3WGU0TUZETnlnQ1NxZlRSUitRZDZUbUhQd1kwK0pLbHdSM2d6WXpFUjQxeHA4VmJSZ3EwM3pkVmg0MFBtcG1YYk9udmEyNnIvK3B6Nlh1VnMvU0JQdnZmSlhtcTNDWjFabjR6ODJ4bStmK1JkSVNBcGlzMnM5TE16MkJxRS9VL3RhYUgwU2owdFRvRFhXdldKTmZ6b2hBR3lES3V6M3h1eGovek1aWmpCc21ldnRONHBpcW52TVBoa09RbHI2RzM5Wk4wWTVCOURaWkRKWGtUUzMxeUZ1WWJtbTlySGttN3oyang1bkc5YlQ3RGNrbGEvbksxZWRYK1R4THVaUUdEK280YWVJZEdCeXEvdFoyWUpUaFNkSVNBWnRTN3RRN1NLOFF5ZjBwdjc4L3U1WHBkaGFyR0xPZDBoS2kzdThaNG1yVVE2bHVxbnRiNDJNSXQwN0kzZW1PMXJVRmhjQW9qeTBPbmpGYzVZRG4zNDYrSFFwU3A1Vzcra2Z6MVU0ejN5bmlLZWM2OFB1M2svcHVXL00zOGpFUDdQWmYrV2ppMWVuL3BZc3luSHk3SjNUcEhDNWd6TC93SDBoRUIycEdqSTFsMU9YcDM2VC83Mi8ySEFTMUhPZnJYcEJ6UWNwU2pJMEE1b09Vb1IwZUFja0RMVVk2T0FPV0FscU1jSFFINmY0RDhUd0lkSUZsRUFBQUFBRWxGVGtTdVFtQ0MiLz4KPC9zdmc+" alt="수원도시공사" class="logo">
+<span class="site">장안구민회관 통계</span>
+<nav aria-label="주요 메뉴">
+<a href="#home" data-tab="home">홈</a>
+<a href="#courses" data-tab="courses">강좌 현황</a>
+<a href="#usage" data-tab="usage">이용 현황</a>
+<a href="#revenue" data-tab="revenue">수입·환불</a>
+<a href="#rental" data-tab="rental">대관·공연</a>
+<a href="#report" data-tab="report">보고서</a>
+<a href="#upload" data-tab="upload">자료 올리기</a>
+</nav></div></header>
+<main class="wrap">
+<div id="saved-banner" class="saved-note no-print" hidden></div>
+<section class="screen" id="home"></section>
+<section class="screen" id="courses"></section>
+<section class="screen" id="usage"></section>
+<section class="screen" id="revenue"></section>
+<section class="screen" id="rental"></section>
+<section class="screen" id="report"></section>
+<section class="screen" id="upload">
+<h1>자료 올리기</h1>
+<p class="lead">매달 운영현황·수입현황 엑셀(<code>.xlsx</code>)을 올리면 모든 화면이 새 자료로 바뀌고, 이 브라우저에 저장되어 새로고침해도 유지됩니다.</p>
+<p class="note" style="margin:6px 0 0">인터넷 연결 없이 동작하며, 올린 파일은 이 PC 밖으로 나가지 않습니다.</p>
+<div class="up-grid">
+  <div class="card">
+    <h3>파일 올리기</h3>
+    <p class="note">검증에 실패하면 아무것도 저장하지 않고 이유를 알려 드립니다. 둘 다 올리면 함께 검증한 뒤 저장하고, 한 개만 올려도 됩니다. 같은 달 수입현황을 다시 올리면 덮어씁니다.</p>
+    <form id="upload-form" novalidate>
+      <div class="up-field">
+        <label for="ops">운영현황 (프로그램 및 대관 운영 현황 .xlsx)</label>
+        <input id="ops" name="ops" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+      </div>
+      <div class="up-field">
+        <label for="income">수입현황 (월 수입현황 .xlsx)</label>
+        <input id="income" name="income" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+      </div>
+      <div class="up-actions">
+        <button type="submit" class="btn" id="upload-btn">올리기</button>
+        <span class="note" style="margin:0">.xls 는 엑셀에서 .xlsx 로 저장해 주세요.</span>
+      </div>
+      <div id="upload-result" class="cov" role="status" hidden></div>
+    </form>
+  </div>
+  <div class="card">
+    <h3>현재 저장된 자료</h3>
+    <div id="store-summary"></div>
+  </div>
+</div>
+<div class="up-grid">
+  <div class="card">
+    <h3>새 HTML 파일로 내려받기</h3>
+    <p class="note">지금 반영된 자료를 파일 안에 넣어 <b>jangan-stats_갱신.html</b> 로 저장합니다. 다른 PC나 담당자에게 보낼 때 쓰세요. 내려받은 파일을 열면 같은 자료가 보입니다.</p>
+    <div class="up-actions"><button type="button" class="btn" id="export-btn">jangan-stats_갱신.html 내려받기</button></div>
+    <div id="export-msg" class="cov ok" role="status" hidden></div>
+  </div>
+  <div class="card">
+    <h3>원본 데이터로 초기화</h3>
+    <p class="note">이 브라우저에 저장된 수정 자료를 지우고, 이 파일에 들어 있는 처음 자료로 되돌립니다. (파일 자체는 그대로입니다.)</p>
+    <div class="up-actions"><button type="button" class="btn danger" id="reset-btn">원본 데이터로 초기화</button></div>
+  </div>
+</div>
+</section>
+</main>
+<footer class="wrap foot">
+<p class="offline-note">수원도시공사 장안구민회관 · 내부 업무용 · 수치는 매월 업로드한 운영현황·수입현황 기준</p>
+<p class="offline-note" id="foot-updated">오프라인 단일 파일 · 외부 연결 없이 동작</p>
+</footer>
+<script type="application/json" id="sta-data">
+{"generator":"jangan-stats","format":2,"builtAt":"2026-12-02T00:02:42.536Z","logo":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iMjE4IiBoZWlnaHQ9IjE1OSIgdmlld0JveD0iMCAwIDIxOCAxNTkiPgo8dGl0bGU+7IiY7JuQ64+E7Iuc6rO17IKsIOuhnOqzoDwvdGl0bGU+CjxpbWFnZSB3aWR0aD0iMjE4IiBoZWlnaHQ9IjE1OSIgaHJlZj0iZGF0YTppbWFnZS9wbmc7YmFzZTY0LGlWQk9SdzBLR2dvQUFBQU5TVWhFVWdBQUFOb0FBQUNmQ0FZQUFBQ2ZpTWNFQUFBQUFYTlNSMElBcnM0YzZRQUFBQVJuUVUxQkFBQ3hqd3Y4WVFVQUFBQUpjRWhaY3dBQURzTUFBQTdEQWNkdnFHUUFBR2NQU1VSQlZIaGU3WDBIbkJ6RnNUNElnNDFOa01uSkJBTVBiR01NRGpqYkJFZWUvZDV6VGdRYmpFazJ0Z0VuQlNTQlFDS0RCQ2hMU0VnaVNVSTVoOHM1NTdTWDl1NDIzRzIrelh2My9YOVYxVDB6dXhKL1N3TExZYmVrdnAzWTA5UFRYMWQxVlhYMVVjaFJqbkwwRDZlak1nL2tLRWM1ZXZjcEI3UWM1ZWdJVUE1b09jclJFYUFjMEhLVW95TkFPYURsS0VkSGdISkF5MUdPamdEbGdKYWpIQjBCeWdIdGtHZzg4OEFSb0gvR00zUDBibE1PYUFkSjQ5emdVOUx3clcyZnQ4Y3lBRUhiY2gxdDBWazVUYm1rQTJkYzMzdkFmR2lmbmlsWFlsenUxa2t1bHoyNXk3cXRpUzdLekZjZlY5Y2FaWHU3YTNQMFRpa0h0SU1sYXREalk2cGg4d0hWT0JWNCtMeHhzWnhUaDh4bWErNGx4d0Z2YkF5Tm5oaTI5NC9pemU0UXR2YUgwQmRLR0EwL0hTU1VuOHBUWjJOY2w1bXNmNjM1NkZJSXFEVHNwWnpwOStmbzNhVWMwQTZXVkJzMG02STBYbXRqdFlLUW0zSUc4NHVteHVHTnBXQWZUYUxSRzhmT2dRaGViUExqVDJYRHVMZlloVWRyUmxEdGpxcWJ6THl0M0lld25va0g2elhtTVFHbWNZVnhvejZudUxPMTJEbjZoMUVPYUlkRVk5ejhUZDVndG0wTk94TVU1cmFtTmw4TXIzY0Y4R0RwQ0w2K3hZNVBydTNCZDdZUDR0RWFEM1lPakRJM0N5Y2xkNEdabFhSK0ZnQ095eEV0WEZwSk9KYTFwTmJ5N0Y4Mms5N3VlSTdlQ2VXQWR0QWtqVE5ONU5LSDB5UkhheU1kWis2MWI0ZzRsdysvTDNiaGY3WVA0TlByK25IOVpqdHV6eC9DL0JZZmlod1JESVdUU0JFTFZCbW13OHdLRURrVEd3TmNzVEUwQlpQSTg4U3h3Um5ENm9Fb0Z2VkY4SHgzR0k5MWhqQzlMWWpwN1pJZTZRemhtZTRRNXZlRzhZbzlpbldPR0xZUFIxSHFqYUZyTklWQVFqOHZCN0ovQk9XQWRraEVZN1FVSndOc2pEK05OQUZDbkVYRU1YUUhFbmpkRnNJOVJXNWN2TG9icDc3Y2hUTmZzZUZUYS9zd3BYSUVCWTRJWWltTGdrWG5vL2U1emRPZkZGTGpZd2lueGhsY1BlRVVhZ0lKckhmRzhJeHRGUGMxQmZDREtoK3VMZkhnRS9rak9HKzNHeWRzZGVMb2pRNGN0V2tRUjIwYXduRmJIRGh6bHdzZnp4dkI5U1UrL0xRbWdMc2IvWmpSRWNCS2V4VEZuZ1RuNjBtTUljYUF6OUc3U1RtZ0hTUngwN01DUVhNWmd4R01ZVnlsM21BQ2Eyd2gvR0x2RUs1ZTI0L1RsL2Zndll1NmNOa2J2Yml0d0lXOTlqQjZBZ21FRW5KOW1yakdDZytWdjhFbXgrRk5qYUVxbU1CenRoQnVxL1hqSzhVanVHeXZFK2Z2Y3VLc0hVNmNzczJKazdZNWNQdzJCNDdiNnNLRVRRNGN0WEVJUjIxeU1PQ08yVGlFWXpjN2NOWk9ONjdNOCtENjRoRjh1OHlENzFiNDhQMXFMNzVUNmNXdGRRR3NISWlpSzN3Z1lUUkg3NFJ5UURzbzBsekdDaXpaMTR3c01UYU9vWEFDdXdkQ21GazlqTzl1SDhDSFZ2ZmcvVXM2Y2NxeUx0eXd5WTVwMVNNOEZ2UEh4a1JNMURjYjROVzd4QzNINEUrT29TV1V4TnFoS0daMWplSlg5UUY4dVhnRUYrMXg0OFJ0VGt6WU5JaWpOdzVpd3NZaEhFMXBrd01UdGpqdzNpME9YTERiaGM4VkRlTzdGUjdjVXVQRmZZMCtUR2tMWUhiWEtGN29DV05wM3loZTdnL2paWHNVUysxaHZOUWJ4ckwrQ01wOENiamphYVBRSEwwTGxBUGFRWkZGbk9OZDBrTElmbXA4SE5Ia0dMcURDYXp2SGNWdkNweTQ3RFViamxyUWhxTVdkZUhrWlozNDhvWmV6Ry94b3QwZnMrUmp5ZE95U2RsR1V1TVlqQ1ZSNEl2aCtkNVJmS2ZjaXcvdEdzYlJtNXc0YXJQRGtnaGNRM2pQcGlHOGY2c0RwKzEwNDhON1IvQ1pBamR1cWZWaVZsY1Fid3lHVWVLTm9pK1NRRUtKdkVJSFVIcGs3T2JvM2FNYzBBNldGSmNSVzVyWjQ1T1dzQ01ReDR6cUVYenVyVDZjdGJ3TDcxdlVpYU1XZE9Lb2haMzQ3czRCTE9ud3dqNmFRQ1JwMnRhTWJDM2J0RU1tZ0taZ0FqTTdnL2hXK1FndTJPM0V4RzFPSExlRlFPYms4ZFpSRzJuOFJmdERuRTdjN3NSVkJjTzR2UzZBK2IwUjFQamo2QTRuNFlpbDRJMlBJWlNrY1pmV1Fpck9lY0FDRUIwQWdEbDZ4NVFEMnNFUWN4d0ZORmFteXhqR0hrcGlXLzhvL2xMaHh1Zlc5K0hFcFYyWXNLQUR4eTNzd0VXcnV2SExQQmRXZGdVWWlNbXhUQU8yYk9udGFHb00vZUVVWGgyTTR0Nm1BRDViT0lMVGQ1QjRPTVNKdVJrblVuQTQ4SjdOVHB5OHpZa3ZsM2hZR2JLd040eGQ3amc2UjVOSVpCamI1TG0wblE0MFVlaG9VT25yY3lEN1IxQU9hQWRMRnFBbHgxTHd4VlBZMEJQQ25mbE9uUGxLSjQ1YjNNRWM3S2lGSFRqbmxTNzhkTmNneWwweDFqNGV1UDFTNnhkVHdXZ3FoZlpRSEt2dEVkeFk3c1B4MjF5WXNORWhZeTZWYUp0QnR0bUJFN2M1Y05FZUY2NHI4YklxdnptWTVER2lTVnJCSXB6WGhMU3B3SkU5ZWlNcktQY3I1THRJLytqOC83VXBhNEZHQ2dkcFlnZHFBTmFlWDl2T3RQdlZHTnpSQkRiYlEvako3a0djdnJ3VHh5N3V3TkVMTzNEVUFnSGJUM1k3c2E0N0JGOWMyY2FVdmtQblpKTGtWKzZMNCtHT1VYd3N6NE9KMjl4NHp5WW5qdDR3Z0tNMmttcWV3Q1VpSTQzSEpteDA0aXZGSGp6YUdVSnRJQTVuTE1YaUpoZk5rcXM4VkQ5TjNqSHRMWGxIbm45QWNmRkExYUxJOURqNS81SEt3SGdPalErelY1dVpuVUJUS25TeitWa2JqbXA4cWpGcDhVbzNVekpBcitzSjRXZDdITGhvZFRlT1d0Q09veGUwOCs5cHl6dHg0MVk3bHJVSDBCZEtzcUxFYUcrY3JHNVJ3SEI4REZ2ZE1UelFFc0ExaGNONDcyWlJ4Uk0zRTVBcDlmd21KNDdkNHNUNXU5MzRhWFVBODNnY2xrQ2N4RkZkNVBRTlZXSUJtdkVHR1FBeDN6MzlPSjlUWmJaZVl1U1Zscy9meVZPL3Q0WERaaU5sSjlENDYxdkZxdlJ6Yk50U0lOSG5hSXpsajQ5aFEyOFl0K2U1Y2NMaUxoeTlvSVBUaEhrZCtNRGlEbngrZlM5V2RualJIWWlaZVZvYXFkbDZBVjlpRFB0RzRyaTVMb0NMOXJwdzFLWUJIRTFwSTZuc1NjbWh0SXFiSFhqUFJnTFpNSDVjNDhmT2tRU2NXaHkxUENMdFlXcGJkdzdHVVdWU29COVNqb1NTS2ZnU1NYamlDUXpING5CSDQzRFRyMDdSR0x6eEJJS0pGQ0xKRk9Kall4alRuWWVSYzdvNGF1MlVOQWxUdDFSRSt1bXNvT3dGR3ZYMkZvNlRKajZsTlFZNVBoeE5ZVnQvQ0QvZFBjaWNhOEtpZGh5OWtMaFpCNDZaMzRtcjMrekQzOHJjNkE4bEVETkVPYXVXMGpvV0dzTkdaeFMzMXZseDlpNDMzcnZGS1dNdzRtZ2tJakxRSkwxbkM0M0pobkZQWXdqN1BIRjQ0eWtreGpMTGFtMjVrcisxTlp1dkl4MElLMTVHbzZqd0JMQjV5STFWdlVOWWFyTmpRVmMvNW5YMVlYNVhIeFowOVdHaHJROXI3RTdrdVh5bzl3WGdqTVFRVHlranUwb2FWdFlTNkdmeVh5VyttdFZwQldyMlVOWUN6ZWg1TlpleGVMZnJhM1J5UnBMWTBqZUtYMWpFUmJhVExlakFzUXU3TUhHWkRYY1h1ckIzTUN6akpmVUVFMmptY3dLSkZLcjhjZnkrT1loTDlnNHprRWcwSkhXOUtEeElYSlJFbmh3ZjNqT01PeHRDMk95S1lTU2h4RkZMMHpWMmpUS2JZcTgrUklxU2tWZ0M5VjQvOWpxSEdUeExiQU40cHEwSE01bzY4WmU2ZGp4UTI0WS8xclRnOXpWTitFTk5NMi8vc2JZWlV4cmFNYnZGaGpudHZWaldiY2Q2dXhPRmJpK2FBMEU0b2xFa2xRaXVpNlJLb0k2WlplVi9HYUp6TmxGV0FpMnRxZktHaUl1Wll3OFNreEtwY2V3YkRPTVB4UzZjc0tSTDdHT2s5SmpmaHFQbWQrRGtaVFpjczc0UHE3cUNHRTJhbGlvRGFMcjFrYmlXR2tOemtCUWZRWHl5WUVTVUhNekZaR3pHbkV4cEYybjd2RjF1L0t3NmdISmZDdDZFS0JQU1MyaDVEeVo2aHhSekRTbzdpWHErV0FJOW9TaUszRDdNNytqQlgrcGFjVnRGQTI0dXJjZE5wWFc0cWJSVy9kYmo1cko2M0Z4YWc1dEw2M2hienVsRTE5VGhqc3BHUE54a3c3THVBZXgxamFBL0hFVWdrVlNjVGhnV204WFQ4Q1IxYTQ2THM0K3lGMmpXVnFxU1pqd21NTVl4RkVuaXIyWERiQmM3aGczUnhNbGFSUUV5dngwZmZiMkhQZkRiZkhGREt1S0d4Qm1KYU1Wd0d4OUhiM2dNUy91anVHeWZFeDlncDErZEJGZ0NOTEdYVGRnd2hEdnEvU3d1K2hOalNCcmlwMG1tUHRUU2ROVno0Mk5KOUVmQ1dEL293aE50TnZ5aHRobDNWVGJndHJJRzNFSWdLNm5ETDBwcjhZc3lsUWhNSmJWOGpoSUI4UmRsZFh6T0NyWmJ5dXB4UjNrajdxMXN3bDlxVy9GVWF5OTJPb2RoRDBlUVRFa0ZjRDJhQlpJT1FybXJaYW5rbUsxQVV5S00wb1lKRkRLQk5zN093YzgxK3ZEbERmMTQ3MEpSZkdpZzBlOTVLMjI0YWM4UUdrYWlDTWIxZUNWOUxNYk5qTWRGNDNobElJYi9xZlRqK0swaUdqSW40MFQ3cHBieGxPMHUzRkRpd1NzRFlRd3JjVkc0Z2Z3ejM4TUtaUkVaU2NuaGlNWlFOT0xGeXoxMlRHdnF3RjFWalFhZ3JCenNGNlVFSkpVVXh5S0EzVnpTZ0p0S0cvRHpNZ0ViSGVkcm1Rdlc0NWFTT3R4U1VvdGZsZFhobnNvbXpHenV4TXErQVZSNWZCaU94VEtSWnRiTGZsSkQ5bEJXQWswK3ZUUk9FY2ZNMmNiNlBHbmF5T3ZqbW5YOW1MaXMweEFWZVh5MlVNRDI5YzM5ek0xR2szSy9nRURuWlQ0amtocURMVHlHMitwRE9INmJHMGNyUlFmYnhRaG9td2R4RkNVMW5lV3EvR0YyOG0wTnhRM2JrOGtOVENXT2xGamdSbzA0UHBiQ1lEU092UzR2WnJkMjQ3YUtSdHlzdUpXVmN6SDNJaEF4Mk9wNVc2ZGZsTlRocGhMaWVBcG9DbHg2bThSS0F0bk5pc3ZkWENLL2QxYzFZazVITjBwSFBQREY0MncvMUppU2VxRzZvSGZKSEF0bkIyVXAwRXd5dUlSU2hzaDJFdmxEbzdpL3hJM1RsblhoUFl1MFFWb1VJRHhPbTkrT3Y1UzdXV1FrMWIrWm9jNVJ3MkFNZmVFazV0Z2krRUtoRjhmUXVHeUxnTW9jbHlsMS9rWVhMdGp0eG0xMVB0akNZb2pXM0VIelNObTI1cSs0TUlDK2NBeGJoa2J3dDdwMi9LYThFYmNRbHpMRXdqb0doVTRNS0FVaUxTSUs5eUtPUnRlcThadTZua0ZsQVpad09ibWZydjFsU1QzdXFtekJvMDFkV04vdmdEZVdFTER4UHdVd0pkYm1nSloxcE1SSC9wRW1RYUFKeEJPWVhUZUNxOWIyNGpnQ21USkk2M1RDMGs1YzhVWVBscmY3MVp5eWpGd3R3QWlueHBBL0VzTzN5anc4RjR6SFlGb0Jvc1JHdlUzbmZsanB3NXVEVVo3a3FZdW9nYVlQbURDVGM5RlVDdlpJR0JzR1hYaWt1UXUzbFRZb29HZ3dFWmZTU1lGTGlZb0NtRnI4dXJLZXRZd1BOM2ZpNmJadXZOalJ5MnIraFp4Nk9iM1EwWU9uVzIyWTBkU0JCK3RhY1dkVmt5aE5GREJKNUx5cm9nblRHenV3WWNDQjN0R0lxbGVhTEtzN0RLUEx5Q3JLWXFBcExxWUg2ZXJ6azFHNndoM0YvKzBjRUJGeG9WYmx0K0ZvMWppMjQveFZYZmh0a1FNbHpvaUpxRXhTNE9nSkp6R3ZONFNKTzdUYVhyendEWEFwRVpKVStlUWsvRlRYS0lacHZwb2x6L1RzMHprQzJkUUdJMUZzZFRnd3Zia2RONVVwYnFRNEZqVityV0g4UlFtSmhqTCt1cm04RHIrdWFNQnZxNXJ4UUUwelpqWjNZR0YzSDdZNjNDanorTkVjR0VWbktBTGJhQmpkbEVLamFBb0VVVHJpeFpZaE41YjFET0R4Tmh2K1ZOZUNlNnViT0s5YmxTajZ5NG9HM0YvWGpCME9ONEx4Sk1iUzZ0blNTV1FSWlNYUWhDT2txOTQxUjJ2eXhuQlg0UWd1ZmEzWEFKZ0Fqb0FtL295Zlh0ZUhYZjBodUNKSmxaOXB1TTE0RU41eWhQSFRHZy9ldjgxaUk2TXhtdG9XYmVNZ1R0L3V3TGZLZld6SUp2Q2tjVW1yNktnUHFMMmhhQlM3WEc3OHVhNFp0NWNMaUdRTVJpcDZwZUFnYnNOak1SSWxTWE5ZaDlzcjYvRllheWZXMm9kUU4rSkhieWpNM2lEK1JKSTlSbWhjU1lvVmE0cWtVandlOWNlU2ZHMXZPSUpxcndldjlRL2hrV1liYmxmY2paNzV5L0phUE41cXd4Nm5CK0dVMWpydVYwTlpROWtMTkVOa05CTjVmNnp0RHVJVGEzcHgwdEpPSEQyZlZQaUtteTFzdzRRRmJUaDF1UTAvMnUxQVQxQjVnQ2pRcHNOc25BMjVwSmFmMWg3RXBYdGR6TEZNY2RFRW5kalFobkQ1WGhmbWRKTUNKR25SMnVuOE5ZdzE0c1JPUmg0ZSs5ekRlTHl0RTdlVm00MWNBMHFMaG13WFUyTGtQVlVpSHE3c0hVQ2gyNFB1VUppNURrL2pTWU53T3FVZFU4TXRtbzdqVDhUUkdRcWowTzNENjcxRG1OVnN3NzBzVXRiaHQ5WE5tTlBlaDg3Z0tFYVR5UU4zUmxsQ1dRazBvODFhT0FVMWdjcmhLS1pXRHVQRXBRS3FDYVJsSkxBcHgrRUpDMXJ4Q1Fxc1UrVmxFZE84VjN0L21BOElKbE5vQ01ieG8yby9lMzVRdUFIeXZEOTZrMHZOTFJQRDlJUk5MaHkveFltdmxYclE2RTlnbE1QTlNVWWF4RWFRT3hMQmxDYWZablhUR0doZVZ3OXVxNmpETGFXTkNrdzFpcE1wUlVVWmNiazYzRnBXajdzcm12RkVhdys3WFpFN0ZSblE2VkZ2YTl1eUhFd0RvSjZSb1BXSTQrSUxHb2luc00vcFlZK1QzMVczNEpkbGpmaERUU3MyRHJqUU54b1dwNEJNMEdZSlpUWFFqSzVaRGRnWHRIcnhsWTEydkZjNUROUGNNazdLZWZqbytSMzQwYTRock9rSklxeDZhSjJmMllBRUtQM1JGT2IxUmZDbFlxOEpMUFlFY1NtSFlURk1rOEg2OHIwZS9MRnBGTzRZT2UyS0dsekVMR3VUcEczVE5PMk14dkJxN3lBbTFiWGlWdVpZalFwY3BCRVVnL1BOU3ZGQlFMdXZ1b205T2FxOUFmamlDU1RHVXVJZ3JLdUQ2MEhzaVFaWkhxOTV0bkdJQjF6amhvY1pHMHJHeVN5U1JGdGdGTXQ3N1BoelhTdCtWZEdBQit2YWtPLzBJSmthMjgrUWtpMlV4VUNUaGtzNzVBdElIT3JCVWpmT1hHSERNV29DSnlsQ2lKT1JDRWtnby9UbnNtRzArR0xwanIwNlN3VUcybW9JSm5GemZSQVg3YUZZSCtLRkwwQlRjVCswcTlVbUI3NVI2c1dDM2doQ0ZDZWNqYnBxVEdNeHBodnlMY1o1L05UZ0QyRjZVd2Z1ckNSbGh4cURHUzVWNWphTjEvNVczOG9OdjlFZlpKRHA4VkthRWR4d2ZyYVFSdForM0QvalhGcE5VSGlIRkZyOElhenBkK0RSNWk3Y1VkR0VGZDBENkE2T21sTjdzb3l5RTJqY2JrMVFVUERRK3BFa2ZyRFRvUXpTQWpKS0V4aGs3VGhtUVFmZXY2Z1RjNXQ4ckxMUGJDeG1ZeU9ONFJqeVBYRmNVZWhWcmxhRE9IcUxDcWlqRlNCNkl1Y21jYlhLRzRselBFWCtwN1YwMXNtU3VyZ1l3MUEwaG0yT1lmeW1VaWsrOXZOSkZNNTJhM2t0N3E1dXdDdTlkclFGUW1vV3RzcElnMGZYZ3dGa3l6dGxva3VkemdSV0p2SDVNWnE3RjhYV1FUZitXTk9LeDF1NnNIM0l4U0RNUnNwYW9GbUpZaXcrVSsvQk5XLzFLWkIxR1NLak9CRjM0djFMdW5EcHF6MVkxUm5rTVVsbVMrTkQ2cGcvTVk0MWcxR090OGp4RlptTEViQUdPYkVkVGZzMmJoN0VJeDFCRG95cVhBVU56bWpoTjVhSEFGVWpBYnpRM292Ynkrdnc4N0lhL0p4ZHF4UVhJNjFpS1kzTDZuRmZkUXRXOUF5ZzJSOWl4UW5uWTB4dk1jbVVVb1dMN3ZkeWNzcElWakZTcmxTbDVsbnJrdWgvTEpWRXoyZ0l5M3NIOFVoVEYrYTI5Y0lmVDJUbW5CV1UxVURUemJoMkpJb2Y3eDdBK2F0c2hnby9QWFhpOUJVMjNMaHRnTjJ5TWh1KzBkd1VVK2dJcGZDc0xZS0oyMmxDcCtaZVZwOUdBdHdRejZnK1k2Y2JDL3JDRXFWS0FjM00zTnFZNVpkRTF2VURUanhRMjRwYnk5S0JwcldMTjVjMjRLNUtVbngwbzhFWGdEOUJqZHVhaXhaSnJZb1hzejRzaFVnblZaaE1SbWNlTkVWUzRjaGpHRTNGMFJJTVlaSE56b29ZNHF5aHBKaEZzb215Rm1qU0RNZy9jQXg3QnNQNDZKczJuTENrSTAzVEtOTmg1UGVDMWQwY083L1VGVEY1ak5IU0xBMTJmQndGSXduOHNUbUVFN2FMWHlOeHNRa2JUQU8xQnR0SjI1ejRWSUY0Z29pNG1GYkV6TmJNNm5SdklvNzV0ajdsSUV6dVU3VnBRR08zcTVJR1BOVFF5WFBId2lscTFMcDgrZ0gwQm5UY1ZFMmtnY3h5cWZXdXRITUhLcXV4VFRzYXlKTDJ1RHhZWUxPamNOakRUcy9aUmxrTU5HbG1qa2dTeTlzRE9HTkZGNDVoY2RFY283RktuNVFnQ3pwdzJldTllTExleXdadGE2dmlObWZ0NGdHc2QwVHg4Mm9mQnpVVlRxYmlNZXBJVm9xem5ibkRnZTlWK0xERFJSN3ZtWTNWOHNzNEdVY29tVUJMSUlpbjIydzhOcFA1WStSdTFZQmJTZ1JvN050WVZvTlZ2WU1ZRE1mVlJGSEtSbzM5MGtDbmt4WlRMWWYwZTFsSmorbXN0MmFRSERZeU1OamZRRGlLS3E4ZnhTTmU5bVRKTnNwcW9GR0RLSFZHOFpleUVaeXdsQ1oxYWs4UURUVHlCcEZ3QlI5ZjA0Y1Y3VUZldUVLM3NMVG1hcEg3bHZTRmNYM0pDTjVMaWhERFFHMmRQVTFqdEVGOGFLY1R2NmtQb3RCRGl3L1MvUUlDeVMvOUFaUy9OeDVIb2N2RGpydGFxeWdnVXphMHNscmNYbEdQdjlhM29jRGxOVU1xR0pMZDJ5SEVzdi8vT1dYczc1ZUZlZEQ4cCt0RTZvVzhTa1ppTWZTSEl3am1STWNzSW00b1kxamRFY1QvYkhQZ2ZZczEwRm9aYUFJdzJoZlJrZDJ1K3NKdzBRSVFCK3JVallZTVh1SGx5dnhoSEx1RnhtaldtZE9tdnlNZHUyaTNDMzlwR1VXbGp4b2UzYXVuMit6UEpXblhGWWxqZmI4VFV4bzZsTzlpdGVITXF6M3dmMWZUakdXMkFiUUh3bkxyZmdYOU8zU2c2dzUwVEpHY29yL3A0ejRwdnNFbkQ3RVEvM21VdlVBakdnZm1OdnJ4bVhYOU9IYXhPQXpMbUt4VGNUTUJIUjMvNmdZNytvTGlxaVJrRWJkVVhucG5kdWNvTHVONElOb0RSSS9MVk1UaHplUWQ0c0FsZTF5WTBVN3hHY240cmRCMEFHSUZBeG5Cd3hHODFObkgzaGJpZlU5QUk2NW1UbmY1YTBNcnlrYzg4TVN6Ynh6MHIweFpDelJwdW1PWVZER01zMTRoSTNYNlZKaWo1MU80QWdLYXhBaTVmcE1kd3hFMTNjT0NLdG15R29DQnY3YUdjT29PRnlib3FGWTY4Znd6VW9nSXAvdm9QaGNXOUk2aVkxUUI3UUE5dmpYL3Z0RUlubXZyWmJXOVRIV3BVVTdENGdWQy9vNlB0WFNpUDB4YXpPeTBWLzJyVXRZQ2pZekswVlFDdnk1d0dJb1B3MU9mWW9JUTBJaTdzWmRJWnhyUURENm1oaURzamFqWFJ3TndkMlBBTkU0YklOT3hRUlRRTmcvaHFud1gxZzJGTVJEVnE3eWsyN0EweVBnNEF5Mks1OXY2Y0Y5MUt3UHQ1NlUxaXJOUmVJRjYvTGFxQ2ZPNmVoR3dqSUgyaDI2Ty9obVVwVUFiWncrRlRuK2M0elRLbkRNVjNZcTJGMm5WdmtvTDJuSDlwbjRNUi9WWXl0S0NyZmhReCs1cERNcWNNK1VCb3NkbHB0WlJETmhYRmJoNWlkdUJxUGJNU1BjRTVDd1ZsNlEvek5IYWUzQmZWYk1FMTJFTkk0bU1vbldjVXQrQk5YYUw5MFVPWmY4eWxMVkE4OFZTS0haRWVVMXA4YzdYb2VTc05qUktFb2lIMXB3V29LVmxrNTRVM2RNUVBFQ3NSdXRxTURJbjdiSThONTdyaWFJbEpBb1dyUTQzL3VtcFBPcFpCTFJuMjd2eHUrb21EakhBdm95c0JCSFZQdmtWN25TTXNDL2tnY3FWbzM4ZVpTblFBR2NraFhVOVlYeHRpNTJCTkdGaEo0NVc0ekdEazdGaXBFVUJiVUJFUnl0cDlYVUczZE1RWUpCTjJPaTJUSW5SNjV1SmFwODQzWVY3aHZGQXl5aktTZXVvUUtIVjhOYXBOeHFETkMzR0FKckZ0MUZpZDlUaXFWWWJ6ekdqMEFZRzdWKzhIUDBUS0d1QlJoTTNuMm4wNEpyMXZUSjdlaUVwUDBpdFR4cEhLOUJFeFgvOXBnRzRvMllETm9FZ29EQkdidVBBdlFRMDlnTFJQbzFhQWFLMGord3Q0bVRQL2dkYlFyeWFqQmlUTmQ3bzc0R0J4cUtqQXBvWXFWWDBxckphUE5kbVE5bXdoMzBNdFhJbVIvOGFsTFZBNndyRThWanRNRDYxcnNjSVZhQkJaZm80S2cwa2F4MEphT2srZ3d3eGk3WlIwOVMyRU03ZTZjSXhITzViL0J6Tjhaa2tPbmJ1TGhmSDM5ODNFaldpRUp2UzN2NktFWW9LL0VKSEgzNWYwNkxjclJUUUZFZDdvYU1YMVI0L29tTWFhTmI4Y3ZUUHBDd0dXZ0tQMVk3Z1UrdUVvNG05ak1aanluYW1rdVp5QWpTeVRRbm5JYko2cW11aXpXZHRZVnlWUDhKTExXbnRveUUrMHRpTjB4Qk8yZTdBOVdVZWJHVC9TZEZZdmgzUWlBWWlNU3l4RGJKRHNSVm9XblI4c2FNUDFkNGdpNDRhYVB2bmtxTi9CbVV0MEd5QkJHYlgrdGpqZ3oxQW1LT1phNTN4ckdvQzJ5SUJJWS9Sb2lydWhVVkR3YnhNdFdUNkllSHlHVnNFVitkN2NCeU55WGdacGtGTTJFVGpOYkdmRWZobytzd0pXNXk0ZEs4Ykt3Y2l4dHhwQTJoV2RLaHRWeXlPdHdaY21NeWVJZlc0dWRnTUgwZEFlN3F0QjRYRFBrVEpXMStKalNad2MvVFBwQ3dGMmpoc2dUaG0xM2taYUFhd1ZESTBqMnJ5SjZVdmJPaEh6VENGL2paakZLWTNZeVZLWWd3djJ5UDRacGtYNzl2aU1teG5FaXRFYXh4RmRDUWducnpkeGN2akJwTmtpOHNFUlhyK3ZrUUNwY00rekdxeENiZ01rQW5RWmxIVUtaY0hVYktqNWNabi8xS1V2VUFMeGpHcnpvTlBFZEJZUktRNElVb1JvbzNYN0lZbGZvOVhyZTNCR2xzUTlwQjFuS1p6MDM5SlVFdGh1enVDWDlmNzhRRmFpM29UclVldHZQZFZLSEFSSC9XMEdSZW10b2JRTzBydVhXblpXdktVN1dncWliNVFoTWRwc3RxTEpheDNhUzJtTjNWeTRCMXk0RTNMSWtmL2RNcFNvQUcySUVVakp0R3hYMmtabFdvL3c1bFlmQjdiOExFM2VyQ2dPWUFPZitKdHhERU5pbkZVK3VPWTJoYkV4SzJrNHRlQW9oajdhc3JNWm9wWVROeU4vQitkdUwzT2o3emhHSWN5MEZ4TS85VmpOOW9qN3hOYUhtbEY3d0IrVlNIeDhYOUJjUnpWRWt2MzE3Ymc1WjRCaEJMYUxtY3RXN29XVWl0d0pGbW56N3dEc2tUSFNzdkp1dk1PSC9IdlN0a050RnFyNkNqYVJVa3FRckdPSGJLZ0hSZS8ybzJwbFI1VUQ4dXl1UUlDczFYcGZkcnRqeWF4c0c4VXAyNFQwVkdQeTB5L1J4SWpoMlNkNm8wT1hGZml3ZHp1VVFTU09nYzlYY2JNMDlwOGR6bUg4VkJqTzYvbW9tTTNFbmU3bzZLUmJXa1VJY3QwZmpiaHhIbHFMYW5XU25KU0crOFVCWHk3dGN6NnNkWjgzK0V6L2swcGE0Rkc4OHBtMTNyd2FhMTFYTlNLQ1dxaXAvZzhraXVXR1c3dW5KVTIzTHpQZ1gxREZKOVF3R0RZcWhUZU5FOElqOUVpOEZGY3RIc1l4N0g5VEllV2s2akV2SUlNaFROUTYxVmZzTnZGQVhxR09HNkl6c25DWVRMYUprV1lvcWhTZDFhUUxVMDgrRzhxbzNCemRaaGMzNFpHZjRERHZxV1hTcEVHbHRyT3ZFUWZPbnpTR2VyZHpESzg4eWY4TzFKV0ErMXhBdHJhZmhFUmFVMXFQVTJHdVppSWt4UG15N2p0NUdXZCtPdzZHOTdxOW5ORDBmb1Fnd01aQ2hKWlVMM2FsOEFQS253NGI5ZXdNbFpibklvM2lsTXhMZGRFSVE0b2RnaHh0UVova2xjTkpUS2FvcVY5YW9CNzQwbmt1N3djYW80OCtDVVNsbkMyKzJ0YThKWmRGcGlRY3BLcTM3SXVtV0pleFBBMG5PVTRYYXVEdFI0NkVQZ080NDg1cnBSdFdVMUc3eDE2N3YvK2xMVkFZL1UrYXgwRmFGcTFuN2x5ek5FcUpQaHhpOXR4NW9vT0xHNzFHckh4cFVGbUFFMkpZYmJSRkdhMmhkUVN1dHFXcG9QMG1ENlBldnZ5Zlc3TXRZWFJHclQ0VTNKZTBtaEZzcE5uMGZNN2dtRTgwOWFOMzFiVElvTnF1a3hwTGEvcU9iTzVDK1VlUDRlWEU2NnJaaFlvd0tXSmplYkRsTTcwY0dDbVNBcHBnWklXSXhXODludG05bERXQXEwbmxNVHpUWDU4YnIwQ0dzVnZKSi9ITktBUnlNalhVUnlMNmJySGFqMXdSMmtWVHNwRjk5Rm1ReEtGd0RpR1l5bHNkVVJ4WTdrSEV5aW1vMTdSVTluUWhMUHBVSFFPbkxiRGlSdkx2TmpnaUZtQ2pCS0ExUlFhby8zS3M3enhCUEpjSTNpc3BRTzNscXVWT2ltV1kxa3RMMEJJOWpaUFBHRlpYRjZBcHY4WnpkMW85WExkNFlOQU9nVmpmR2JKWHUvVGVtbWhPQ2wwRHY4cC82NlV0VUFqNC9NT2V4QTNicldMMWxFWnJJVzcwUUlYbE5SeEpVcVNHSGxIZ1JONURwcFlxYm1DcGNmV0RXdGN1QTR0Y2tGK2p4UkVsUUtsR2x4TnhYUmtoWWdLckVxenNVL2VOb3hIT2tmUkUwMGhidlQ4d3BHRVc1aEUrWTlFbzFqZE44QXVXYjhzb1lVSEd5UmdUMWs5NXJiM29ITEVpOWhZNXRRZUthOTFsVk9ER1J2WEhCNUpYVmpCYXVUS1AvNVlDa1dPS1BwcElZOHNveXdGR29VQVQ2SFNIY2IzZHNnMG1jeVVLVWJxME9EWGJlN0gzR1lmUmhPV2FMOFpyWk1ibXhMUlh1Z0o0NXJDRVJ6SFlRMHNZRk5SaWswL1NGR1kzRmp1dzFKN0JDRWpHakw5dFlaTkVGQlQzc214RktxOWZpeTAyWEZYUlROdTVRVXR4TDcyUUcwTGxuWDM4N0pPTXR0YWpac01EbWVaKzZZN0RDMVBIaUpKanVxZkFwc0pNdlVXNHlLdVAxUTVqTHloY0dZVy8vR1VsVUNqaGtEcmZCa1RQMGtzWkcyakRnVk8vbzZhazRrSXlTci8rYTI0WUxVTmR4VzY0STZrb01QdlcvcnQ5T2VNajJQZlNCejNOUVZ4RXNWNHRIcUdzR2UvQTBkVHZNY05XbEV5aExOMnVQRFRhai9hUnhPSUdDS1dBRTJncDBDalR0RjZaaFVlUHg1dXR1SHVxbVp4TXFaSm9hVjErSE45Ry9MZEhqaWpFWXhaSjVYeVQ3cjRxTWR5aDZPdTBFQXo5dFZZMHBwL0pEbUdJbWNFMzlqY2o1V2RBZlBtTEtFc0JacU1GMkxKY2R5Ujd4VE9aV2dhU1VTa0tUUEtqa2FHYkdPZHRIWWN0NmdUTjJ3YVFLTW54bHhOZW5Fcng5RlBrRDFhdmZQMWdTak8zKzNHZTdkUUhCR1pYYTFYK3RUVGFEVFFhQjIxaitZTlkzYlhLT3FET3BhSXRmR3J2S2t4ajlGeVNTbDQ0ekhVK29KNHRyMFh0NVhUQXZFU3JmalhGVTM0UzEwYjhuaU9tcmhBcDROSWM2QjNtYmhzT3V5RFBMTGRGOFd5Tmk5dTNEYUUxMjJoekR2KzR5bHJnYVlscU1ubEl6aHJoUTBUZFBnQzVYS2w0em5xWTZ3c1VWR0xQL0o2TCtZMCtkRHFpNW5hdkRTWTZYODBsaHBIclQrQlg5ZjdjT2xlV2xsR3picFdxMzZtaHpzUUwvK0oyMXo0WXFFSDgzckQ2STBtZVZGRHMrQjZROCtpRmhIU0gwL3lwTSs1SFQyNHE2b0J0NVRSS2pNTitHVlpBK1oyOUtKazJNZStrbm9WSEYwSGhxaG41UDB1a2NIVnBKeWJlb080djhTSjIvSmMyRzRuMDBOMlVmWUNUVzNNYmZUaHN4eHV6dXBNTEVzMFNYQWVVWTVRNHBWbEZuVGd0QlUyZkd2cklEYjFocERraHB1ZXVSVm90RGNjVDJLck80TC9yZlRpZlZ1ZE9JYkF4c3M0NllVdVNDa2lpaEZXLy9Qc2JDZCtYTzNGR21jRTNzU1llSHFvZ2h1NTZ4ZFIyZ3gvUEk0cWo1ZVh6S1hWTnZXWWpkYXBwZ1hnS3oxQnVLSzA1SlNzamFZN0crdHM3bmVEekd6SXBwaENPREdHeCtzOCtOWldPMlpVZVZEcHpyNVFlTmtOTkFCcnUwUDQ4ZTRoSEwvRUtqNlNxS2htV1Z2RDBQRk03SFljdTRnTTJGMTRwc0dMa1NnMVdqUGZ6TEVKRVMrem0wemg0YzRnTHM4YnhuRThaWWFBSnA0aDRxSWx5aElkbG82T25iM0xoUjlWKzNnR3RwZjlGNVdDeEFCSStydVFLcC9HYkszQk1KYlk3UGg5ZFRPdlYwMnJmZDVaMllSSkRlM1lQT2pHVUNTR3BEWmk4ODM3bDlsS2RNaHFZVE9lbTNtdlBtdFpaeTJVR09ORlJHN1pONFNyMS9SZ1JidGZSWHZPTHNwS29CazBEbFM2bzVqTXkrbWFnWGxrN2VyMFdkWWFhTVprMFBudHVHWHZFTGJiUTRpeHQ3d1N4eklhblRSUzJTN3d4UEJBU3dDbmIzZmhQVVk0T2gweTNCUWR0Vy9rc1Z1ZCtQQmVOKzVzQ0dDTEt3cFBQS1hzZHpyM1RGeklxcHUwZmx1VFA0UU5BMDdNYWUvaGxUZC9YZEhBY1I4ZmJ1ckNxbDRIU2thOEhKQ1ZKNG51QjVUMGJSNXlhYTJrUHFQRnpveDQvbFplVHZ2OW9RU2VidkRoeXh2NjhmbTNlbEhtakNBUXo1QUNzb0N5RzJoamdDT2N4TXUweU1YeWJsN2tnbzNXOHlUbXZ2WnoxRk5seE5ZbW91U0VlZTM0eEpzOStGdTVDODR3T2ZGcU9Ga2FvN242TkxmRGFHb2MrU014WEZzeWdqTzJPM0hNUmpKZXkyeHJ3NkN0dVJ2WjE3WTRjTXdXSjA3WTVzSzlqVUhXWU5JNmF1TGxud0V5M2pGaFRVVCtqclhlQUM4TVA2T3BIWCtzYnNKZGxVMGNGL0x4MW01c0dYS2pQVGlLNFZpQzE5d20wRWw4U29VdXc1OVRhUkt0NGlYalNpdUNOTmkwZGxTSTF1TXVkRVR3N2ExRCtNaHJ2ZmorOWtHdTcyeWtyQVNhYm83MG0waU5ZODlBR0I5N294Y2ZXRXBqc0JaTW1OK2lQUGpOWUQyaTNpZk9KdU0xNG5Edlg5eUphemYwWTQ5OUZPNklubXlwbGtuaWh5aU9vSjVMdTg1WWlyblQ5eW84K01BVzhSSkpOMlJMaEN5OURPL1JtNTNzV2ZLaDNXNGU0NjBjR0VWWE9QNDJVMXNVT05TZWNMY1VlNGgwaEVheDFlSEVncTQrVEd2c3dEMVZ6Yml2cGdVem1ycXdzcytCZkxjWG5hRlJqQ1pTckpFVkVKbVJtY1hBclRvVHl5T3QrbGE1MGl4U2hUdUdoNnE4T0hkbE56NjFyaCtUS2tiZ2llMC9ueThiS0d1QlpxUnhvSDRreHA3NUY2MjJLWnVaRmhlMWJZMUFwOTJ3TE1kcDNiUlYzYml2eUkyQ29RaTdGb20xeTFRMFNDTTFqNUY3bFN1V3d1TCtNTDViNGNIeFc5Tmppc2hzYkczVWx2Z2lCRGhhTU9PY1hXNTh1OXlMV1owaDVveUI1QmlQLzR4SE1SQmswcWY1am5LR2pOYjJTQmoxL2dEYjF0WVB1TENpMTQ3RjNYMTR0Yy9CWTdmeUVSK0dZM0hFakxpUWxwcFNLOTBZZGNnZGlGVk1ORjZYRlRlQlJCSXZOSHZ4eFkzOU9INXhPNzYzWXhDdmQ0VVFNbVlWWkJkbEpkQ1l0REpoSE93U3RLRFZoeTl1VUg2UGk5Umk4Y2E0akF6WTJvaXRvbVVwci83M0wrM0V4YS8yOGppa0x5UStrSnJYQ0JISUpGaU9CUkhvaWFTd3pCN0IxUVZ1VE56dTVEajlSN0dTeEJRbFpmeEdudjRxOGJZVG44Z2Z3ZTlabEV5Z0o1eENNS2tjcXBnRFNVTTJJV0lDeEFDOE9qSWNqNklsNkVmcHNCZDVUZy9LaHYxd3htS0k2cmo5cXF6OG83bWMyZ3dueHhCTVNQZ0ZmWkhlcEhBUGxjTWgzSlEzZ09PWHRlTjlpOXJ3cHhJM1dqeHhYdmd4QjdSc0kvVzlTVFBXNUluaVJ6c2R5blpHM0V0cklDa0dmNXVwNmxmS0VGNmdjTDQ0SWI5M2NSZHUzRHFJUlMxK2JvQjY3R0krSkYxYlNJazRXMzgwaFUxT1Vmc2Z2OVdGbzlVcU0rWXlUK0pCd3E1YXlvdUVBRWdMSEo2ejA0MVBGM2d3cFhXVVZ4aWxPWEI2SEdYb0I2M3RXU0ZFRzZncDBiZ3lta3d4bDZIeDNHZ3lpY1I0eWhBK3BlVEVJODFlaWNUUlVKS21BY1ZST0JMbGNXY210ZnZqdUxmSWdZKzgwWVAzTGVuQ09TdTY4RktURHhHZTJKcWRsS1ZBazZhbWUzY1dkZUlwUEZUcHdTV3Y5dUE5RnFXSDFrS3lnN0ZGWkJUZlJ6VnVtOStKODFaMjQyZTdoMURnaUdLWUFxMGFIRXcxN2dNb0ZBaHM3bGdTeSsxaC9LVEdoN04ydWZCZXNxWHBvS3ZHVkJvMWJtT1BmOWsrWnJPVGcvOThNbjhFdjZ6MTQvR3VVYXh6Uk5FUVRCZ2lwZm11aXVPb01xVDl5OUFtcHFOVGdFYktGM2RzREtYZUJGWVBSdkdrTFl3WGV5TFk2b3dobkFHMEZuOGNMelQ3Y2RXYVBweTB0QXRuckxEaEo3dUdzTU5PYTM5cmlHY2ZaVFhRZE0rdlAvMjY3bEg4WkpjRHh5L1dTaEFTSVUzWExNTytadUY2b3Vxbi9UWjgrRlViL2xicFJZa3J4ajI5Z1NzTk5sTUhhZExZT0N0SU5ycWkrTjhxRHk3YjY4Yko3TzF2anRYSTNpYWVKRHFpbGpZSmlKajV2aTBPbkwxekdQOWI2Y1BqdGhEMmpjVFFIRXlnTDVLQ001YmtXUVRrTjBsZUtxeW10MmdJdVFaTUxJSjhwUWs4dnNRWWw0dEUweHAvZ3FmdlRHa2J4ZmVxL1BocXFROVQyOExJSDBrYS9walVXWkdqOXVMMkFMNjViUkFmV05LRjl5enN3QlZ2OUdKcGU0QUQxaDZ1TCtWL0FtVXAwREpJZlhjS0UvNUNrdzhuTDlXYVJvdUQ4WDcyTkJVbGk4VkhDb1BRaXZjdWJzZlpLN3N4bzlxTFZsK0NOWm9tVjFOanRUUmxoVHlZQURBU0gwTmRJSWtudThMNFJxa1A3Mk5SVW1aaHAzRTFDdXlqNXJCcE94eVpDSTdkN01MRTdTNmN0OXVGeS9hNThhMXlEMzdYRk1DelBhTXNuallGNHZBbFVqeEdzb3FQakRQRjVlaWNNektHR2w4YzZ4MmplTm9Xd0cxMVhueTVlQVQvdFhjWW55Z1l3UTlyZkZnMUdFVlRNSWxRZ29BcmRlZUpwckRkSHNSUDlnemg1SmNKWkcyWXVLd0ROMjRiUUt1ZlJFemRyZVdBbHAxaytlWTB2aUpWUDYzdWVkckxwSUcwR3F5dEljUFRwOUhvU0ZrNmVoWVpaeWtlQ2ZYaTVINWtjRFFPSzZBOVBCUTNVWWs0RFlsb0RZRWtWdGdqdUxNaGlHdUtSbkRLRGxLVUVPY2F4QVFLNW1OWmxVYThTQ2hJcTFyQzE1Sk8zZUhrV2R0ZktobkI5NnU4SEpQa3p5MEJUR2tMWWxwN0NOUGJRcGplUG9wcG5PaFlrTS9kM3hqQ2JiVisvRitGQjE4c0dzWi83WFhoNGoxdWZLM1VpeisxQnZHR0k0cWVTQktqcEpsVVpCOU5ZVVB2S0c3ZU44aEJqS2dPYU94NnpWdDllS1RHQTA5TUJaN05yUEFzb3V3R1dyb2lrRGU2L0FuTXJQYmdVMnY3TUlISGFMU2Nrd0NPZ2NWS0VLVU0wVkd5MkFkU24yL0greFpUSSt2QjhrNC9XcnpLeTkvQzJkSm1JaHM2U2xONVFzRlVhd01Kek93WXhkZEtmYmhnendoTzJlN0U4VnUwQTdLSWphSWtJYURKakFEaGJtb0dOL3RTYWk4VGN5VWJEY2dKTkRYSHNzSU5YOHZiTGh5ejJZWGp0N2h3K25ZM0x0L3JadEF0NkEyanpaaXdLVnhKeE1VeGJPd0w0NDRDTjA1Y0ptUGFZMGdidThTR093dmR5SE5FV0JTMWN0QnNwS3dHbXZIaFdhSVIxQkZYNnd6RWNXc2UrVDhxTUNrUVRaaW54Mk02Tm44N2psNUlvcU1FV2pXY2p4ZDI0S1JsbmJqaXpXNDhYRDJDR25lY3hVTjVsand3dmVIUnZza2h4TkE4anFGb0NpV2VCSjdxQ3VQSDFUNWVUKzFZY2o1bWdJaXEzOVJTYW01SHh6VndCRHdTM2s2YkNNeTViOFFsOWRqUDRKUWNQZG1OaitkNWNGdGRBTXZzWWRRSHlTTWxpYWdPc2FBS1QzNmUyK3hoM0xUWGdkT1gyM0NNbXBsKzRwSXVmR0pOTDVhMCtSRk1wTml2a3JzV2N6aVlkWlRWUUNQaXBxTzFGbHFFUzQxaGJwTVhYOXpRaC9jdU1vT29zdmJSR0tOcEorVE1LVFVpUGhMWWFNejIyYmY2OEdEcE1QWU9qc0pwY1Q4U2ppYmdzbTZiQ0pTZFVES0Z4a0FTbTV3eHpPMFp4WU10QWZ5ZzJzZGlKVVhZK2dDTjVRemJtMWFRYUVXS3ljRzA4a1NMblZxalNUNlhGSmI4NGozRCtFS1JCeitxOHVLdkxVRXM3QXRqNTNBTTNlRWtZalN1eXhoYk5ZekVzYkRaajUvdEdWTGlvdExHenUvQWhhdTY4YmVLWVZTNkpSS1huaWxnVkhNV1V2WUNUWDF3czVGYk5HSmo0eWgxUmpDNVloaG52dHlGWTJtdUdubnU2M0ZZcG9MRThJbWtmUXJtbzBSTTVXVkMzaU8vSzNaaVMzK0lGMEFrelo3MDhYcldzeElrTmNpTXhramxNWTNIc2RRNEhCVDB4eDNGek00Z2ZsYnR3NWVLZlBqSVBnOEQ1ZnpkNUQzaXdwazdYVGhqaDVQVDZlcjNqQjBPbkw3RGhUTjJ1dGlNY01GZU55N1pPNHdyODBad1E1a0hkOVFIV0JHejNSbUZQVUpqS2xVZkJodVNtSk5rY3lTbDBkUDFQbnhsZzUzRlpOMjUwTHVTY3phdDkxM29DTU1iVTRvZjYzdGxLZEt5RjJqUzE2b21UditrY1hFekdDZUgzQlIyRG9ady9lWituUEZLRjArUEVTTzFLRDlNOWI1Mk50YWcwOEFqc0RWand2dzJ2RzlSSjg1WTBZMXZieHRrRHhKSFpJeHRhTktRTFFzT0d2RVdhVWZLcG8zSFJNUVpFdU1VOUNlRm9XZ1N0bkNDeDAxbFByRnZQZGNkeHRTMlVkelRGTVE5alg3YzIram45YlRONU1lOURYNzhwU1dFQlgxUnZPVklzTEc3SlJSRFR5VEJwb0NBMGt4YVFhK3g1bytObzNBd2lsL3RjK0RqYi9iaXhHVmRtS0E5WmFoVFdkaUtMMjJ3NDhrNlAzY29Fb0ZMVmFoSzFxQkEyVVJaQ3pUOTJjMWZFWS9raUtpOCswZmpXTmJ1eHcyYjdUaHVVUWNtR0Z4TE55NDlYck9vL2cydzBiYnlLdUhqblRqekZSdSt1cWtmMDZzODJOSS9pdDVRWEx6K2pRYXR0Wk5hWWFKbmdlbHlxcEliZGpuNVIyTW5lM1FNTGFFa0t2d0o3UFBFMlphV054TGpYL0w2SjNjdFBqWWNRNmszanM0dzJjbkV5NE04OWpWSDV5Y1p1SkRua0RHL2NqaUtoUzBCM0w3UGhZdFc5K0Q5U3l6cmZTOXN4L3VXZE9CRHE3b3dxV0lZTmJTT2dMS3YwVjlUOVNON09hQmxFZTMzcWZtQWJoRFNpNU5XTFpRY3c3VEtFVnl5dWdmSGtTSGJHSmVaWGlJR0IyTXVwdHkzbEt1V2VWeTJhZHgyMW9vdTNKcm53TXF1SU5wOGNmWWtJVHVUeEZ0VVhFNkIzeG83T0szTWl2T2xIOWNOV1RkbVN1WmNPZk9Qdms5ZHd6L3k3c3Fsa1QzNHc4a1VCc01KRkRqQ21GYnR4cGMyOU9HRUpaMmlqZFVHL0lVZE9IWnhKODViMVkwZjdwYjVlZklPaWtNckZ5NTVsaHFIWmlGbExkQ1lMR0tidFlGcWlZY2J5aGhRT3h6SFl6VmVuUE5LcDR6WEZKQ0VxN1ZpQW1rZmpkN2RZbStqeGVkNUFYcmx5cldnRGNjc2FNV3hDOXR3Nm5JYnJselRqNXYyT0xHMExTZ0dic1BoVmtSSEtadVNKdzAwV1lHa1NYTkI2M1htT1oybHNXdGRDVlNmVTl4TG55ZUg0ZHJoR0taVmtRZStIZWV0N01BSlM5dFViQlhwYU1TODBZRXpWM1RoLzdZUElvL2N6OWhteG9OUW96anlhQUdhSVUxbUdXVXgwRlFQcXh0enhreGhuZWdmMllvS0hCSGNuamVFU3d3Tm16SlVLOUZRUEVrMEI3TUFqVUdtVEFHR1VWdCt5ZFhyL0ZYZCtNYm1RZnloZUJnTFdyeThpQWJOQWhDUjBteXA2U1d5SUVlQmhFWE5ES0FaVitsM3pEak8rVmllSWM3VmNhenZDZUhKT2cvdXlIZncrbkU4RnRQdnBUMWlXTFBhemxyWjcyd2R3T0lXUDl4UjdXTjVZTUNuanppemk3SVlhRVFtc01RUFR6ZEJBWjFWZEhOSFU5amFGOEpQZHczaHRKZEZDV0I0OVJQUUZuWnlNc1pzcXJjM3ZFdjB1TTJ3eTFGSU85RmVrdTNwNUNVMlhMMm1HL2NXdWZCS1I0akQyZldGRW5CRktNS1Z6S28yQWFJQlpOM1I0cVlRSDFhdVZwYUxqTGVqSVZRa05RWmZMSW1oY0pLRG05SnM2S2NhdlBqZTlrRmN1TktHOXpEMzBockY5UFhqNlAxUFhOYU9qNzNlZzJmcnZlZ0xpc3VaZm40YVNXR01MaUliS1d1QnBodWNickJtdzVXZVZ6ZE1mWTRNenRUZ04vUUVtTE85MzRpYXBjY3FXdVd2SEpGcE8yMUd0Z2FoNVQ1OTc0SU9kc0E5WVFrdHBOR0Z5MS92eFEwYkIvQzdRamRlYlBMeHVLZC9WQlpBVEd1cEdqOThUSlhaTExabFhHUTlUcHJMY1FSU1FLTTNqblhkUVR4Y05ZSWY3UnJBMVd0N2NQN3Fia3hjMW9uamFIV2RoZVFWSXpFdFJUVFdaVzdEZXhlMzRlcDFQVmpXNWtlYkw4WUxKQXB6MVBWbkJiNXd6bkZ5YXJZb25MS0pzaFpvUkVZYnpUeWd4UjlycTFWa0gwMWdYVThRUDkvandLV3Y5YkEyMGpSaWEwMmtWdi9yZlZJZVdMZ2RjUVhseW1WeVFHWDRYdGlPOXl6cTRNWisrZXZkdUhaVFAzNjBhd2kvTDNaaFZxMEhpMXNEZUswcmlFMTlvOWd6R09HRkVkdDljWFFINDJ6ZjBvbjJLUkp6L1VnVXhjNElkZzZNWW4xdmlLTlFQZGZneGQ4cVBieU93UDl1SDhCbjF2Ymg3RmRzb3V5eGlyNEdCMU5UaFZTSFFFN1gzOWhpeDVQMVhuUUdFaHdiUklOWmEwTjFwY21XS2FKbko4eXlIR2dISktPTlpNRFFzc2xpcEQyTVgrYzdlY3pHM2lOYXhjOGNTb0JtS0VqNHVEbCtrNG1qS3RxVzlwYzBUQVRhdGN0cUZKZlpCQ2N0N2NSVmEvdnh0YzBEREQ3eUpaeFI3V0d1dDZRdGdHWHRsUHhZMnVablRyT2cyWWZaTlI0OFdPYkdiZmtPZkgvbklMN3dWaDh1WE5tTjk1Q1l5L1Bwck81ak10RlZnMHZHWkZRVzhlMDhkbUVIemxqUmhhOXN0R04rY3dCOW9aU3hzcWkxeXRMbnQ5RWgyazhYYmJPTmNrQTdLRks5TkxjU0NtWXE0NllLZDVTNXpObXY5SmdCV0EyZ2lSaHBUcmRSU29UNXB1R2JyMTlrV2NiWE1nNHl4VkpSc2xBZXh5eHN4L3VYMm5EU3NpNTg4T1V1bkw3Q3hpdVJra0xsd3RVOW5DNWEzWTBMWDZYOWJseXcwb1p6VjlyWWZrZEJYK21lRTVaMkNlZmk4VmVyekNEWElpRS8wenE3WEpWRGRRUUVzdTl1SDhEdWdRZ0dSMU5HakpTMFhpaEhCNlFjMEE2S3RDSFpOQlFUa1NHM21zQlc1OFUzdDlweDFpdGRPSVlWSWhhZ0dKeEJjU2Z0Nlc4TjBHcHdMc3YxVnJFejdaak9XeWZMTVoybndaMDBnQ1JwN1dqNnZzVTBrWm1mMmo5eFdRYyt1YllYOXhXN09PQ3NsNVlBSm53eDVZQjJNSlFEMmtFU1NVT2loN1JveWkxRzdjVnRQdnpQZGpzdVdOWEwzdXNVSTlKc3VDUUdXaHF2SHN0WnhFa0RqTmFrUVdIc3k0bzJJdklwNHppTGZucGZpNmdXQll5aCtiUUNpNTdkSmJQSTZYd2E1eEtnMFhYSEx1ckU2Y3U3T1BEcFZIWVNqaHJ2clRkeUhPM2dLQWUwZ3lScFN1bU5pclpJVFU2OU95MXNXT1FNWTNxVkYxOTRxeDhmWUM4U2k1ZS8ydGJUYm5SajFzQVE5YmtwcGtsNE84MkI2SG9yNk5TK0FTNE5abHIwM3VSS0FpZ3pUMjNyTTdpYUFTeDZsaWh2Uk14dHgzRkxPbkRtSzkzNFRiNGI2M3RHMFV0S0R6MkpsZCtkdWgwZDl6RkhmNDl5UUR0SU10WFdxbUZwVzY5aDh4V2Z3S3JoR0NzaGZwMDNoQ3ZYZE9PREx4OVk5RE5GTnF1SXAwR1JidUFXSTdjR2h4VWcxcFFlRHM4VUU5V3pXYmxpNVhiNm5Ba3lYYlpMWCt2RzkzWU84b0lVTy9vamNJUXBxS3F3Y2hHZkxVRExjYlNEb2h6UURwcW9nVms4ejQySm5QcUkyZ0hnaTZkUTRnemp6K1V1WEx1cEQrZXU3T0xwSThjU1FJajdLREFaaWhMbWJOYXhrajdYcHRacTB5QWdrRm5zZEdsaXBna3d6YzNNL0JTWW1CTUswQXdRc2hqYXluYkJNNWJiV0l0S2F2ODN1NE53aFVYaFlSVVY5UXViSFU5MmV1TWZLdVdBZHRCRWpja3lsU2Jqakd6UUZzM2JHa01va1dLYjIwNTdHRE5ydlBqcTVpR2NzYUpIS1VCTU1WSm1aMXVBeERZMytyVnlNNVB6R1Z5UXJ6TkJaWTdGT2prQUxMbEhVZDU2ekdXSW5SWWdtNXl0bGFlOTNGWG9abHRiTTYxZUU2TjVjK0xaTDRCS0o2TmJTZlBEek5IYlVRNW9CMHNzTDJsYmtCNm42S1RrUitPY0lVL3lkUC9ha1JoV2RZVXdzOXFMMi9ZNThlVU5mVGh2cGFqWmFTWjJtaGhwaUhZS0ZNcExYaHU0VFRGU2c4UzZyVGdZZTNWSWdCd3pEK0ppQXU3M0xPckV5Y3M2Y2RXYVh2eGcxeEFlS0hOalhvc1Bld2ZEN1BMRkljRlZoMkk2b3FuM05GQmxjcmNjMFA0KzVZQjJzR1EwS0FOYXhwWTE0STRoU0tVaFVacXNMMGJtZ0JpZWEvRGg1N3NIMmVYcHd0VzlPSHRGTjA1WjFvWGpGM2NxODREbVBnSVFBWm9DanZZZ1NlTktNZzZVNDhMRkNHaWlEQ0YzcWk0Slp2b3kyZHg2OGJFMyszSDk1ajVNcW5CaFMxK0lnNlBLUkZSNUwrVU5xWmlWaUlnYWV2b0tlVEUxbHk1SGY1ZHlRRHRjc3FKSmNTLzZTUnV4Nk5PcVVYTFFuZVE0ajMxb01iNFNad1R6Vy93Y1UrUjcyNGR3eFp0OW1NaktFKzBucVRtV0htc0pkNUxJeWVsaUlCdkIxVFdpT1ZUaTVQeE9EcVZ3L1dZN2ZsM2d4ck9OZm16dEQ2UEpHOGZBYUlLWDVDVVRoV0xJbVM5b2dDN3RuSHAzY2EyeUhNL1IyMUlPYUlkQW1RQXlOeXlLa2JRaGl4WWtEUXVjY1lhSUltNTErQk1vZGtSNGFzcUMxZ0Flcnh2Qlg4dGN1QzNQZ1IvdkdzSi9ieHZFdFpzR2VHYjI1OWYzNGFPdjkrSGlWNGtUZHVPaTFWMGMzNTZXUlBycXhrRmN1OUdPYjJ6cHg0OTNEdUdYZVE3OHJzU0ZxUlVqbU5Qb3hhdGRBZXdhaktEWmwyQnhWc0lNN0lldURETEx2dC9yV2d6NE9mcjdsQVBhSVpEaEVKdlJ0akxWL3RiajFxUlBwdDF1YWNINmJEQ2VSTTFJRkR2dG8reEEvRkpMQUhPYmZYaWkzb00vbGd4ekRNVmI4MXo0VmQ0Z2ZsL2l4TFJxRDU1dkN1TEZaaCtXdGZtd295K015dUVJZWtZcFZJS0pqdlJpN3cvOC9Va0xpNVo3TGNNeXNha2RURDQ1eWdIdFg1QkV4QnpqSldoSiswZE96SzVvQ281SUV2MmpTZlNHa3VnSlVrcncwcldENFNRck1keVJGSE1ydW84ODZtbmNsWVBBdndibGdKYWpIQjBCeWdFdFJ6azZBcFFEV281eWRBUW9CN1FjNWVnSVVBNW9PY3JSRWFBYzBIS1VveU5BT2FEbEtFZEhnSEpBeTFHT2pnRGxnSmFqSEIwQnlnRXRSems2QXZSUEJ4cjU0Z1dpU1hqQ0NReVBVb3FyWDBtamNUTjI0RHVoZUhJTW9WZ0sza2dDSTZNSmVNUC8vN3hwTlpWSVlnd2pScmwwMmVKY1ZuMHYrZFJTS094b2NnemgrQmpDaVZSNmlsTTZ3UEcwODVicjlIWmlqSi8vdG1HMkZkSHpZOG5NY2txaVk3NUlrczhmaUNoL2J5U1pjWi9Vdjc2UDFtVFRSTzlzcllmTTU2V2ZPOUQ1L1krRmREMm1sU3lkNkZ0RUUyT1dObUxtOS9mZWtlNmo4L1ROMDhzUTUrUG1HbTcvV0RyaVFLTzVXeExuWG9oZWVrZUhCNnRxbkZoVU5vakZaWFlzcHQvU0lTd3VkYUtzTjhpVkpBdXRpSHM4VjQzcEsydkovQUNiYXFQZkUwT1J6WWMzR3B4NHVYSUlyOWU2VU5IdjR3cFAvOG95KzhvWFM2RFJHY0x5eWlFc0todVFWRzdId2pJN1hxMTFvS0l2d0dXbkQrd0l4dEhxQ3FONklJU3FnU0NxQmdLb0d2Q2plc0NQR25zUTFYWTVYajBRUkEzLzBya0E3OWZhZzNJTkh3K2gxaDdnUk52TnpqQUdmREZ1YU5iUzZRTFQzMWh5SE4wakVheW9Hc0xDc2dFc0xodkFrbEw2SGNUeUtnYzJOZzJqeHhOUm52YVdHV1hqUUtNamhMVU5MaXlwR01TaU1ucFBCNzhqM2J1MjNvMGV6eWhHNCtaeXdDVzlmcTZIaFdYOVdGaHV4Nkp5ZVI0bG80N0s3RmhVMXEvcWlxNVYzMUxWSHoySHY2KzZyN2lINnBGaWtsaW1sdW9wRU9xSE91Sm1ad2dycTZpTWcxaFVybi90ZUxscUVCc2FSMkFiVVJHNk1xalpOWXAxalM0c0szZGdVZWtnRm5IZFVMSmpRNU1MUWJVcUtWR204L1IrN2VzZDBCRUNtbGxpYTF4RUlxckUyc0Vnbmkzb3h5OWZhOEgvTEszRGZ5K3V4WGNXMWVLN2krcXhwSHdJM1o2SU5EWkw1WE1leHB3VTA4TmNuNk4vMUFOVzI0UDhVYVpzN2NhdlgyL0ZEMWJVNDMrVzF1TUh5eHR3NTVwbVROdlJpWmNyQi9rNjZoMzExSTlJSW9WMmR4aUx5d2R4ejlwV0x0Ti9MNm5sMzl0ZWI4YlM4a0YwdU1PS0l5ZlE0aHpseHZtSDlXMjRhMjByN2w3YmhydnBkMDI3cExXdHVHc3RuYVBqTFNxMTRwNDE3YmhuVFJ2dXByU1d0dWxZSys1YzI0WnBPMng0czg3Sm5NOGs2M3VPSVprYWd5TVF4NDZPRVV6ZTFvWHZMV3ZBZHhmWDRUdUw2L0RqVnhydzRNWjJGSGY3OWdjYXhqSG9qMko3MndnZTJOaU9uNzdTaVA5ZVhDOTF2N2dPOTY1dFExRzNWem9pUlF0S0I2UWVGdGRJWFN5aGIwWDNXRk10Ymx4Y3cwbXVyY04vTDZMamRmanZKWExzUms1MXVIRnhQVjRxR1VUWFNBU0psTG1LbW54Uzgvc1M1KzN6UnJHNVpSaC8zdHpGOTMySHkxQ0RINjVvd1AwYk9sRmc4MlY4ZlhuTGZwL2NkOTliSGZqUmNucEhWZjdGMWJoL1F4dGNJUUtvcmhHOXBXai9TWG9IMkQ4NE9vSkFVNHZUWlJTVkY3eUxKekczcUIvWHphdkJhZE1LY1BLVWZUaDU4aDU4Y1BJK1ROM1doVWJIcUloNDZtWnJkVXJ1NWg3OXBaZ2QwV1FLSmIwK3pOelZnNnVlS2NmWk00cHh5dFJDbkRVOUgrYzhYSWl6WnhSaTRwUzlPR1A2UG54K2JobG03dXBHYWE4ZklWcmZTejFuT0pUQWp2WVIvR0I1UFNaT3pzUEpVL0p4OHVSOFhQbFVHWmVyeGg0dzNzM3VqV0I1K1NBdWZhd0lwL0IxQlRoNVVoNU9tVktBTTZjVjRjT1BVU3JoZE1sanhiajRzU0tWU25IeFl5V1NadEV2blN2R1JZOFY0L3I1Vlhoa2w0MDdJNk1halRxZ1B4THVqY1JpWnlpT3YyenB3Z1V6UytUNVUvSncvc3dDZkgxK0ZUWTJ1VlNqdFFZa2tHM3FJSDd6UmpPdWZMS1UzM0hpNUh4T1g1aFR5VDMrZ0Q5bWZLK0hkM1ViNWJ0NEZxVVNYUHdvbGI5TUVtL1RleFRqdzQ4VjgzdGVTcitQbHVEQ1I0dHg3c01GbURobEgwNmNUQ2tmSjA0cHhBT2JPbEUvR0VBc1NmRllUS0FaVytyaGtlUVl1cjB4M0xlK0UyZE9LOFFway9kaTR1UjlPTytSSXR3d3Z4YnJHbHhHNEFYcnRDU3FtOXFCSUc1YTNZeVBQQ0h2ZVBMa3ZUaHA4bDVjUDY4Sy9iNVJOV1hJckY2VDVOc2FSL2xuLzZzT2hvNEkwQ1RtQlBWWVJLcndhdUU4K3Y0MER0alE2TUt2WG0zQzZkT29JdWlEVTlxSEtkdHNhSFNFa2VTbFd1bWxaUkppV2w3NnhkVnlsUVJjbXp1Q0J6WjA0ckxacFRodE9vR3FBT2M5WEl3dnYxQ05ieStxeDFkZnFNRnBEOG1IUDNONkhpNmJYWXdwV3pzWmJMUXlDdVZKYTVUNW8wbmN1NjZkeTNUaXBIMDRhWEllcm55NkRBOXQ3eFNnTVNySCtJTVdkZnR3L1lJcW5EK3prTXRPbmNYNUR4ZmlpM09xOEx1MzJ2REF4ZzVPRDlMdmhuWko2dGdER3p0eC80WXUzTCt4QS9kdmJNZjlHenN4YTA4djNtcHljNCtlOXFwR0JjaDc4OXJXWXlrOFc5U1B6OHlweEtrUFNXZEY1Zmo2Z2xwc2JIS2J5MUlwUnFGcnNzY2J3Uk43ZS9EVkY2c1lZQ2ROS3NESmsvZmg4M1BLc0xISmljR0FGc25Hc0w3UnhlWDc0NlpPM0wrcEhROXViT04zdVg4VEhaUDNvSExmdjZsVDNrZTl5d01iMjNESEc2MWM3OVRwNkc5Nzh0UUNQTWhBQ3pMUXJBMVlYbGQzRGpSV0hHTXhmVzZoSFo5OXZoSm5US1BPYkIvT2ZiZ1FYMXRZaDNXTmJ1TmVNNGNVeHNmRzBPZUo0dkY5ZmZqcVM5WGNVVTZjWElDVEp1Zmp1dmsxelBHTXkvbEhoZzZ5NmczVnV4bFN6MUxsaDB4SEVHaDYycVFXQ2RKbjUyNXFjdU8yMTVweCt2UUNuS1E0QjZXcDIyeG9jb3dxcFlESnVZU3NyYzlzZkgzZUNPWVYybkhEU3pVTUVHcDBaMDB2eEhVdjFmRDQ0STA2RjU3YTE0OXJucXZrWHZZa0JrVWVybjJwQ2svczYyV2xpZlZaZjl6UUlmbW82d1JvWGFnWklJNG1uNEN1SXhINGV5L1g0NUpaeGVyYWZmam80Nlc0WlhVenRyV05vS0RiaTBKT1BwV3MrMzRVY1BLcDYzeW90QWZRTlJLV2R6ZXF6ZXpseldmTHYza2xBL2ppQzlYY2dSQkgrOURNSW54OVFRMDJOaFBRVkgxYlB3SEcwZStMWUc3UkFHNllyK3FLT1BIa1BIeCtUZ1UyTkExajBCOVRGVHNPMjBoWWxVL0txY3N1eCtTZDVKeGZ2WTkrRnkvZXFIUGlMNXU3Y040alZEZlUyUFA0T3orNHFVTUJUUVZqNVVlWlBNa29zSHBwR3VOOTVjVWFuRTZTeitROGZPaGhlc2Q2ckdzWXR0U0l2a002YzNxSEY0b0g4UFdGOUk3MFhlamVmRncvdnhwOXZxajVXSFczMFZyTlNqY3IvRERwaUFETmJMTG1LcGJwMVFlc3JuYmkreTgzTVBlaEQwQTlEdld1ZjlyWWljcStnS3kvcGErMzNtak1BamFmVldYMzQzOFgxK0xpUjR1WkE1MDhaUzh1Zjd5RXVVb2dTbU9PY1JaSGYvVmFLejcyWktrQWJVbyt6cGhXZ0I4dXIrY1BZMmo3eG9FL3J1OWdNWkI3NFNuN2NPWFRwWmk2dzhZS0RQVlcvRnMvRk1MUFZqYmo4c2RMRmNEejhjbG5LL0RYTFYzd1JrVTBraDdhU21iNTVSMTBqcVlJUkJ4THprc3pzRjVwMWkwd3YyUUFYNTVialRNSWFKUHpXYXk2ZGw0VjFqZEpieThkbTZvcC9obGpvTTBwR3NUMTgydFVoME1nTGNEbjUxWmhRNU5IQVMxRDdGZmJGSTZPdExoRGdSaHpEUnBIOVhxanpDV2N3VGhyVC9XekNLUUxTKzBzRXN2M3pjT0prL040ZkZnL0ZHQ0pRQjRnWTBrVGFPbEVRUHZ5aXpYTXRVK2FsSWZ6WnhUajYvUHE4UllCVFVrWDlKN0dTR01jK3dOdEVuWGllU3lhVTZlczN5dXRqbzNPeUt5eWQwSkhCR2hwWktsTS9RYjBRclAyOU9ES3AwcHh5dFFDSlVmbjhjZjQ4WXBHcktweElKcWdoZmgwVDVNT1dMTmhDdVYzZTNIWkV5V2NGNEdWeGdOZlcxaUQ1NHY2RUk0bitMbTJrUWdlMjkySEw3NVF5UTJNeEFsNjduWHpxcERYNVlWN05HNDA0ZnMzZEtneEdqWEV2Ymp5cVJKTTNkNk5tZ0ZhR04xOHJmckJFSDYrc2hrZmVieE1PUEtVZkZ6OWJBWCtzcVVUL2lnOU43MmMrajV6dzhLZDlVZFhFYll5engzbzQ4OHZHY1NYNTliZ2pJZWtJWjA1dlFDZmVLWVVyOVk1VllQSnlFTXBDK1lXOXVPNitkVTRhY28rZkpERXVpbDUrTUxjS214dUdzYVFuMFFyVldiK2RuSWZWYjg3Rk1mNkpoZVBiMG1aYzg4NlVRRDljVU03bnR6Ynh4cFdUZDBqVWRiNlhmeG9rV3JzbEV5Z3NYcGU1YzgvRm9uSDdHQ0FKV1VEK09xTGxUaHRXaEYvMTNPSm84MnZ3VnM4UmpNYWhMclBCTnFMeFhZV282a0RKMjVQMy9INmVaWDgvdVpyMFY5VjM2cUpHV0MzbE8xdzZNZ0RqVXNyaWY2UmJhWnpKSUk3MTdUZ25CblUyS1dSVUdXY05DV1BPY0xmdG5UQk01cGd4WW5XbnNuOXV2bFpXZ0FCemViRkpiTkorWkdQa3dsb2t3cndyVVcxZUxHNEgrR0VqQVZvYlBKc2daM0ZSUmxQRVFmTnczVXZWZkZZeXhOT0I1cUlzaUkrVW9mdzBEWWJxK1dORHpBdVFQdlpLNDM0eU93U1E3Rnc5Yk9WcktUd1I2aWowUDlVUFJqQTArVzNBa0dPbVEzTzhvNXByMnZ1a09qNHBSZXFjUHBESXJhZU9qVWZIM3FrRU1zcUJ0TVVCRllTb05seHd6d2F2MUNISXlMNzUrZFVzamh2QlpvdWk1YW1nakhTR1BzeGFXc25YMDhpOWNlZktzUG41MWJpcGxWTjJObnVNY3BJSGR0Q0F0cGpTcXdtb0UzT0U5RnhpRVJIdldLbzhlYm04eXkxOXVTK0hsdzJ1d2luUEpUUEhQR2NoNHZ3TlZLRzhCaE5yckhXRnQwMzZJL2dwYUkrZkdOK05ZT2IyOWJrZmZqTWMyVllWKzlrMFZhTHY1M0RZUjQ2eUJMaVVtdWNVMXFkSHpyOWM0Q21Ta3ppbWMwVHdjdFZRL2lHd2RieldLdDAxb3hDbkR4MUg4NllYb0R2TEs1SGFYY1FJNkVreHRpNGFjS0x0eklxb2FUSGo4OCtYNEZ6S0E4bGdwSVM1TkhkUGF6eUp5VkgrL0FvcHUvc1p1MGFBWTI0SnpWTVVvMjNPa2Rab2FJcm1NZG9TdHloajBSYXg0ZFk2NmlBcG5vL0ZoMWZhY0RsczRzNVQycTBuMlNnMmVCam9GbUxTU1VuMFVxU3ZKTlZERFpCa2ZsOWRTTTA2MUx1SWMzdE5jK1g0ZFNIOXBxZ21aU0hlU1g5U0kybkxPTmtsYys0QUcxT2tRQnRJamQra1FBK082ZVNsU2lrRE9FYTU2cVFmMHJueEg4b3p5ZnpldkRSSjByeFFlWVUrVGgvWmpHK1ByOGE2eHZkeGh1MHUwZnhRbEUvYXlPbHc1SzYvTk9tVGpRT2hYaU1wdC9kV2txVHE0blM1NjliT25EUzVEMHNYZEQzSU8zeEYrWlc0L1U2NG1qV0d0RTBoa0YvR1BNS2UvSE4rYXBUVlRvQUdrdmY5VVlUSHRnZ2lpcnFVTitzZDZQZkZ4ZmxteUY1bVJMVTRkS1JBVnI2bXh1SHlOQzdwc0hGNDRqelo1SklJZU1nVWxKODVjVnFuUDVRSG4rOFMyY1Y0eWZMRzdHMXhjTWFPS3UzUW1hK2RLREpHV0o3RlFHQ2VrNzZJQmZNTE1aUFgybGlCWVlyRk9jQk8zRTVVanRUejNqUzMvYmh2MllWNCs0MXJSZ09rb0hjelBnUEd6dVl1OUpZajBTT2p4TkhZMldJRm8ya2FkUU5oZkRUbFkyNC9QRml2cFk1MmpNa09uYkJUMlBEakk4bHpVa25pMGhwZlNlMWJhMUNOWExiendEOXlFNGJMbnEwQUIrY1RPVlU1b2dwK1poVGFFY2tubEpyQjRnd3BLdXczeC9Gbk9JK1ZnendQWk5vN0xRUG41MUx5aEEzMjlxMEVrVURMYTFBNDhCTHhRUDQvSndxbkVZU3hPUUNmT2lSRWhibk5oQ1hVWmVYOXdYdzBMWnVuRCtUdUwySTZXUmVtYnkxaysyUmNZc2RUWjVsdmk4OW53emE0VmdDZjlwRW5SNXhKT2xFUHNpS3JnSWVueHJsTWtoeW9jNkNPTnJYRjFiaFJCYi9CV2luUHBTUEN4OHJ4SWRua1ptbEVKZk1Lc0RVN1Yxb2NJeW1pYktXckRLK3hNSFRrUUVhRXhWdURNRm9FaDNERVd4dDllREpmWDM0MllvbTFoeDljR28rdi9DUGx6ZmdxYncrUEp2Zno3M2lSWThXNGZScCtXeVQrZVdyTFZoUU9vU1NuZ0Q2dlZHRVNUdVk5dkx5cVFoSW01cEhjUE9xSmx3NHM0akhITlFJcm42cW5IdXRoM2YyNExmck9uRHA3R0tjTmkyZno1LytVQUYrdHJJUnEyc2NpTVJNTVliKzBwakQ2SVZKNjBnY2JidE5BWTJ1a2tZaXlwQW1Wcnh3cHpGSkswUDBHQzI5Tm96UGxjYVNMYUsxaFd1bFgwSC9CRzYweFd1MFJWTTgzamx0bXBoR2RHT2lja3piMGMyaVd6S2x3N3VhRFVVNEdnR3R5dENxVXNmMHVia1Z3dEZJZE5SQVl6RXVZN3cyVG9ic1FYenBCZW9ZeFFaMy9zUEZMTTZ0Ynh4bUVZeThWMnJzSVN3dGQrQVA2enQ1UEhmdk9ockx0V0Z6OHpCTEdRUWtzMVRtbG40SUtWWmFYU0g4NXMxV1ExRTJrWUEyYVM4bVR0ckxZM3h2T0NuREMrTSsrUzZEZ1JoZUtyYmpHd3VzbXRWOG5QZHdJV3RieFlndGljWnlOSlRoMVV6VHE4cFNua09uZnlqUXFLQWtIZzRHNG1oemo2TFZGVUJlbDRkbDlWdGViY0dWVDViaHRDa0ZPSGQ2TWY1cmRnbSt2N3dlYStwZHJISWxrWktBK04ybGRjeml5YjVHUGRkbm42dkVwQzAydkZydFlJK0hKdWNvK253UmVDTnh0U0NETkx6UldBcnppd2ZZeStHeXg0dHgzdlFDbkRXMUFPZk5LTUtIWmhUam5PbUZPR1hxUHB3OUl4K1hQVjZDTDcxWXpTNURwSVdUc2FBV1c4WncvNFoyMVhpcEp5N0FKNTR1dDNBMGZpSmYxekFreXBETGxUSms0cVFDZklyR21Gc0phS1lyazFFLytrL2FCNVZubW8wNlE2Uk11MG1JR21HYmN4Uy9lcjFaOWRpaUJEcHBFalg4ZmJqOTlSWnNiL01nRXRmaXFIbXZWb2JjUUdJVmNXd1cvMGk5VDZMak1Hc0xmWkU0RysrSFF6RzRSNk9zS0hMemZvSzNuODd2NDNFWmQxcWtjcDlSaEsrK1ZJc1ZWVTQ0QTNIMGVLSW83d3RpUjd1WEhRQzJ0dzlqVjhjd2lydjk2QnlPaVA5aEtNNUE0ZkZSbXRKR3lrdnViaHVhaDltamh6b0NmamNHbW96M0h0aEFab0lRKzV6S0hmUlhPRGkxdjVlS0IvSE4rYlY4ejBRV0hmZmg0MCtXc3RKR1hNTElQWXZhbEo5ZC9yVC9wUlpkM3lrZEZ0Q01UMldJRTFvemxsNG82c2tjd1FRZTN0V0xhMStxd2VmbVZPSlR6NVRqWTArVTRzSkhDM0RHdER3ZXJKTWhrY1pQNUVaREwwbXFmTzFEU1BhblNkdTZXSHQyN294Q25QVlFBZjVyVmhHdWZMSUVuMzZtSEo5OXJvb055bTgydUxpU3BWaXlDa3EvUDRadGJSNzhiVXNudmpHL2h0WDlwQlltYlNSeHNITm5GT0M2ZVpWNGNITTd0clVObzljYllUV3pkT0F5aHFLOGFJekdIL1Z2d2kxWXZiKzlROW5SQ0pUQ0tUVFFMbnU4ekZCaGYvS1pNdngxY3p0OEJ0QW9jNnZNbnprV283K2FXNm54bTc1V1gyK0ljbkw5VUNDQ2x5dnMrT2JDR2hiN1JNU1Z4a2lOOEl0eksvSEl6aDc0STFJR2FVQlNtbjVmVEpRaEpEb1NTRWxad0o0aHBONGZ4czcyRWZhNklIOUk4VjIwczVyZTZ2LzV5OWVhMkY1SVhqRFVnTWtCNE9OUGwrRytkUjFZWERxSUJhVjJ2RkRjaitjSysvRjhZUytlTCt6RG5NSit0dC9OcDd6WWI5TE85azN5Zll3cWhaWHh5Z0NiRFdidTdzV1hYNmhpRGphUnhHTWVwNG00K3YxbERWaFJPY2hlTk5aT2tuSWdqdlppRVVsSXd0RzRRNW04RjE5NW9SSjFnNkYwSitmWTMzZHlQaHc2VEtDcC9sV0xFOHBSMk9oMUZaR2RoVVFtRXNkdWZiV1pYWFBJVStNenoxWGcyNHVxMldlUS9QbFdWRG1ZTzVBM3RiVk5VVzdrV2xUYTUrZVAvSmZObmZqNUswMzQ1b0lhWFBOY0JidFcwVUI0MXQ1ZTdPbjA4TGhyV2NVUWUxU1FLRUV1UTMvYzJNSCtrMWM5WGNiS0Vlbk5TTGJQeDVuVEN2RHhKOHRZWkNCUGh1azd1dkhZbmg1T3MvWjBZMW5GQURxR3c3ampqWlkwMFpFMGExUEpNMFFackxXb3A5WDdJanFLR0hiUm84WDQycndhVE45QmVVcTVLRy81N2NWamZFd25lclljNCtPN3U3R2szSTQyZDVoRmJrR0g5Tks2emtuelI1ejlWNnViOExFbnlsVERrekhNU2NyNGZPSE1Zdng0ZVNNcSt2d1pTaGt4V05NWTducWxkZFR2U0ozaWhtWTMremVTL2ZIL2xwcmlsZW12S050WFAxUE8yai95dnFGN1Q1MUtodVJpZlA2NVN2WlpsZXZKdDVGOEkydllUNUdQTDZKOThvRWsvOG9hL09iMVZzd3JIbUx1YjlWdWtxMXVWOGNJdnJ1MG5sMjhSTHJZeCtZSUdUc1g0SW9ueTNEWG1sYTBPRU9tL1U2OXBRQk4xUHZ5ZnFLVnBYY202ZWxJMExzRU5BR1k3b2ZsR3QwbnBlQU1rbU9uR3o5ZDJjQ0FJdytCZVNWMjVIZjUySmZPcW5qZ2U2MDlrdEh6ZzUxOGFldzF0MkFBZjkxaXcrODNkT0NoblQzc0xVOGU2cy9tazdxZWVpMVRRMmhvQ3kzakQrbTF0UWloM1k2VWhsSmZNemtQWDNteEVsdGJoM25zSnVZR01hUi8vRWtTSGZVWXpYaFp0RHJEN0x6NitlY3JjTzZNZkp6OWNDSE9tVkdFYzBoVW5WR0NNNllWY2lNVWM0TGtkK0xrQXB6MlVDR0xzdWVRZUR1akNHZk5LTVpaMDR0eDluUWFRMVJqYTlzSUhNR1lraHFJeTVLM2U1SnRndVRIOTF5K0hSK2JYWWJUcDFMK2hleHFkdUdqcGZqUXpCSWUrOUo3WGZWMEJaN042MFZsdng4QkZzK280R1N3RHB0QVk2Mmp2T1BuNWxaaVk0dWJ4OHNFMGs4OVhjcitrQ1R1MCs4VlQ1WGlZMCtXY1VkMXhWUGwrTmhUNWZqSUUyVThCQ0QveGtzZks4VWxqOUp2RWRzVlAvWkVPZGViNUZHS1R6eFp5dmQrL0tseTdyaG8vN3VMNmpCclZ4K1AyZWo3aytZdkdFbWhsSHhXZDl0dy9xTkZYRFo2UjFKaVhmaG9FWHYyeUR1U0thZ2N5NnVHZUpqQ0lxUmkyd3kwNGdGOFkwR3RnSFNTZkdOeXdmcVhCcG9WUnZzZnoxQ0hraDllYW94Rkp4cDNrYnh1OThmWTJFbHNPcEZVdWFqdWkvbWlvUWhJSjZvOHlzY1ZpbUhBSCtIZW1EUks1TjB1UUJOL05nR1phQnYxdHU3bHhkbFhORmJpQ1NISHJQWTc3UXYzcFJlckZOQ2ExTmlGVk9ha0RNa0FHaE41U2NTUlovUGh3VTFkdUg1ZUxYdGJYRGV2R3RkeXFzT25uaTFuN1JacHlnenVNU1dmZStQclhxcVdORStsbDJwdzdid2EvUHFOVmhhblJ0aUFyajBteGhHS0o5SG84T052V3pwdzlkTmw3UHRIK1g3NHNVTDhjSGtEN2xyVGhwK3ZiTUpaTStTZFNBMys2V2RMMlhpK3U5TXJZdmI0T0N1VjVoWU80UHA1NUJraTRLYzZvVEVhYVIzM2RYbXdyWFVZcjlVNnNhcDZDS3VxQjdHU2Z5V3RyblpnWlkwVFN5c2RQQU5qK3ZadVBMaXhVM3dmTjdWajZyWk92RkJzNTZsSnEraGF2cytCVmRVdVRxL1VPUEZLclpQem9ERmhWYitmSGNLcGRkR1liWGU3RDM5WTM0NVBQRjJLVXgrUzczbkpyQkxjdGFZWmQ3elJqQnNYMWVCTTVmZDQxb3dDWFBOOEZaN002MFdyTzhTYVRQb3VCRFFxdzljWGFGdWhmTWNiNXRYdyt4K2dJYi9yOUk2QXRoL1lyQjRNNWlVWlpCN1Vvb0ZjTDhuS0xUUHZsYWZwNXlvd0trQ1RTRVE5MzlLS1FUekdvcG5OSXFKMTQzdkw2bkhwTE9YWlBqbVBHK1pIbnl6QmJhKzNHR0liZ2VlMzY5cnd2MHNiY09PU092enE5UlkyOW41M1NiMXdScVVvK0FTTGpsYWdTWmxvYkVsS2dueWJINnVxcVdGU3czTGdGZjUxWWRLV0xueHJZVFZPblNZTlJvdDVwRW1qNjNTU2h1amtPWHBiV2tkZzk4VjRvbXF2SjhJS2dXVVZEank1cnhmM3ZkV0t6ODhweDJrUHliamo4aWRLOE5PVlRUelhiaytIbC9QNnYyVjF1SFIyRVNheVRUSWZuNXRUd2UvOFhFRS92OXZDMGdGTTJkYkZobTdtWmdiUXFyQysyWVUyZHdpT1lKUjdmbkpYb2tUR2ZoclBraDltbFQzQXo1bXkzY1lLTGhvcmtRTHEyMHZxdVE3cCtiZSsxb1JwTzIxWVZldGdteGwxdUwzZUdQcThNZlQ2b3VqMVJkRHJpNkYrY0pUTFRhQmVYRDZFMlh2N1dOUDg2V2NyY0JwcE5LZmtzWHNiZFh5YlcxdzhmaVRSOXNaRnRXd0lKMU1RK1VCK2JYNE4yOFdlTGV6anNTVk5kWHBrZHc5N3YyaXhrZXJkQU5vUm9NTUVtcVowYlZqYXBFNDFqNGdHMitRRFo2YXdTdUlYSjRuMnFmSnBXejZpOVI0NUhsUEg1WnkrbDMzc1BGRjJzeUh0V0N3bGhsbFowMHVMbmVUMTNZOHZ6aVZiajNBbThtd241Y0dXMW1GRFRDVXVTKzVYazdkMjhmUU5TalNmaTNwM2FvQW5zUGhJbmlFRXRHNmVuSG1nZWpCSWViSndqWXdETzlwRzJFWHB6QmswUlVTTm9TYnQ0OFp1ZENHYW0xdnlvZDFBSklHeUhqL1B2U0puNlE4L1NwMEdOU3p4L3JqODhTTDhZblV6bGxVNldWSWdJckY4VWNrZ2ZyS2lIcGMvVVl6elpoWnpneVUxL0gvTkxtV0hZd0xCYjk5cVlRQXlWMWRBKzl5Y0tyelY0c0pBSU1JbDAyOG9OUVZlUUlPVVZUdmFoOW1zUUdQbVV4NHFaREdPWEwvT2Y3UVVaODhvRXU4Y21nM3dRZ1grdEtXVEo0K1MrY1djMld6MnFMYmhLRjZyY2VQbTFjMDg5djd3TEJGOUNUeGtCeVhPZi9QcUZpeXBjUEFjUUNvTktieWVMK2czT2xLYUxVRytucVRzdW5oMkNhNWZVTTNLbWo5djdzUzE1TDJ2aGhLVVNGd21xU2o5by8xajZCMENMWjAwcjVHUEFwNGgvUHNOWGJpTEpqU3FkQy9aVUdpUzQ1dXlmL2M2bWhEWndnTlptZnpZSVJNbTE3YkllWjRvMllaNzFuVGdyalh0UEttU0ptS0tYMTBiaTBpVXlNdWZES1FFUW1ud0psZWtuN2xGZG56eGhTcWNPbFY2TS9wdzMxcFloNjB0STBZOWt6L2VrckpCZk9McE1wbHJOYXNVbDh3cXhObWt0aVpSYzZwb3VvaWpQYlMxMi9BTTJmOHpHYkF6RzVJQzJqMXIyM0QydzJTY0Yxc081VWZhTytibXhuclIrbTVwMW5TTXZGbjZ2Ukc4VWpISUhPTVVkaHpPNDhiM2c1Y2I4T2p1YmhielJzSms1aEJPSDArbXVQUEk3L2JoMmNKKy9HaEZnM2h3cUhIT3phODI0N25pZnVudDU5SDRoVVJtY1IwanJTTnh0QUUxVFVhOFFlaVBHSEpkb1FRMnQ0eXdvb004WVVoOG0waEtrSmxGdU9iNVNuYllKbHZheFkrVzRMUXArVGhyV2dFKzltUUpxK2RwNmcrSisrUGF4VVJWRlhtSE5EaENQTTNtczNNSXVDTDJrOUgvVjYrMnNtYXlyTi9QMmtFOUVaaTB4RFNVMk5UaTVqbUNQM3E1RVZjOFhvWlRKcE50TkI4M3JXNWtMZWRqdTIxc2x5V3VxSjBZZUl6bS9UY0FXbWJ4cE03TVJsYmM0MlBGd0JWUGlROGNweWRwVUZ3aHYzeXNGRmZvZ1RHZm84RTFEYlpwZ0Z6TzNJT3V1L0tKY2x6eEpBMjY2WHdKSDlPRGNEcis3WVgxZUM3UGptYkhxQW4yREtCOVlXNGxQamhWZkNndm1GbkVITTBLTk9JQTVKejZvK1htak9IdkxLN0ZSMmVWNG9PVFNLd1NUUmQ3aG1nWExIbHpzdzRNbUZuQklsczBtNWs4VDBoQlloMFQwZ3h3dVV4Zm0zbXY1RWEyUVhJUG85bmRrN2ZaR0Z6elMrenM2a1Jsb1hHY0lYNGJtbURBRTA3eVZDTWFjNUUvSkUyR25iVFpoamZyWGRobjgrS1pnajQxVFVhNEdYVXFYM2hleG1neUgwMlZ4d0kwY2pqNHpabzJYRWdUWGFmbXNmaDZ5V01sUE85c2FjVVF0cmQ2V0p0TTQ3Vkx5YXhDVGdNUDVmSEVWK29ZQ2FUMFB1WTd5MU04cEdIczlPQ1ovRDc4ZVZNSEh0MXQ0L3JaMXVwaFA4UUFUY3pWZCtpaGd4cUhsZmY1dWJOZFVHekhvenU3TVhtTGpVMEdCVFl2bnN2dndUZDRqS2ExeHpSTnB2WmZYQm1pM2k5Tm9hOTZQS3NTbzZ6WGg2Ky9WSUhQUGwrT2ErYVU0eHIrcmNRMWM2cnd1ZWZsT0tmbktyaG5KamVzaVZQMmlFdlU1SHh1M0I5NXZJVEZtczgvUjlmVHZaVzRabTRaOTVvMDhQM00zRXA4ZGs0VnZyK3NDUzhVRHZLTVliRkFTY25JSmtMcVloSWRDVmlYektaWnpzWDQ1TE5sK05HS2V1enE4RWpaQVRaRk5EcUNlSmxqYUVnY0RZcDNjZVBDZW55UURNQnFhZ2QxQkZOM1dOVDdoaTNNSW1LcEJxK0p0Z2hveExsSncyaE1mcHljTDBETElPTk9Nd3VEZ3BFa1BLTWtmaW5WaUdyOGtreUZrb0RPYkpBNksrSUM3a0NjUFd2c1pMQm16eEJwaEZwMVRtTS9LOUNFeEQ1SlF3THlFNlVwTHhOSlFhRW1tVkk5YldxU2pvc2VTYlpRTXMyUU9lYUNSMGlySzdZOU1rT1E3Wk5NTjFJcTlWZmpoZ3pVb1RqczNpaDdzMGk3TXFwWWxVVDlWV1lsazJoN2pCVWhybUFDb3pFeVdKTm5TRCtMeXRLWlVGa0tjTU84V25QaTV6K1lEZ3RvWnRXSU15eHZaMVFFL1k3R2ttaDNoOWkyUVFBZ0Z4b0tsa0lpWmF0amxIdG5UcTVSTENnYnhFOWVhY1FaTEM2b05Ia2ZadTN0UVlzcnhQZlNkUzJVbk9xWGs1enJHZzdERll5cjJjampTaXloY0FSeDdHd2RZYVBzcEswMlk0WXppUm5QRi9XajBVa2NVTW9ya2E5U2xvaEpraWltQjA5VVZHRDd1REpZVTRBZFhSLzZBMXRCcHoxR05ESFExcmJnN0JsaTJHVU4yS1E4bmo0aW1TaXhrVnVWMlkzcDhxbFd5T1VrVVZLTG1mdVI1WFBJUHRXSkpRZ05hNEpKeFU5MnRCZzdGWk9HVkh1MTB6Ui9FMmhtS0FNaWlsclZNRFRLbkl0TUZjSWQ5dUxxWjBveE4zOEFMWTZ3UElQRlRabUUrMXgrUDQrSFJBTk1JbDBlYXdzN1BHSEVPU2lQNnFRdHp5SFZ2amdQcUtPU29VVzgxaVRIQktYR0VSNERrbGNTL1ZKbm9kWDdCRFF5cVZCWnlCdUd2SW9PV0lmdk1oMFcwSVFzamNIazRPWTV0Wi9lcTVzOXZuR1R1bzdVNkw5NXM0VW5YNXJzUFkvVnduS0g1UUg4by9mTnBNc2l1NUkvZVFxUWRuRDJubDZlMjBiakd6S1cvbVJGQTN1RVVJOXI5cVE2My9RR1RQNXZScUNaak9BOE5NRnhUYjFvR0xXbVVXc2JWMVlQV280N2Vib1BjVlZTWUdpUVVicnp6VmJqUHEwQ045WGdjaThsOGgya3lhYlVFVmdxSW0zVFdpTW1LYzVuT2FJN1J4Tm9WckZLejdDbW1DRnFCcktxV0JyelVWUXAwaVpxZXlDOXk1ZGVxTUMrVHE5Uk52M05TSndsOGZ5SHl4c1ZONkY3OXVMTEwxU2dvTWZINGU3MDE5dXY1R25mUmUwYmJjSDZzdFlMOVJWbW16SHRhT0laSXNaOE5mR1RnZmFQcDhNRG1yVSsxSGJtaDlVZ3NsNW1EdlBscUZYRHRxM1ZMVUI3U0h2eDA2QzFBQzlYT294ck5jbW10UkRxdUpITXB5WEh4eEZLSkRGOWgwMjVDVWxERXExak5RTmNsMU9WeXZDKzBGVFU0N09FVXh2QWF6Vk9WUFFGV1pWUElQN2VzbHBjOTFJdHJuMnBqdTFmYkFON3NSclhVVkw3WkNQNzFETVZyQndnUTduNDZZbVdqMFJSc1orSjNZMXRiMnhYcTJIN2xxUmFWbXUvVkdKblRyNGZLUTYrZjYwUXBUVlBkVVRxVWV4by9iaGhYcFV5V0ZOSFY2RHNhRTdEcVZoekRRTGVnckorSHUvSVpGZ0JEMDJZcFZrVEpCSEk4NFFia2R0WGNZOGZONjFxVnROMkJHaWZZNDQ1ekg2SVVpNVRHdERsbEsrWXZtKzhYOXFPbFN3ZHVMcEFnS2JzYUdURFZDWWUxanIrZTZqM0Q1S3NGV0twSVBtUmo3SzF4WTNmdk5HQ002ZnArVW95bjRxQXRsOWQwbjBITW1wYjhqUU8wUlNMOFNTZXplL0Y1NTZ2WlBVKzljU2lES25GMXRZUjQxcjlxUzFza1krVHVweEVVSEdvalprQlZGUGo3SVI2eFJObEhHV0xFazFlUFhzNnBjTDlFcW1kVDZXUFRKNHBsa1FxZHpLMjB2M25UaS9DdWRNcFdoZEY2cUpqbE1pN3BKQlY2RE4yWmhyS0Q1S01LakZyaU9xbTN4dE9CeG9iOGd2d3ViblZ5bnVmUEZKVTNaSW9QcHJBcGphS0ROWWczMGsxV3ZJYnBKZ2haTzh6SHFhdTM5Zzh3cHBSeWwrUFRjbi9jbGU3bHpzcnVmd0FZdk9CUHZ6QmtQbnBtRGlVUVZFL3ZyWlFacEdMR1lNNDJuOFkwSFIvbXZHdExadmpodWg0NW5RWk5Fc1NvQmxYNnZ2NG95dVIxWktkN0tzbkdlZmx3NGtkclpJbmQ5TEh2dUNSSW54elFhM1kwVlJoakdMcHpOSUthaDBmcUdNOG9UR01QMjN1NHBpTUVyK3hoVFdMaDVKSVFTS0o0anFxT0k4NkxxUWxrV0daQXA2U0Y4eWhrZVU5VkgzSWx2WjFKS0FwRnl5bCtoYnZmWmZpYUdZVzFNRzB1TUpjWHVvNFdGMU84KzZlcnNEeitmMW9kcEJ0VVYwOER2UjZvaHd5Z3B5QnRhR1lWUDBrd3ROWWo2SXo2L3JXOVdzYWlLemxQaFF5NzZOOGlBdXpVN0V4VFVaeE5Bck84NThFTkd2VkhZZ0lOQVMwT3hsb1N1MnRla3NUYUZvY05jVk4rWmFXVDZKVjIzeTVBRTBMZ0FLMENtVkF6Y2Y1ajlBczRCb2ViNHdteUcvUUVwbzdwdlk1WkxkNWpxTDJ5cjRjSTRVRU9mWFdPMVNVWW80NGJFWWhQdGpFa1kzdGxDaXFzVFdpTVNYS1MvS2t5TUtrSmFUR2ZtZ2tOYVNibnJYeDhoaXRRTTJ3Vm9vUUFzUVhlSXltUlVjeko0N0RHVXRpMXU0ZVhQRkVxVktJNU9PaW1hWDQ0Y3NOV0ZQbjRrQzA1Q0pHVTJqMmRubzU2QkpOM3RWdWNXU2FJYmNxT3E5SmN6STlZMEoza0pyVEhSckp2ZnF0eWVoT1dzZHZ6cTlSNDJMUkE3QXloTzFvLzNnNklrQ3pmdHUwejZ4MjZJZUJ0cVpaK2EySjBaVEdNTXN0b3FOVXYxUysrVEgwZUVvRHpwS3Bmc1Q0T0UvenAwQTg3QzgzSlkrRHVueHBiaFZQMWFnZURFbkR0dnM1U1VodkN1TWRNa0hEUUFqd0x4Mmo2MmtlRldtMUlwbEFmUWVKUUNTQVRwZ2dWekg2YVQ0WnFjeXRJY0lQbWpKdTBaMVZ2emVHdVF5MEdvdkpnWUxLVm1CRHN4blhVWDgzU3FSTjNONDZqTHNwenNzaklvYWRPcldBNi9UMk4xcXh1c2FGa3I0QXV6Nzk2clZtRGg1THRqYlJPdWJqampkYnNidlRZOFJ2TVlvbkg4dDgzbUc4cGhDWFVtMUpSR2FhK1BsMUZoMzNjcnY2NEtROGZHMGVLVVArZ3ppYVNaWktUTnZRV3NkbUNZeXB2TzU1akZaQldrZDl1M0F6ZzJ0eFk5RTlucjVLRFNiU3Z0STRGcGNQY0Z3U0dnL1JCeWNYblVzZUsrVXBOT2tpR25ta3RIQlliaU9jTjRmc1ZxS2VJZEsxY0JBZ2VYS0d0dE1zOFNHVHppLzluZlJySFdCY2VraVVYaWRVVmdIYUFOdVVKUFNCaE5Sam9EVTUyVFBFTEkxWkpocmJrS0g4MTIrMjhPUldpaVZKcG9Hcm5pN0g5MTl1eEcvZWFHUHhrSndSQ0dRa1NaRGIxODlXTmVHMU9pZjdUMHE4ZlV2SnJLLzlUbDdUa2dIOUpVY0VFUjFKR1NKS0tPSnMvL0xUWkE2VnpOYzJ4UUNwV0JNUTVKNUVEcjAwRllJQzg1QzNPZjJTUTY3UnRyVG9hTTMwUUI4a0RZQkVZOWpVTEZwTjh2eW02TGFrWkRocmVoSE9ucDZQczJlUWR6c3BIV2hhU3lIT25aR0hjNmNYNE54cHRFOUtEbEZLMERsS2ZPK01mUnl6bjU3QWVqWXVDd0ZCaHdzNE5QcjdkNWlLZ29PNStzQms3WlJFRkNlSDVYa2xRK3dGUTlONnpueTRBR2M5VEJOaXE3Q2wyWVVoQlRRbW8xNkZTQ2xFa2E0b09qR0ZwL3ZJN0dKOCtORWlEbVZ3M25UNkxjUkZqeFhpc3RrbEhBZUdBc2xTTUZlN1g5bXVMSzloUHVNZHZGNEc2ZG9hQ01Td29NU083eTZwWThYU3VkUG91eGZpMjR2cmVDYkprYUFqQWpTajh2YXJXRGxJa2hDcGdCL2IzY05jUjlUY05iaitwV3Blb01CNnU4RE1zTVlkb09HWmVlcWo5RXRlQ052YlBiajk5WGJjdUtRZVg1MWZ4YUhtYUFvTFA0dWZXY3VKVmV2R3NTcVYxTEdYcW5EOVM1VWNVSWdNdXNZVEZjZlp2enlIUXVwZVZYYmhsSWM3VGprUUtSRmJsWk4reVRHWXZQM3ZYZHZLY1E2L09vL2VyUnEzdmRHQ1FwdVh3eGRRR2JqRytTWE4zR1NCanpoNzhlL3VITUhzUFYzc2gvckRseHZ4alhtMStQR0tldnh1ZlN0bTcrbmh1aUpIQTVyRXFZUGg2cnpreDFKM3hzbDM5czQ2QjdMOXZWSHZ4TDNyMnZqZDZEMXBadjNkNjFyWURub2s2TWdBamNpb043MWhKdnBMUFF1RmlaTjVUOXJ3TzhUK2JjYVZsbzMwdTYwa0RUTlR3cUxaM2hSUmQwZWJoeXQ5WmMyUVNqU2ZTcVZxcDVGb2lvcWtRYXd5cnFOeURXSjE5UUNYand6V3VsRG00ekxMY3loa0lNeDROejBtZldmNWFwSWNkZTNSUHhvUGt1Zk9qclpockZhR2NqSzJiMmtaWVJjb0dpZEtLY3o3ZEY0NkpjZG8zYms0NmdiOTJOdnB3ZnFtWWJ4YTQ1VDViRFlQYWdjRGNBWXArclArTHRaU1dOODF2WFR5M3UrRXBDSnBmRXZlUXhTdmhLY2gxUXh4MnQ0MmZCaUtwY09qSXdjMGczUUZ2azNqc2RTK1ZaVnVnc3lRZW96ZGRGSjU3MzlDWldvcVQ0eGpSc1JEODBOYno5R3YrU3hML2txVWZkdDNPUVF5N2xZUDBzOHpHcHg2WVd2cERvblM4clFjNUx3bHBZMy8wc3FoZ2JaL3ZSbmJGcEZTbjdGOFBYT1BENWh2cHNucXlLL1A4dlBTQzN3SVpIMm0yczdneUllWDcrSFJFUUdhdG8yOEhhVi9YN05oczZMWHFPZ0ROV1lsV2xtK2tGUXBMMUZqUWFkY20zYVJVZWZHSFdidXhxUGtuUFc1Y3AzT1E5K3J3WGU0TUZETnlnQ1NxZlRSUitRZDZUbUhQd1kwK0pLbHdSM2d6WXpFUjQxeHA4VmJSZ3EwM3pkVmg0MFBtcG1YYk9udmEyNnIvK3B6Nlh1VnMvU0JQdnZmSlhtcTNDWjFabjR6ODJ4bStmK1JkSVNBcGlzMnM5TE16MkJxRS9VL3RhYUgwU2owdFRvRFhXdldKTmZ6b2hBR3lES3V6M3h1eGovek1aWmpCc21ldnRONHBpcW52TVBoa09RbHI2RzM5Wk4wWTVCOURaWkRKWGtUUzMxeUZ1WWJtbTlySGttN3oyang1bkc5YlQ3RGNrbGEvbksxZWRYK1R4THVaUUdEK280YWVJZEdCeXEvdFoyWUpUaFNkSVNBWnRTN3RRN1NLOFF5ZjBwdjc4L3U1WHBkaGFyR0xPZDBoS2kzdThaNG1yVVE2bHVxbnRiNDJNSXQwN0kzZW1PMXJVRmhjQW9qeTBPbmpGYzVZRG4zNDYrSFFwU3A1Vzcra2Z6MVU0ejN5bmlLZWM2OFB1M2svcHVXL00zOGpFUDdQWmYrV2ppMWVuL3BZc3luSHk3SjNUcEhDNWd6TC93SDBoRUIycEdqSTFsMU9YcDM2VC83Mi8ySEFTMUhPZnJYcEJ6UWNwU2pJMEE1b09Vb1IwZUFja0RMVVk2T0FPV0FscU1jSFFINmY0RDhUd0lkSUZsRUFBQUFBRWxGVGtTdVFtQ0MiLz4KPC9zdmc+","store":{"ops":{"kind":"ops","basisYear":2026,"basisMonth":10,"years":{"2021":{"members":[236,253,425,669,523,532,918,56,24,464,930,1144],"courseUsers":[null,960,2136,3303,2962,3475,3329,1854,1175,1651,2975,4260],"dailyUsers":[253,570,1578,1645,1679,2183,1929,null,null,351,1759,1160],"courseRevenue":[11812,3189,43664,6880,518,51426,10422,315,13254,12021,2724,62905],"dailyRevenue":[217,2725,4862,5597,5553,7230,8821,null,null,649,7905,8413],"refundCount":[63,43,113,94,25,984,250,77,183,212,324,125],"refundAmount":[2398,6335,3336,4820,981,42684,12510,3587,6200,8306,8597,3690]},"2022":{"members":[1581,1592,1719,2478,3219,3336,3930,4005,4029,3890,3845,3842],"courseUsers":[7625,8231,8746,13180,17588,21281,23741,23873,25176,23965,23271,23309],"dailyUsers":[670,780,786,1309,1691,1652,2299,1995,1181,1400,1100,1139],"courseRevenue":[30306,32005,107111,74952,116871,137438,120158,146960,199891,62245,120354,225222],"dailyRevenue":[7073,2692,2514,3697,9673,9765,11133,10469,21678,5555,6113,3873],"refundCount":[262,246,200,412,254,190,339,249,373,223,219,227],"refundAmount":[13741,8726,8475,20084,8422,7617,12882,8954,18111,9710,8183,9113]},"2023":{"members":[4343,4305,2764,4555,4716,4534,4717,4857,4944,4876,4641,4585],"courseUsers":[22877,23882,24494,24999,25877,26381,27734,29939,28858,27859,27315,26615],"dailyUsers":[1131,1402,1413,1620,1336,1597,2430,2385,1637,1415,1300,1431],"courseRevenue":[95051,85918,260776,97205,95996,222928,136589,107811,217815,103891,108160,297406],"dailyRevenue":[6660,5792,5542,7425,6934,26874,8207,6607,27666,6975,8432,4608],"refundCount":[373,205,404,301,211,225,425,359,448,319,186,194],"refundAmount":[19386,7586,17498,16256,7759,9796,19737,8314,13044,16433,6601,7935]},"2024":{"members":[4901,4967,4924,5029,5222,4952,5036,5041,5057,5057,5115,5256],"courseUsers":[28711,29477,29843,30910,29951,29313,30789,31578,32446,32375,30236,32123],"dailyUsers":[1516,1375,1818,1338,1135,1772,1985,2347,1793,1471,1474,1469],"rentalUsers":[10187,9707,4680,5427,5110,7065,5030,5460,5315,6815,5065,9768],"courseRevenue":[154879,58008,250979,193051,87651,244419,203730,71389,300170,146758,57036,363548],"dailyRevenue":[5611,11003,3659,6369,4540,5759,8441,8934,7130,6252,5490,5605],"rentalRevenue":[9595,4775,2206,2611,6385,1820,1144,2830,3116,2646,3598,1529],"refundCount":[448,268,305,279,230,212,309,206,651,269,144,172],"refundAmount":[27042,10622,13092,17637,10200,10444,20604,7041,9284,14189,6592,7272]},"2025":{"members":[5608,5685,5199,5395,5389,5385,5546,5446,5437,5144,5131,5137],"courseUsers":[30341,32836,32822,34094,32106,32712,35450,35801,35117,33079,34046,33547],"dailyUsers":[1501,1796,1813,1440,1611,1834,2108,2845,1919,1366,1531,1331],"rentalUsers":[5991,10650,6790,8030,6375,2670,4390,6410,6970,5600,7310,11210],"courseRevenue":[127417,87472,377213,157377,64758,374798,172273,66962,342391,163334,65567,325236],"dailyRevenue":[5647,6327,6381,5708,5039,6506,7387,9188,8972,5166,4701,5443],"rentalRevenue":[28556,17873,7534,6563,3974,2273,12263,10914,12437,17279,7989,9038],"refundCount":[308,220,358,325,203,293,354,174,232,220,139,79],"refundAmount":[17789,8385,22949,20018,7148,18182,20615,6452,15176,15003,5895,2893]},"2026":{"members":[5222,5128,5009,5049,5120,5350,5179,5122,5069,5028,null,null],"courseUsers":[33494,32451,31862,32971,32396,34012,34786,34603,32285,32760,null,null],"dailyUsers":[1561,1260,1110,788,1570,1559,2122,2197,1078,1379,null,null],"rentalUsers":[7225,6745,3520,5585,7400,3695,6004,7720,7310,6280,null,null],"courseRevenue":[174733,58740,325581,146099,71376,353205,164537,84656,358121,125080,null,null],"dailyRevenue":[5129,4747,4971,3220,4598,6337,7076,7974,5511,3867,null,null],"rentalRevenue":[28632,5652,12702,5682,2681,8649,19280,13982,7289,9819,null,null],"refundCount":[361,156,179,236,154,226,243,173,197,221,null,null],"refundAmount":[24702,6060,10457,14405,5858,13171,16480,6398,10971,12857,null,null]}},"courseCounts":{"2020":{"courses":[452,373,null,null,null,null,null,null,null,34,46,46],"members":[6502,5180,null,null,null,null,null,null,null,328,483,494]},"2021":{"courses":[29,35,60,92,95,96,120,10,2,57,122,118],"members":[236,253,425,669,523,532,918,56,24,464,930,1144]},"2022":{"courses":[153,152,171,222,255,259,275,281,282,265,273,267],"members":[1581,1592,1719,2478,3219,3336,3930,4005,4029,3890,3845,3842]},"2023":{"courses":[272,272,295,294,293,296,294,304,308,319,309,301],"members":[4343,4305,4659,4555,4716,4534,4717,4857,4944,4876,4641,4585]},"2024":{"courses":[334,326,316,336,340,330,332,325,320,322,337,344],"members":[4901,4967,4924,5029,5222,4952,5036,5041,5057,5057,5115,5256]},"2025":{"courses":[330,351,344,351,357,350,349,340,356,354,353,350],"members":[5608,5685,5199,5395,5389,5385,5546,5446,5437,5144,5131,5137]},"2026":{"courses":[346,353,347,341,352,357,345,346,351,351,null,null],"members":[5222,5128,5009,5049,5120,5350,5179,5122,5069,5028,null,null]}},"incomeTarget":{"target":2483779,"rate":81.72731954010402},"usageByField":[{"field":"전체","metric":"강좌이용인원","unit":"명","values":[33494,32451,31862,32971,32396,34012,34786,34603,32285,32760,null,null],"target":null,"rate":null},{"field":"전체","metric":"일일입장인원","unit":"명","values":[1561,1260,1110,788,1570,1559,2122,2197,1078,1379,null,null],"target":null,"rate":null},{"field":"전체","metric":"대관이용인원","unit":"명","values":[7225,6745,3520,5585,7400,3695,6004,7720,7310,6280,null,null],"target":null,"rate":null},{"field":"문화강좌","metric":"강좌이용인원","unit":"명","values":[9169,8644,8593,9081,8942,9303,8976,8990,7701,9558,null,null],"target":null,"rate":null},{"field":"생활체육","metric":"강좌이용인원","unit":"명","values":[6540,6482,6739,6949,7078,7308,6950,6591,6745,6518,null,null],"target":null,"rate":null},{"field":"헬스","metric":"정기권이용인원","unit":"명","values":[7692,7296,6180,6648,5928,6768,7680,7944,6792,5892,null,null],"target":null,"rate":null},{"field":"헬스","metric":"일일입장인원","unit":"명","values":[237,162,130,136,239,182,246,265,96,196,null,null],"target":null,"rate":null},{"field":"스쿼시","metric":"강좌이용인원","unit":"명","values":[792,828,830,840,852,900,1044,1068,1032,1068,null,null],"target":null,"rate":null},{"field":"스쿼시","metric":"일일입장인원","unit":"명","values":[47,31,32,31,51,28,60,51,17,48,null,null],"target":null,"rate":null},{"field":"수영","metric":"강좌이용인원","unit":"명","values":[9301,9201,9520,9453,9596,9733,10136,10010,10015,9724,null,null],"target":null,"rate":null},{"field":"수영","metric":"일일입장인원","unit":"명","values":[1277,1067,948,621,1280,1349,1816,1881,965,1135,null,null],"target":null,"rate":null},{"field":"한누리아트홀","metric":"이용","unit":"명","values":[5900,5745,2600,3370,4450,1380,4834,5390,4010,3480,null,null],"target":null,"rate":null},{"field":"노송갤러리","metric":"이용","unit":"명","values":[1200,1000,900,2200,2950,2300,1170,2330,3300,2800,null,null],"target":null,"rate":null},{"field":"강의실","metric":"이용","unit":"명","values":[125,null,20,15,null,15,null,null,null,null,null,null],"target":null,"rate":null}],"revenueByField":[{"field":"전체","metric":"강좌수입","unit":"천원","values":[174733,58740,325581,146099,71376,353205,164537,84656,358121,125080,null,null],"target":2483779,"rate":81.72731954010402},{"field":"전체","metric":"일일입장수입","unit":"천원","values":[5129,4747,4971,3220,4598,6337,7076,7974,5511,3867,null,null],"target":null,"rate":null},{"field":"전체","metric":"대관수입","unit":"천원","values":[28632,5652,12702,5682,2681,8649,19280,13982,7289,9819,null,null],"target":null,"rate":null},{"field":"문화강좌","metric":"강좌수입","unit":"천원","values":[36695,4082,127327,43538,4904,140667,31702,4848,152176,15626,null,null],"target":720000,"rate":77.99513888888889},{"field":"생활체육","metric":"강좌수입","unit":"천원","values":[55328,1704,73466,41861,4062,69760,47349,2769,71540,38845,null,null],"target":446256,"rate":91.13244415761356},{"field":"헬스","metric":"정기권수입","unit":"천원","values":[17663,10795,15485,13045,12545,16120,17975,18318,13560,15195,null,null],"target":216756,"rate":71.99892967207366},{"field":"헬스","metric":"일일입장수입","unit":"천원","values":[606,536,451,435,478,709,650,696,431,369,null,null],"target":8640,"rate":null},{"field":"스쿼시","metric":"강좌수입","unit":"천원","values":[2940,2500,3880,2840,3060,3240,2800,3885,3932,3900,null,null],"target":21600,"rate":159.875},{"field":"스쿼시","metric":"일일입장수입","unit":"천원","values":[144,156,168,136,152,160,218,222,92,108,null,null],"target":1440,"rate":null},{"field":"수영","metric":"강좌수입","unit":"천원","values":[62107,39659,105423,44815,46805,123418,64711,54836,116913,51514,null,null],"target":851640,"rate":88.85374101733127},{"field":"수영","metric":"일일입장수입","unit":"천원","values":[4379,4055,4352,2649,3968,5468,6208,7056,4988,3390,null,null],"target":63300,"rate":null},{"field":"한누리아트홀","metric":"이용","unit":"천원","values":[27398,5450,11794,5084,2294,7717,18981,13683,6832,9318,null,null],"target":129600,"rate":88.24691358024691},{"field":"노송갤러리","metric":"이용","unit":"천원","values":[1234,202,853,598,387,932,299,299,457,501,null,null],"target":6547,"rate":null},{"field":"강의실","metric":"이용","unit":"천원","values":[null,null,55,null,null,null,null,null,null,null,null,null],"target":18000,"rate":null}],"refundByField":[{"field":"전체","metric":"환불건(명)","unit":"건·천원","values":[361,156,179,236,154,226,243,173,197,221,null,null],"target":null,"rate":null},{"field":"전체","metric":"금액","unit":"건·천원","values":[24702,6060,10457,14405,5858,13171,16480,6398,10971,12857,null,null],"target":null,"rate":null},{"field":"문화강좌","metric":"환불건(명)","unit":"건·천원","values":[216,66,105,117,51,144,113,48,115,84,null,null],"target":null,"rate":null},{"field":"문화강좌","metric":"금액","unit":"건·천원","values":[16099,2292,7625,7487,1573,8243,7527,1623,7562,5621,null,null],"target":null,"rate":null},{"field":"생활체육","metric":"환불건(명)","unit":"건·천원","values":[57,41,22,49,32,27,70,42,23,50,null,null],"target":null,"rate":null},{"field":"생활체육","metric":"금액","unit":"건·천원","values":[4817,1633,1156,3655,1365,2632,6333,1746,1173,3607,null,null],"target":null,"rate":null},{"field":"헬스","metric":"환불건(명)","unit":"건·천원","values":[11,1,3,1,3,2,4,13,8,3,null,null],"target":null,"rate":null},{"field":"헬스","metric":"금액","unit":"건·천원","values":[269,41,70,9,101,49,98,338,151,87,null,null],"target":null,"rate":null},{"field":"스쿼시","metric":"환불건(명)","unit":"건·천원","values":[2,1,2,3,3,1,2,3,3,null,null,null],"target":null,"rate":null},{"field":"스쿼시","metric":"금액","unit":"건·천원","values":[67,29,39,98,38,36,65,91,50,null,null,null],"target":null,"rate":null},{"field":"수영","metric":"환불건(명)","unit":"건·천원","values":[75,47,47,66,65,52,54,67,48,84,null,null],"target":null,"rate":null},{"field":"수영","metric":"금액","unit":"건·천원","values":[3450,2065,1567,3156,2781,2211,2457,2600,2035,3542,null,null],"target":null,"rate":null}]},"updatedAt":"2026-12-02T00:02:42.536Z","income":[{"kind":"income","year":2026,"month":11,"rows":[{"label":"합 계","target":2711099000,"prev":2296536940,"month":104320730,"total":2400857670,"rate":0.8855662113408621,"note":"부가세포함"},{"label":"수영장 입장료","target":914940000,"prev":756715740,"month":50172500,"total":806888240,"rate":0.8819029007366603},{"label":"스포츠강좌수입","target":694692000,"prev":597279600,"month":21231400,"total":618511000,"rate":0.8903384521485781},{"label":"문화강좌수입","target":720000000,"prev":561565310,"month":2443290,"total":564008600,"rate":0.7833452777777777},{"label":"대관수입·사물함 사용료 등","target":154147000,"prev":132759220,"month":11550700,"total":144309920,"rate":0.9361837726326169},{"label":"주차요금","target":214920000,"prev":235622700,"month":18757650,"total":254380350,"rate":1.183604829704076},{"label":"임대료","target":10000000,"prev":10410000,"month":0,"total":10410000,"rate":1.041},{"label":"기타 잡수입","target":2400000,"prev":2184370,"month":165190,"total":2349560,"rate":0.9789833333333333,"note":"임대관리비 잡수입"}]}]}}
+</script>
+<script>
+/* 장안구민회관 통계 · 오프라인 단일 파일 앱
+ * - 원본 Next.js 앱(lib/format.ts, components/ui.tsx, app 아래 각 화면 page.tsx, lib/parse-ops.ts·parse-income.ts)의
+ *   계산·표시 로직을 그대로 옮겼다.
+ * - .xlsx 읽기: 브라우저 내장 DecompressionStream('deflate-raw') + DOMParser (외부 요청 0건)
+ */
+(function () {
+  'use strict';
+
+  var STATE_KEY = 'jangan-stats:store:v1';
+  var ORIENT_KEY = 'report-orient';
+  var RENTAL = ['한누리아트홀', '노송갤러리', '강의실'];
+  var MAX_BYTES = 10 * 1024 * 1024;
+
+  /* ============================================================ format.ts */
+
+  function jsRound(x) { return x >= 0 ? Math.floor(x + 0.5) : -Math.floor(-x + 0.5); }
+
+  function comma(n) {
+    var neg = n < 0, a = Math.abs(n), s = String(Math.floor(a));
+    s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '-' : '') + s;
+  }
+
+  function n0(v) { return v == null ? '-' : comma(jsRound(v)); }
+
+  function wonFromWon(w) {
+    var a = Math.abs(w);
+    if (a >= 1e8) { var d = a >= 1e9 ? 1 : 2; return (w / 1e8).toFixed(d) + '억원'; }
+    if (a >= 1e4) return comma(jsRound(w / 1e4)) + '만원';
+    return comma(jsRound(w)) + '원';
+  }
+
+  function won(th) { return th == null ? '-' : wonFromWon(th * 1000); }
+
+  function pct(v, d) {
+    if (d === undefined) d = 1;
+    return v == null ? '-' : v.toFixed(d) + '%';
+  }
+
+  function change(cur, prev) {
+    if (cur == null || prev == null || prev === 0) return null;
+    return (cur - prev) / prev * 100;
+  }
+
+  function sumTo(arr, upTo) {
+    if (!arr) return null;
+    var s = 0, any = false, n = Math.min(upTo, arr.length);
+    for (var i = 0; i < n; i++) { var v = arr[i]; if (v != null) { s += v; any = true; } }
+    return any ? s : null;
+  }
+
+  function at(arr, month) {
+    if (!arr || !arr.length || month < 1 || month > arr.length) return null;
+    var v = arr[month - 1];
+    return v === undefined ? null : v;
+  }
+
+  function addMonthly() {
+    var arrs = Array.prototype.slice.call(arguments), out = [];
+    for (var i = 0; i < 12; i++) {
+      var s = 0, any = false;
+      for (var k = 0; k < arrs.length; k++) {
+        var a = arrs[k];
+        if (a && i < a.length && a[i] != null) { s += a[i]; any = true; }
+      }
+      out.push(any ? s : null);
+    }
+    return out;
+  }
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  /* ============================================================ components/ui.tsx */
+
+  function yoy(cur, prev, label, lowerIsBetter) {
+    if (label === undefined) label = '전년 동월';
+    var c = change(cur, prev);
+    if (c == null) return '<span class="yoy flat">' + label + ' 비교 없음</span>';
+    var good = lowerIsBetter ? c < 0 : c > 0;
+    var cls = Math.abs(c) < 0.05 ? 'flat' : (good ? 'up' : 'down');
+    var arrow = cls === 'flat' ? '–' : (c > 0 ? '▲' : '▼');
+    return '<span class="yoy ' + cls + '">' + label + ' 대비 ' + arrow + ' ' + Math.abs(c).toFixed(1) + '%</span>';
+  }
+
+  function sparkline(values) {
+    var pts = [];
+    (values || []).forEach(function (v, i) { if (v != null) pts.push([i, v]); });
+    if (pts.length < 2) return '<svg class="spark" aria-hidden="true"></svg>';
+    var W = 200, H = 34, pad = 3;
+    var mx = pts[0][1], mn = pts[0][1];
+    pts.forEach(function (p) { if (p[1] > mx) mx = p[1]; if (p[1] < mn) mn = p[1]; });
+    var span = (mx - mn) || 1;
+    function x(i) { return pad + (i / 11) * (W - pad * 2); }
+    function y(v) { return H - pad - ((v - mn) / span) * (H - pad * 2); }
+    var d = '';
+    for (var k = 0; k < pts.length; k++) {
+      d += (k === 0 ? 'M' : 'L') + x(pts[k][0]).toFixed(1) + ',' + y(pts[k][1]).toFixed(1);
+      if (k < pts.length - 1) d += ' ';
+    }
+    var li = pts[pts.length - 1][0], lv = pts[pts.length - 1][1];
+    return '<svg class="spark" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">' +
+      '<path d="' + d + '" fill="none" stroke="var(--c1)" stroke-width="2" vector-effect="non-scaling-stroke" />' +
+      '<circle cx="' + x(li).toFixed(1) + '" cy="' + y(lv).toFixed(1) + '" r="3" fill="var(--c1)" /></svg>';
+  }
+
+  function tile(label, value, unit, sub, yoyHtml, spark) {
+    var out = ['<div class="tile">', '<div class="lb">' + label + '</div>'];
+    var big = value + (unit ? '<small>' + unit + '</small>' : '');
+    out.push('<div class="big">' + big + '</div>');
+    if (yoyHtml) out.push(yoyHtml);
+    if (sub) out.push('<div class="sub">' + sub + '</div>');
+    if (spark !== undefined && spark !== null) out.push(sparkline(spark));
+    out.push('</div>');
+    return out.join('');
+  }
+
+  function monthlyBars(cur, prev, curLabel, prevLabel, fmt, showValues) {
+    if (!fmt) fmt = function (v) { return n0(v); };
+    if (showValues === undefined) showValues = true;
+    var W = 640, L = 8, R = 8, B = 26;
+    var T = showValues ? 58 : 14;
+    var H = showValues ? 264 : 220;
+    var vals = [1];
+    (cur || []).forEach(function (v) { if (v != null) vals.push(v); });
+    (prev || []).forEach(function (v) { if (v != null) vals.push(v); });
+    var mx = Math.max.apply(null, vals) * 1.08;
+    var cw = (W - L - R) / 12;
+    var bw = prev ? cw * 0.36 : cw * 0.55;
+    function y(v) { return T + (1 - v / mx) * (H - T - B); }
+    var ticks = [0, 0.5, 1].map(function (t) { return t * mx; });
+    var parts = ['<div>', '<div class="legend">'];
+    parts.push('<span><i style="background:var(--c1)"></i>' + curLabel + '</span>');
+    if (prev) parts.push('<span><i style="background:var(--prev)"></i>' + prevLabel + '</span>');
+    parts.push('</div>');
+    parts.push('<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="' + esc(curLabel) + ' 월별 추이">');
+    ticks.forEach(function (t) {
+      parts.push('<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(t).toFixed(1) + '" y2="' + y(t).toFixed(1) + '" stroke="var(--grid)" />');
+    });
+    for (var m = 0; m < 12; m++) {
+      var cx = L + cw * m + cw / 2;
+      var c = (cur && m < cur.length) ? cur[m] : null;
+      var p = null;
+      if (prev && m < prev.length) p = prev[m];
+      parts.push('<g>');
+      if (prev && p != null) {
+        parts.push('<rect x="' + (cx - bw - 1).toFixed(2) + '" y="' + y(p).toFixed(2) + '" width="' + bw.toFixed(2) + '" height="' + Math.max(0, H - B - y(p)).toFixed(2) + '" fill="var(--prev)" rx="2">' +
+          '<title>' + (m + 1) + '월 ' + esc(prevLabel) + ': ' + esc(fmt(p)) + '</title></rect>');
+      }
+      if (c != null) {
+        var x = prev ? cx + 1 : cx - bw / 2;
+        parts.push('<rect x="' + x.toFixed(2) + '" y="' + y(c).toFixed(2) + '" width="' + bw.toFixed(2) + '" height="' + Math.max(0, H - B - y(c)).toFixed(2) + '" fill="var(--c1)" rx="2">' +
+          '<title>' + (m + 1) + '월 ' + esc(curLabel) + ': ' + esc(fmt(c)) + '</title></rect>');
+      }
+      if (showValues && prev && p != null) {
+        parts.push('<text transform="translate(' + (cx - bw / 2 - 1 + 3.5).toFixed(2) + ' ' + (y(p) - 3).toFixed(2) + ') rotate(-90)" font-size="9.5" fill="var(--muted)">' + n0(p) + '</text>');
+      }
+      if (showValues && c != null) {
+        var tx = prev ? (cx + 1 + bw / 2) : cx;
+        parts.push('<text transform="translate(' + (tx + 3.5).toFixed(2) + ' ' + (y(c) - 3).toFixed(2) + ') rotate(-90)" font-size="9.5" font-weight="600" fill="var(--fg)">' + n0(c) + '</text>');
+      }
+      parts.push('<text x="' + cx.toFixed(2) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="11" fill="var(--muted)">' + (m + 1) + '월</text>');
+      parts.push('</g>');
+    }
+    parts.push('</svg></div>');
+    return parts.join('');
+  }
+
+  function rateBars(rows) {
+    var out = ['<div>'];
+    rows.forEach(function (r) {
+      var rate = r.rate;
+      var detail = r.detail || '';
+      out.push('<div class="bar-row" title="' + esc(detail) + '">');
+      out.push('<span>' + esc(r.label) + '</span>');
+      out.push('<div class="bar-track">');
+      var cls = rate >= 1 ? 'bar-fill over' : 'bar-fill';
+      var width = Math.min(100, rate * 100);
+      out.push('<div class="' + cls + '" style="width:' + width + '%">');
+      if (rate >= 0.2) out.push('<b class="in">' + (rate * 100).toFixed(1) + '%</b>');
+      out.push('</div>');
+      if (rate < 0.2) out.push('<b class="in out">' + (rate * 100).toFixed(1) + '%</b>');
+      out.push('</div></div>');
+    });
+    out.push('</div>');
+    return out.join('');
+  }
+
+  function basis(items) {
+    return '<div class="basis">' + items.map(function (t) {
+      return '<span class="chip">' + esc(t) + '</span>';
+    }).join('') + '</div>';
+  }
+
+  function fieldTable(rows, month, showRate, cumulative) {
+    if (cumulative === undefined) cumulative = true;
+    var months = [];
+    for (var m = 1; m <= month; m++) months.push(m);
+    var out = ['<div class="tbox"><table><thead><tr><th>분야 · 구분</th>'];
+    months.forEach(function (m) { out.push('<th>' + m + '월</th>'); });
+    if (cumulative) out.push('<th>누계</th>');
+    if (showRate) out.push('<th>목표</th><th>달성률</th>');
+    out.push('</tr></thead><tbody>');
+    rows.forEach(function (r) {
+      out.push('<tr>');
+      out.push('<td>' + esc(r.field) + ' · ' + esc(r.metric) + '</td>');
+      months.forEach(function (m) { out.push('<td>' + n0(at(r.values, m)) + '</td>'); });
+      if (cumulative) out.push('<td><b>' + n0(sumTo(r.values, month)) + '</b></td>');
+      if (showRate) {
+        out.push('<td>' + n0(r.target) + '</td>');
+        out.push('<td>' + (r.rate != null ? pct(r.rate) : '-') + '</td>');
+      }
+      out.push('</tr>');
+    });
+    out.push('</tbody></table></div>');
+    return out.join('');
+  }
+
+  /* ============================================================ xlsx (ZIP + XML) */
+
+  function parseXml(text) {
+    var doc = new DOMParser().parseFromString(text, 'application/xml');
+    var err = doc.getElementsByTagName('parsererror');
+    if (err && err.length) throw new Error('엑셀 파일 안의 XML을 읽지 못했습니다.');
+    return doc;
+  }
+
+  function collectT(el) {
+    var s = '';
+    (function walk(node) {
+      for (var n = node.firstChild; n; n = n.nextSibling) {
+        if (n.nodeType === 1) {
+          if (n.localName === 'rPh') continue; // 후리가나는 제외
+          if (n.localName === 't') { s += n.textContent; continue; }
+          walk(n);
+        }
+      }
+    })(el);
+    return s;
+  }
+
+  function inflateRawJS(src) {
+    var out = new Uint8Array(Math.max(4096, src.length * 3)), op = 0, bitp = 0;
+    function ensure(n) {
+      if (op + n <= out.length) return;
+      var cap = out.length; while (cap < op + n) cap *= 2;
+      var t = new Uint8Array(cap); t.set(out.subarray(0, op)); out = t;
+    }
+    function bits(n) {
+      var v = 0;
+      for (var i = 0; i < n; i++) { v |= ((src[bitp >> 3] >> (bitp & 7)) & 1) << i; bitp++; }
+      return v;
+    }
+    function build(lengths) {
+      var maxBits = 0, i;
+      for (i = 0; i < lengths.length; i++) if (lengths[i] > maxBits) maxBits = lengths[i];
+      var blCount = new Array(maxBits + 1);
+      for (i = 0; i <= maxBits; i++) blCount[i] = 0;
+      for (i = 0; i < lengths.length; i++) if (lengths[i]) blCount[lengths[i]]++;
+      var nextCode = new Array(maxBits + 1), code = 0;
+      for (i = 1; i <= maxBits; i++) { code = (code + (blCount[i - 1] || 0)) << 1; nextCode[i] = code; }
+      var table = [];
+      for (i = 0; i < lengths.length; i++) {
+        var L = lengths[i];
+        if (!L) continue;
+        var c = nextCode[L]++;
+        (table[L] || (table[L] = {}))[c] = i;
+      }
+      return { maxBits: maxBits, table: table };
+    }
+    function decode(h) {
+      var code = 0;
+      for (var len = 1; len <= h.maxBits; len++) {
+        code = (code << 1) | bits(1);
+        var row = h.table[len];
+        if (row && row[code] !== undefined) return row[code];
+      }
+      throw new Error('압축 데이터를 해석하지 못했습니다.');
+    }
+    var LBASE = [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258];
+    var LEXTRA = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0];
+    var DBASE = [1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097, 6145, 8193, 12289, 16385, 24577];
+    var DEXTRA = [0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13];
+    var CLORDER = [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15];
+    var final = false, i, k;
+    while (!final) {
+      final = bits(1) === 1;
+      var type = bits(2);
+      if (type === 0) {
+        bitp = (bitp + 7) & ~7;
+        var p0 = bitp >> 3;
+        var ln = src[p0] | (src[p0 + 1] << 8);
+        bitp += 32;
+        ensure(ln);
+        for (i = 0; i < ln; i++) out[op++] = src[(bitp >> 3) + i];
+        bitp += ln * 8;
+        continue;
+      }
+      var lit, dist;
+      if (type === 1) {
+        var ll = new Array(288);
+        for (i = 0; i < 144; i++) ll[i] = 8;
+        for (; i < 256; i++) ll[i] = 9;
+        for (; i < 280; i++) ll[i] = 7;
+        for (; i < 288; i++) ll[i] = 8;
+        var dl = new Array(30);
+        for (i = 0; i < 30; i++) dl[i] = 5;
+        lit = build(ll); dist = build(dl);
+      } else if (type === 2) {
+        var hlit = bits(5) + 257, hdist = bits(5) + 1, hclen = bits(4) + 4;
+        var cl = new Array(19);
+        for (i = 0; i < 19; i++) cl[i] = 0;
+        for (i = 0; i < hclen; i++) cl[CLORDER[i]] = bits(3);
+        var clh = build(cl);
+        var lens = [], total = hlit + hdist;
+        while (lens.length < total) {
+          var sym = decode(clh);
+          if (sym < 16) lens.push(sym);
+          else if (sym === 16) {
+            var prev = lens[lens.length - 1], rep = 3 + bits(2);
+            for (k = 0; k < rep; k++) lens.push(prev);
+          } else if (sym === 17) {
+            var rep2 = 3 + bits(3);
+            for (k = 0; k < rep2; k++) lens.push(0);
+          } else {
+            var rep3 = 11 + bits(7);
+            for (k = 0; k < rep3; k++) lens.push(0);
+          }
+        }
+        lit = build(lens.slice(0, hlit));
+        dist = build(lens.slice(hlit, total));
+      } else {
+        throw new Error('압축 데이터를 해석하지 못했습니다.');
+      }
+      for (;;) {
+        var s = decode(lit);
+        if (s === 256) break;
+        if (s < 256) { ensure(1); out[op++] = s; continue; }
+        var li = s - 257;
+        if (li >= LBASE.length) throw new Error('압축 데이터를 해석하지 못했습니다.');
+        var len = LBASE[li] + bits(LEXTRA[li]);
+        var ds = decode(dist);
+        if (ds >= DBASE.length) throw new Error('압축 데이터를 해석하지 못했습니다.');
+        var di = DBASE[ds] + bits(DEXTRA[ds]);
+        ensure(len);
+        for (k = 0; k < len; k++) { out[op] = out[op - di]; op++; }
+      }
+    }
+    return out.slice(0, op);
+  }
+
+  function inflateRaw(u8) {
+    var canDS = (typeof DecompressionStream === 'function') && !window.__staNoDS;
+    if (canDS) {
+      try {
+        var stream = new Blob([u8]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+        return new Response(stream).arrayBuffer();
+      } catch (e) { /* 내장 해제기를 못 쓰면 아래 순수 JS 로 넘어간다 */ }
+    }
+    return Promise.resolve().then(function () { return inflateRawJS(u8); });
+  }
+
+  function readZip(buf) {
+    var u8 = new Uint8Array(buf), dv = new DataView(buf), len = u8.length;
+    var eocd = -1;
+    for (var i = len - 22; i >= Math.max(0, len - 22 - 65535); i--) {
+      if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+    }
+    if (eocd < 0) throw new Error('ZIP 형식이 아닙니다.');
+    var count = dv.getUint16(eocd + 10, true), cdOff = dv.getUint32(eocd + 16, true);
+    var files = {};
+    var p = cdOff;
+    for (var k = 0; k < count; k++) {
+      if (p + 46 > len || dv.getUint32(p, true) !== 0x02014b50) break;
+      var method = dv.getUint16(p + 10, true);
+      var csize = dv.getUint32(p + 20, true);
+      var nlen = dv.getUint16(p + 28, true);
+      var elen = dv.getUint16(p + 30, true);
+      var clen = dv.getUint16(p + 32, true);
+      var lho = dv.getUint32(p + 42, true);
+      var name = new TextDecoder('utf-8').decode(u8.subarray(p + 46, p + 46 + nlen));
+      files[name] = { method: method, csize: csize, lho: lho };
+      p += 46 + nlen + elen + clen;
+    }
+    function raw(name) {
+      var f = files[name];
+      if (!f) throw new Error('파일 안에 ' + name + ' 이(가) 없습니다.');
+      var lp = f.lho;
+      if (lp + 30 > len || dv.getUint32(lp, true) !== 0x04034b50) throw new Error('ZIP 구조를 읽지 못했습니다.');
+      var lnlen = dv.getUint16(lp + 26, true), lelen = dv.getUint16(lp + 28, true);
+      var start = lp + 30 + lnlen + lelen;
+      return u8.subarray(start, start + f.csize);
+    }
+    return {
+      has: function (n) { return !!files[n]; },
+      text: function (n) {
+        var f = files[n];
+        if (!f) return Promise.reject(new Error('파일 안에 ' + n + ' 이(가) 없습니다.'));
+        var data = raw(n);
+        if (f.method === 0) return Promise.resolve(new TextDecoder('utf-8').decode(data));
+        if (f.method !== 8) return Promise.reject(new Error('지원하지 않는 압축 방식입니다.'));
+        return Promise.resolve(inflateRaw(data)).then(function (bytes) {
+          return new TextDecoder('utf-8').decode(bytes);
+        });
+      }
+    };
+  }
+
+  function colNum(ref) {
+    var m = /^([A-Z]+)/.exec(ref || '');
+    if (!m) return 0;
+    var s = m[1], n = 0;
+    for (var i = 0; i < s.length; i++) n = n * 26 + (s.charCodeAt(i) - 64);
+    return n;
+  }
+
+  function cellValue(c, sst) {
+    var t = c.getAttribute('t'), vEl = null, isEl = null;
+    for (var n = c.firstChild; n; n = n.nextSibling) {
+      if (n.nodeType !== 1) continue;
+      if (n.localName === 'v') vEl = n;
+      else if (n.localName === 'is') isEl = n;
+    }
+    if (t === 's') {
+      if (!vEl) return null;
+      var idx = parseInt(vEl.textContent, 10);
+      var sv = sst[idx];
+      return sv === undefined ? null : sv;
+    }
+    if (t === 'inlineStr') return isEl ? collectT(isEl) : (vEl ? vEl.textContent : null);
+    if (t === 'str') return vEl ? vEl.textContent : null;
+    if (t === 'b') return vEl ? vEl.textContent === '1' : null;
+    if (t === 'e') return vEl ? vEl.textContent : null;
+    if (!vEl) return null;
+    var raw = vEl.textContent;
+    if (raw === '') return null;
+    var num = Number(raw);
+    return isFinite(num) ? num : raw;
+  }
+
+  function readSharedStrings(xml) {
+    var doc = parseXml(xml), out = [], sis = doc.getElementsByTagName('si');
+    for (var i = 0; i < sis.length; i++) out.push(collectT(sis[i]));
+    return out;
+  }
+
+  function readSheet(xml, sst) {
+    var doc = parseXml(xml);
+    var rows = {}, merges = [];
+    var rowEls = doc.getElementsByTagName('row');
+    for (var i = 0; i < rowEls.length; i++) {
+      var rEl = rowEls[i];
+      var r = parseInt(rEl.getAttribute('r'), 10);
+      if (!isFinite(r)) continue;
+      var cells = rEl.getElementsByTagName('c'), obj = {}, lastCol = 0;
+      for (var j = 0; j < cells.length; j++) {
+        var c = cells[j], ref = c.getAttribute('r');
+        var cn = ref ? colNum(ref) : lastCol + 1;
+        lastCol = cn;
+        obj[cn] = cellValue(c, sst);
+      }
+      rows[r] = obj;
+    }
+    var mEls = doc.getElementsByTagName('mergeCell');
+    for (var k = 0; k < mEls.length; k++) {
+      var refs = (mEls[k].getAttribute('ref') || '').split(':');
+      if (refs.length !== 2) continue;
+      var a = refs[0], b = refs[1];
+      merges.push({
+        r1: parseInt((a.match(/(\d+)$/) || [0, 0])[1], 10),
+        c1: colNum(a),
+        r2: parseInt((b.match(/(\d+)$/) || [0, 0])[1], 10),
+        c2: colNum(b)
+      });
+    }
+    return { rows: rows, merges: merges };
+  }
+
+  function resolvePath(base, target) {
+    if (!target) return '';
+    if (target.charAt(0) === '/') return target.replace(/^\//, '');
+    var parts = (base + '/' + target).split('/'), out = [];
+    for (var i = 0; i < parts.length; i++) {
+      var s = parts[i];
+      if (!s || s === '.') continue;
+      if (s === '..') { if (out.length) out.pop(); continue; }
+      out.push(s);
+    }
+    return out.join('/');
+  }
+
+  function readWorkbook(buf) {
+    var zip = readZip(buf);
+    if (!zip.has('xl/workbook.xml')) throw new Error('엑셀 통합문서 구조가 아닙니다.');
+    return Promise.resolve(zip.has('xl/sharedStrings.xml') ? zip.text('xl/sharedStrings.xml') : '')
+      .then(function (sstXml) {
+        var sst = sstXml ? readSharedStrings(sstXml) : [];
+        var rels = {};
+        var relsP = zip.has('xl/_rels/workbook.xml.rels') ? zip.text('xl/_rels/workbook.xml.rels') : Promise.resolve('');
+        return relsP.then(function (rx) {
+          if (rx) {
+            var rdoc = parseXml(rx), rs = rdoc.getElementsByTagName('Relationship');
+            for (var i = 0; i < rs.length; i++) {
+              rels[rs[i].getAttribute('Id')] = rs[i].getAttribute('Target');
+            }
+          }
+          return zip.text('xl/workbook.xml').then(function (wx) {
+            var wdoc = parseXml(wx), sheets = wdoc.getElementsByTagName('sheet'), list = [];
+            for (var j = 0; j < sheets.length; j++) {
+              var sh = sheets[j];
+              var rid = sh.getAttribute('r:id') ||
+                sh.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id');
+              list.push({ name: sh.getAttribute('name') || '', path: resolvePath('xl', rels[rid] || '') });
+            }
+            return Promise.all(list.map(function (item) {
+              if (!item.path || !zip.has(item.path)) return Promise.resolve({ name: item.name, rows: {}, merges: [] });
+              return zip.text(item.path).then(function (xml) {
+                var m = readSheet(xml, sst);
+                return { name: item.name, rows: m.rows, merges: m.merges };
+              });
+            }));
+          });
+        });
+      })
+      .then(function (sheets) { return { worksheets: sheets }; });
+  }
+
+  /* ============================================================ lib/parse-ops.ts */
+
+  function rawValue(v) {
+    if (v == null) return null;
+    if (typeof v === 'number' || typeof v === 'string') return v;
+    return null;
+  }
+  function textV(v) {
+    var r = rawValue(v);
+    return String(r == null ? '' : r).replace(/\s+/g, ' ').trim();
+  }
+  function numV(v) {
+    var r = rawValue(v);
+    if (typeof r === 'number') return r;
+    if (typeof r === 'string') {
+      var n = Number(r.replace(/,/g, ''));
+      return r.trim() !== '' && isFinite(n) ? n : null;
+    }
+    return null;
+  }
+
+  function normName(n) { return String(n).replace(/\s+/g, ' ').trim(); }
+
+  function findSheet(wb, pred) {
+    for (var i = 0; i < wb.worksheets.length; i++) {
+      if (pred(normName(wb.worksheets[i].name))) return wb.worksheets[i];
+    }
+    return null;
+  }
+
+  var LABELS = [
+    [/^등록인원/, 'members'],
+    [/^강좌이용인원/, 'courseUsers'],
+    [/^일일입장인원/, 'dailyUsers'],
+    [/^대관\s*이용인원/, 'rentalUsers'],
+    [/^강좌수입/, 'courseRevenue'],
+    [/^일일입장수입/, 'dailyRevenue'],
+    [/^대관\s*수입/, 'rentalRevenue'],
+    [/^환불건/, 'refundCount'],
+    [/^환불액/, 'refundAmount']
+  ];
+
+  function sortKeys(obj) {
+    return Object.keys(obj).map(Number).sort(function (a, b) { return a - b; });
+  }
+
+  function cell(sh, r, c) {
+    var row = sh.rows[r];
+    if (!row) return null;
+    var v = row[c];
+    return v === undefined ? null : v;
+  }
+
+  function monthsAtRow(sh, r, cols) {
+    return cols.map(function (c) { return numV(cell(sh, r, c)); });
+  }
+
+  function parseOverview(sh) {
+    var years = {}, year = null;
+    var monthCols = [];
+    for (var i = 0; i < 12; i++) monthCols.push(7 + i);
+    sortKeys(sh.rows).forEach(function (r) {
+      var y = numV(cell(sh, r, 1));
+      if (y && y >= 2000 && y < 2100) year = y;
+      if (!year) return;
+      var label = textV(cell(sh, r, 4));
+      var hit = null;
+      for (var k = 0; k < LABELS.length; k++) { if (LABELS[k][0].test(label)) { hit = LABELS[k]; break; } }
+      if (!hit) return;
+      var ym = years[year] || (years[year] = {});
+      if (ym[hit[1]]) return;
+      ym[hit[1]] = monthsAtRow(sh, r, monthCols);
+    });
+    return years;
+  }
+
+  function parseCourseCounts(sh) {
+    var out = {};
+    sortKeys(sh.rows).forEach(function (r) {
+      var y = numV(cell(sh, r, 1));
+      if (!y || y < 2000 || y > 2100) return;
+      var label = textV(cell(sh, r, 2));
+      if (label && !/강좌\s*현황/.test(label)) return;
+      if (out[y]) return;
+      var courses = [], members = [];
+      for (var m = 0; m < 12; m++) {
+        courses.push(numV(cell(sh, r, 6 + 2 * m)));
+        members.push(numV(cell(sh, r, 7 + 2 * m)));
+      }
+      var has = false;
+      for (var i2 = 0; i2 < courses.length; i2++) if (courses[i2] != null) has = true;
+      if (!has) return;
+      out[y] = { courses: courses, members: members };
+    });
+    return out;
+  }
+
+  function isMaster(sh, r, c) {
+    var inside = false, master = false;
+    for (var i = 0; i < sh.merges.length; i++) {
+      var m = sh.merges[i];
+      if (r >= Math.min(m.r1, m.r2) && r <= Math.max(m.r1, m.r2) &&
+          c >= Math.min(m.c1, m.c2) && c <= Math.max(m.c1, m.c2)) {
+        inside = true;
+        if (r === m.r1 && c === m.c1) master = true;
+      }
+    }
+    return !inside || master;
+  }
+
+  function parseFieldSheet(sh, opts) {
+    var out = [], field = '', section = '';
+    sortKeys(sh.rows).forEach(function (r) {
+      if (r < 4) return;
+      var a = textV(cell(sh, r, 1));
+      if (a.indexOf('*') === 0 || a.indexOf('※') === 0) return;
+      var b = textV(cell(sh, r, 2));
+      var c = textV(cell(sh, r, 3));
+      if (b) { section = b; field = b; }
+      var metric = c || '';
+      var cols = [];
+      for (var i = 0; i < 12; i++) cols.push(opts.firstMonthCol + i);
+      var values = monthsAtRow(sh, r, cols);
+      var has = false;
+      for (var k = 0; k < values.length; k++) if (values[k] != null) has = true;
+      if (!has) return;
+      var isSubField = section === '대관';
+      out.push({
+        field: /^문화\s*스포츠/.test(isSubField ? c : field)
+          ? '전체'
+          : (isSubField ? c : field),
+        metric: isSubField ? '이용' : metric,
+        unit: opts.unit,
+        values: values,
+        target: opts.hasTarget && isMaster(sh, r, 5) ? numV(cell(sh, r, 5)) : null,
+        rate: opts.hasTarget && isMaster(sh, r, 4) ? numV(cell(sh, r, 4)) : null
+      });
+    });
+    return out;
+  }
+
+  function cutSeries(s, basisMonth) {
+    return {
+      field: s.field, metric: s.metric, unit: s.unit,
+      values: s.values.map(function (v, i) { return i < basisMonth ? v : null; }),
+      target: s.target, rate: s.rate
+    };
+  }
+
+  function parseOps(buf) {
+    return readWorkbook(buf).then(function (wb) {
+      var overview = findSheet(wb, function (n) { return /^\d{4} 총괄$/.test(n); });
+      if (!overview) throw new Error("'20XX 총괄' 시트를 찾을 수 없습니다. 운영현황 파일이 맞는지 확인해 주세요.");
+      var years = parseOverview(overview);
+      var yrs = Object.keys(years).map(Number);
+      if (!yrs.length) throw new Error('총괄 시트에서 연도 블록을 읽지 못했습니다.');
+      var basisYear = Math.max.apply(null, yrs);
+
+      var cur = years[basisYear];
+      var mem = cur.members || [];
+      var basisMonth = 0;
+      for (var i = 0; i < mem.length; i++) { if (mem[i] && mem[i] > 0) basisMonth = i + 1; }
+      if (!basisMonth) throw new Error('기준 연도에 입력된 월 데이터가 없습니다.');
+      Object.keys(cur).forEach(function (k) {
+        cur[k] = cur[k].map(function (v, i) { return i < basisMonth ? v : null; });
+      });
+
+      var ccSheet = findSheet(wb, function (n) { return /^강좌현황\(/.test(n); });
+      var courseCounts = ccSheet ? parseCourseCounts(ccSheet) : {};
+      var cc = courseCounts[basisYear];
+      if (cc) {
+        cc.courses = cc.courses.map(function (v, i) { return i < basisMonth ? v : null; });
+        cc.members = cc.members.map(function (v, i) { return i < basisMonth ? v : null; });
+      }
+
+      var usageSheet = findSheet(wb, function (n) { return new RegExp('^' + basisYear + ' 이용인원$').test(n); });
+      var revSheet = findSheet(wb, function (n) { return new RegExp('^' + basisYear + ' 수입현황$').test(n); });
+      var refSheet = findSheet(wb, function (n) { return new RegExp('^' + basisYear + ' 환불현황$').test(n); });
+
+      var usageByField = usageSheet
+        ? parseFieldSheet(usageSheet, { firstMonthCol: 6, unit: '명', hasTarget: false }).map(function (s) { return cutSeries(s, basisMonth); })
+        : [];
+      var revenueByField = revSheet
+        ? parseFieldSheet(revSheet, { firstMonthCol: 8, unit: '천원', hasTarget: true }).map(function (s) { return cutSeries(s, basisMonth); })
+        : [];
+      var refundByField = refSheet
+        ? parseFieldSheet(refSheet, { firstMonthCol: 5, unit: '건·천원', hasTarget: false }).map(function (s) { return cutSeries(s, basisMonth); })
+        : [];
+
+      var top = revenueByField[0];
+      return {
+        kind: 'ops',
+        basisYear: basisYear,
+        basisMonth: basisMonth,
+        years: years,
+        courseCounts: courseCounts,
+        incomeTarget: { target: top ? top.target : null, rate: top ? top.rate : null },
+        usageByField: usageByField,
+        revenueByField: revenueByField,
+        refundByField: refundByField
+      };
+    });
+  }
+
+  /* ============================================================ lib/parse-income.ts */
+
+  function flatV(v) {
+    if (v == null) return null;
+    if (typeof v === 'number' || typeof v === 'string') return v;
+    return null;
+  }
+  function strV(v) {
+    var f = flatV(v);
+    return String(f == null ? '' : f).replace(/\s+/g, ' ').trim();
+  }
+  function nV(v) {
+    var x = flatV(v);
+    var y = typeof x === 'number' ? x : Number(String(x == null ? '' : x).replace(/,/g, ''));
+    return isFinite(y) ? y : 0;
+  }
+
+  function parseIncome(buf) {
+    return readWorkbook(buf).then(function (wb) {
+      var ws = wb.worksheets[0];
+      if (!ws) throw new Error('시트가 없습니다.');
+      var year = 0, month = 0, rows = [], started = false;
+      sortKeys(ws.rows).forEach(function (r) {
+        var a = strV(cell(ws, r, 1));
+        var title = a.match(/(\d{4})\s*년\s*(\d{1,2})\s*월/);
+        if (title && !year) { year = Number(title[1]); month = Number(title[2]); }
+        if (/^구\s*분$/.test(a)) { started = true; return; }
+        if (!started || !a) return;
+        rows.push({
+          label: a.replace(/\s*,\s*/g, '·'),
+          target: nV(cell(ws, r, 2)),
+          prev: nV(cell(ws, r, 3)),
+          month: nV(cell(ws, r, 4)),
+          total: nV(cell(ws, r, 5)),
+          rate: nV(cell(ws, r, 6)),
+          note: strV(cell(ws, r, 7)) || undefined
+        });
+      });
+      if (!year) {
+        var m = normName(ws.name).match(/(\d{2,4})\D+(\d{1,2})\s*월/);
+        if (m) {
+          year = Number(m[1]) < 100 ? 2000 + Number(m[1]) : Number(m[1]);
+          month = Number(m[2]);
+        }
+      }
+      if (!year || !rows.length) throw new Error('수입현황 표(연·월, 구분 행)를 읽지 못했습니다. 파일 양식을 확인해 주세요.');
+      if (!/합\s*계/.test(rows[0].label) && rows[0].label.indexOf('합계') < 0) {
+        throw new Error("첫 행이 '합계'가 아닙니다. 양식이 바뀌었는지 확인해 주세요.");
+      }
+      var sum = 0;
+      for (var i = 1; i < rows.length; i++) sum += rows[i].total;
+      if (Math.abs(sum - rows[0].total) > 1000) {
+        throw new Error('항목 합계(' + sum.toLocaleString('ko-KR') + ')와 합계 행(' + rows[0].total.toLocaleString('ko-KR') + ')이 다릅니다.');
+      }
+      return { kind: 'income', year: year, month: month, rows: rows };
+    });
+  }
+
+  /* ============================================================ 파생 값 · 화면 */
+
+  function compute(st) {
+    var ops = st.ops || null;
+    var income = st.income || [];
+    var INC = income.length ? income[income.length - 1] : null;
+    var Y = ops ? ops.basisYear : 0;
+    var M = ops ? ops.basisMonth : 0;
+    var CUR = (ops && ops.years[String(Y)]) || {};
+    var PREV = (ops && ops.years[String(Y - 1)]) || {};
+    var CC = (ops && ops.courseCounts && ops.courseCounts[String(Y)]) || {};
+    var CCPREV = (ops && ops.courseCounts && ops.courseCounts[String(Y - 1)]) || {};
+    return {
+      st: st, ops: ops, INC: INC, Y: Y, M: M, CUR: CUR, PREV: PREV, CC: CC, CCPREV: CCPREV,
+      usageCur: addMonthly(CUR.courseUsers, CUR.dailyUsers, CUR.rentalUsers),
+      usagePrev: addMonthly(PREV.courseUsers, PREV.dailyUsers, PREV.rentalUsers)
+    };
+  }
+
+  function homeSection(c) {
+    var h = ['<section class="screen" id="home">'];
+    h.push('<h1>장안구민회관 통계 현황</h1>');
+    h.push('<p class="lead">핵심 지표를 먼저 보고, 세부 내용은 아래 메뉴에서 확인합니다.</p>');
+    h.push(basis([
+      c.ops ? '운영현황 기준: ' + c.Y + '년 ' + c.M + '월' : '운영현황 없음',
+      c.INC ? '수입현황 기준: ' + c.INC.year + '년 ' + c.INC.month + '월' : '수입현황 없음'
+    ]));
+    h.push('<div class="tiles">');
+    if (c.ops) {
+      h.push(tile(
+        '개강 강좌 수 (' + c.M + '월)',
+        n0(at(c.CC.courses, c.M)),
+        '개',
+        c.Y + '년 월 평균 ' + n0((sumTo(c.CC.courses, c.M) || 0) / c.M) + '개',
+        yoy(at(c.CC.courses, c.M), at(c.CCPREV.courses, c.M)),
+        c.CC.courses
+      ));
+      h.push(tile(
+        '수강회원 (' + c.M + '월 등록)',
+        n0(at(c.CUR.members, c.M)),
+        '명',
+        c.Y + '년 누계 ' + n0(sumTo(c.CUR.members, c.M)) + '명',
+        yoy(at(c.CUR.members, c.M), at(c.PREV.members, c.M)),
+        c.CUR.members
+      ));
+      h.push(tile(
+        '이용인원 (' + c.M + '월)',
+        n0(at(c.usageCur, c.M)),
+        '명',
+        '누계 ' + n0(sumTo(c.usageCur, c.M)) + '명 · 전년 동기 ' + n0(sumTo(c.usagePrev, c.M)) + '명',
+        yoy(at(c.usageCur, c.M), at(c.usagePrev, c.M)),
+        c.usageCur
+      ));
+    }
+    if (c.INC) {
+      var tot = c.INC.rows[0];
+      h.push(tile(
+        '수입 달성률 (' + c.INC.month + '월 말)',
+        pct(tot.rate * 100),
+        null,
+        '누계 ' + wonFromWon(tot.total) + ' / 목표 ' + wonFromWon(tot.target) + ' · 당월 ' + wonFromWon(tot.month),
+        c.ops ? yoy(sumTo(c.CUR.courseRevenue, c.M), sumTo(c.PREV.courseRevenue, c.M), '강좌수입 누계 전년 동기') : null,
+        null
+      ));
+    }
+    if (c.ops) {
+      h.push(tile(
+        '환불 (' + c.M + '월)',
+        n0(at(c.CUR.refundCount, c.M)),
+        '건',
+        '환불액 ' + won(at(c.CUR.refundAmount, c.M)) + ' · 누계 ' + won(sumTo(c.CUR.refundAmount, c.M)),
+        yoy(at(c.CUR.refundCount, c.M), at(c.PREV.refundCount, c.M), '전년 동월', true),
+        c.CUR.refundCount
+      ));
+    }
+    h.push('</div>');
+
+    h.push('<div class="grid" style="margin-top:14px">');
+    if (c.ops) {
+      h.push('<div class="card"><h3>월별 이용인원 추이</h3>');
+      h.push('<p class="note">강좌 + 일일입장 + 대관 이용인원 합계 (단위: 명)</p>');
+      h.push(monthlyBars(c.usageCur, c.usagePrev, c.Y + '년', (c.Y - 1) + '년', function (v) { return n0(v) + '명'; }));
+      h.push('</div>');
+    }
+    if (c.INC) {
+      h.push('<div class="card"><h3>항목별 수입 달성률</h3>');
+      h.push('<p class="note">' + c.INC.year + '년 ' + c.INC.month + '월 말 누계 / 연간 목표 (부가세 포함)</p>');
+      h.push(rateBars(c.INC.rows.map(function (r) {
+        return { label: r.label, rate: r.rate, detail: wonFromWon(r.total) + ' / ' + wonFromWon(r.target) };
+      })));
+      h.push('</div>');
+    }
+    h.push('</div>');
+
+    h.push('<h2>세부 현황</h2>');
+    h.push('<div class="links">');
+    [
+      ['courses', '강좌 현황', '분야별 개강 강좌·회원 수와 연도 비교'],
+      ['usage', '이용 현황', '강좌·일일입장·대관 이용인원, 분야별'],
+      ['revenue', '수입·환불', '수입 목표 달성률, 분야별 수입, 환불'],
+      ['rental', '대관·공연', '한누리아트홀·노송갤러리 이용과 수입']
+    ].forEach(function (x) {
+      h.push('<a href="#' + x[0] + '" data-tab="' + x[0] + '"><b>' + x[1] + '</b><span>' + x[2] + '</span></a>');
+    });
+    h.push('</div>');
+    h.push('</section>');
+    return h.join('');
+  }
+
+  function coursesSection(c) {
+    var h = ['<section class="screen" id="courses">'];
+    h.push('<h1>강좌 현황</h1>');
+    h.push('<p class="lead">월별 개강 강좌 수와 수강 회원 수를 전년과 비교합니다.</p>');
+    h.push(basis(['운영현황 기준: ' + c.Y + '년 ' + c.M + '월']));
+    h.push('<div class="grid" style="margin-top:18px">');
+    h.push('<div class="card"><h3>월별 개강 강좌 수</h3><p class="note">단위: 개</p>');
+    h.push(monthlyBars(c.CC.courses || new Array(12).fill(null), c.CCPREV.courses, c.Y + '년', (c.Y - 1) + '년', function (v) { return n0(v) + '개'; }));
+    h.push('</div>');
+    h.push('<div class="card"><h3>월별 수강 회원 수</h3><p class="note">단위: 명</p>');
+    h.push(monthlyBars(c.CC.members || new Array(12).fill(null), c.CCPREV.members, c.Y + '년', (c.Y - 1) + '년', function (v) { return n0(v) + '명'; }));
+    h.push('</div>');
+    h.push('<div class="card wide"><h3>연도별 비교</h3>');
+    h.push('<p class="note">같은 기간(1~' + c.M + '월) 기준으로 비교합니다. ' +
+      '2020~2021년은 코로나19로 운영이 중단·축소된 기간이 있어 단순 비교에 주의가 필요합니다.</p>');
+    var counts = (c.ops && c.ops.courseCounts) || {};
+    var years = Object.keys(counts).map(Number).sort(function (a, b) { return b - a; });
+    h.push('<div class="tbox"><table><thead><tr>');
+    h.push('<th>연도</th><th>개강 강좌 누계(1~' + c.M + '월)</th><th>월 평균 강좌 수</th><th>수강 회원 누계(1~' + c.M + '월)</th></tr></thead><tbody>');
+    years.forEach(function (yr) {
+      var cc = counts[String(yr)];
+      h.push('<tr>');
+      h.push('<td>' + yr + '년</td>');
+      h.push('<td>' + n0(sumTo(cc.courses, c.M)) + '</td>');
+      h.push('<td>' + n0((sumTo(cc.courses, c.M) || 0) / c.M) + '</td>');
+      h.push('<td>' + n0(sumTo(cc.members, c.M)) + '</td>');
+      h.push('</tr>');
+    });
+    h.push('</tbody></table></div></div></div></section>');
+    return h.join('');
+  }
+
+  function usageSection(c) {
+    var h = ['<section class="screen" id="usage">'];
+    h.push('<h1>이용 현황</h1>');
+    h.push('<p class="lead">강좌·일일입장·대관 이용인원을 월별로 전년과 비교합니다.</p>');
+    h.push(basis(['운영현황 기준: ' + c.Y + '년 ' + c.M + '월']));
+    h.push('<div class="grid" style="margin-top:18px">');
+    [['강좌 이용인원', 'courseUsers'], ['일일입장 인원', 'dailyUsers'], ['대관 이용인원', 'rentalUsers']].forEach(function (pair) {
+      h.push('<div class="card"><h3>' + pair[0] + '</h3><p class="note">단위: 명</p>');
+      h.push(monthlyBars(c.CUR[pair[1]] || new Array(12).fill(null), c.PREV[pair[1]], c.Y + '년', (c.Y - 1) + '년', function (v) { return n0(v) + '명'; }));
+      h.push('</div>');
+    });
+    h.push('<div class="card wide"><h3>분야별 이용인원 (' + c.Y + '년)</h3>');
+    h.push('<p class="note">단위: 명 · 헬스는 정기권 이용인원, 수영·스쿼시·헬스는 일일입장 인원을 별도로 표시합니다.</p>');
+    var rows = ((c.ops && c.ops.usageByField) || []).filter(function (r) {
+      return r.field !== '대관' && RENTAL.indexOf(r.field) < 0;
+    });
+    h.push(fieldTable(rows, c.M));
+    h.push('</div></div></section>');
+    return h.join('');
+  }
+
+  function revenueSection(c) {
+    var h = ['<section class="screen" id="revenue">'];
+    h.push('<h1>수입·환불</h1>');
+    h.push('<p class="lead">회계 기준 수입 목표 달성률과, 운영현황 기준 분야별 수강수입·환불을 함께 봅니다.</p>');
+    h.push(basis([
+      c.INC ? '수입현황(회계·부가세 포함): ' + c.INC.year + '년 ' + c.INC.month + '월' : '수입현황 없음',
+      c.ops ? '운영현황(수강수입·환불, 천원): ' + c.Y + '년 ' + c.M + '월' : '운영현황 없음'
+    ]));
+    if (c.INC) {
+      h.push('<div class="grid" style="margin-top:18px">');
+      h.push('<div class="card"><h3>항목별 달성률</h3>');
+      h.push('<p class="note">' + c.INC.year + '년 ' + c.INC.month + '월 말 누계 / 연간 목표</p>');
+      h.push(rateBars(c.INC.rows.map(function (r) {
+        return { label: r.label, rate: r.rate, detail: wonFromWon(r.total) + ' / ' + wonFromWon(r.target) };
+      })));
+      h.push('</div>');
+      h.push('<div class="card"><h3>수입 상세 (단위: 원)</h3>');
+      h.push('<p class="note">부가세 포함. 달성률 100% 이상은 초록색으로 표시됩니다.</p>');
+      h.push('<div class="tbox"><table><thead><tr><th>구분</th><th>목표</th><th>전월까지</th><th>당월</th><th>합계</th><th>달성률</th></tr></thead><tbody>');
+      c.INC.rows.forEach(function (r) {
+        h.push('<tr><td>' + esc(r.label) + '</td><td>' + n0(r.target) + '</td><td>' + n0(r.prev) + '</td>' +
+          '<td>' + n0(r.month) + '</td><td><b>' + n0(r.total) + '</b></td><td>' + pct(r.rate * 100) + '</td></tr>');
+      });
+      h.push('</tbody></table></div></div></div>');
+    }
+    if (c.ops) {
+      h.push('<div class="grid" style="margin-top:14px">');
+      h.push('<div class="card"><h3>월별 강좌수입</h3><p class="note">단위: 천원</p>');
+      h.push(monthlyBars(c.CUR.courseRevenue || new Array(12).fill(null), c.PREV.courseRevenue, c.Y + '년', (c.Y - 1) + '년', function (v) { return n0(v) + '천원'; }));
+      h.push('</div>');
+      h.push('<div class="card"><h3>월별 환불액</h3><p class="note">단위: 천원</p>');
+      h.push(monthlyBars(c.CUR.refundAmount || new Array(12).fill(null), c.PREV.refundAmount, c.Y + '년', (c.Y - 1) + '년', function (v) { return n0(v) + '천원'; }));
+      h.push('</div>');
+      h.push('<div class="card wide"><h3>분야별 수입 (' + c.Y + '년, 천원)</h3>');
+      h.push('<p class="note">목표·달성률은 분야 대표 행(강좌수입·정기권수입)에만 표시되며, ' +
+        '원본 표 기준으로 해당 분야의 일일입장수입을 포함한 총계로 계산된 값입니다.</p>');
+      h.push(fieldTable(c.ops.revenueByField.filter(function (r) { return RENTAL.indexOf(r.field) < 0; }), c.M, true));
+      h.push('</div>');
+      h.push('<div class="card wide"><h3>분야별 환불 (' + c.Y + '년)</h3>');
+      h.push('<p class="note">환불 건수(건)와 금액(천원)</p>');
+      h.push(fieldTable(c.ops.refundByField, c.M));
+      h.push('</div></div>');
+    }
+    h.push('</section>');
+    return h.join('');
+  }
+
+  function rentalSection(c) {
+    var h = ['<section class="screen" id="rental">'];
+    h.push('<h1>대관·공연</h1>');
+    h.push('<p class="lead">한누리아트홀·노송갤러리·강의실의 이용인원과 대관수입입니다.</p>');
+    h.push(basis(['운영현황 기준: ' + c.Y + '년 ' + c.M + '월']));
+    var usage = ((c.ops && c.ops.usageByField) || []).filter(function (r) { return RENTAL.indexOf(r.field) >= 0; });
+    var revenue = ((c.ops && c.ops.revenueByField) || []).filter(function (r) { return RENTAL.indexOf(r.field) >= 0; });
+    var usageSum = addMonthly.apply(null, usage.map(function (r) { return r.values; }));
+    h.push('<div class="grid" style="margin-top:18px">');
+    h.push('<div class="card"><h3>월별 대관 이용인원</h3>');
+    h.push('<p class="note">단위: 명 · 전년은 총괄표 기준</p>');
+    h.push(monthlyBars(c.CUR.rentalUsers || usageSum, c.PREV.rentalUsers, c.Y + '년', (c.Y - 1) + '년', function (v) { return n0(v) + '명'; }));
+    h.push('</div>');
+    h.push('<div class="card"><h3>월별 대관수입</h3><p class="note">단위: 천원</p>');
+    h.push(monthlyBars(c.CUR.rentalRevenue || new Array(12).fill(null), c.PREV.rentalRevenue, c.Y + '년', (c.Y - 1) + '년', function (v) { return n0(v) + '천원'; }));
+    h.push('</div>');
+    h.push('<div class="card wide"><h3>시설별 이용인원 (명)</h3>');
+    h.push(fieldTable(usage, c.M));
+    h.push('</div>');
+    h.push('<div class="card wide"><h3>시설별 대관수입 (천원)</h3>');
+    h.push('<p class="note">목표와 달성률은 한누리아트홀 행에 표시된 값이 대관 전체 기준입니다.</p>');
+    h.push(fieldTable(revenue, c.M, true));
+    h.push('</div></div></section>');
+    return h.join('');
+  }
+
+  function vs(cur, prev, unit, base) {
+    if (base === undefined) base = '전년 동월';
+    var c = change(cur, prev);
+    if (c == null || prev == null) return base + ' 비교 자료 없음';
+    if (Math.abs(c) < 0.05) return base + '(' + n0(prev) + unit + ')와 같은 수준';
+    var direction = c > 0 ? '증가' : '감소';
+    return base + '(' + n0(prev) + unit + ') 대비 ' + Math.abs(c).toFixed(1) + '% ' + direction;
+  }
+
+  function chg(c) {
+    if (c == null) return '-';
+    var mark = c > 0 ? '▲' : (c < 0 ? '▼' : '');
+    return mark + ' ' + Math.abs(c).toFixed(1) + '%';
+  }
+
+  function fileTitle(c) {
+    if (c.ops) return '장안구민회관_통계현황보고서_' + c.Y + '-' + String(c.M).padStart(2, '0');
+    if (c.INC) return '장안구민회관_통계현황보고서_' + c.INC.year + '-' + String(c.INC.month).padStart(2, '0');
+    return '장안구민회관_통계현황보고서';
+  }
+
+  function reportSection(c) {
+    var h = ['<section class="screen" id="report">'];
+    h.push('<div class="report-bar no-print">');
+    h.push('<div class="print-ctl">');
+    h.push('<div class="seg" role="radiogroup" aria-label="용지 방향">' +
+      '<button type="button" role="radio" data-orient="portrait" aria-checked="true" class="on">A4 세로</button>' +
+      '<button type="button" role="radio" data-orient="landscape" aria-checked="false">A4 가로</button>' +
+      '</div>');
+    h.push('<button type="button" class="btn" id="print-btn">인쇄 / PDF로 저장</button>');
+    h.push('</div>');
+    h.push('<span class="note" style="margin:0">인쇄 창에서 대상을 &lsquo;PDF로 저장&rsquo;으로 고르면 파일로 저장됩니다. ' +
+      '용지 방향(A4 세로/가로)을 고른 뒤 인쇄하세요. 위쪽 여백은 1cm이며, 인쇄 창에서 머리글·바닥글은 끄시는 것을 권합니다.</span>');
+    h.push('</div>');
+
+    h.push('<article class="report">');
+    h.push('<header class="r-head">');
+    h.push('<img src="' + PAYLOAD.logo + '" alt="수원도시공사" />');
+    h.push('<div>');
+    h.push('<h1>장안구민회관 통계 현황 보고서</h1>');
+    var bl = [];
+    if (c.ops) bl.push('운영현황 ' + c.Y + '년 ' + c.M + '월');
+    if (c.INC) bl.push('수입현황 ' + c.INC.year + '년 ' + c.INC.month + '월');
+    h.push('<p class="r-meta">기준: ' + esc(bl.join(' · ')) + ' · 출력일: <span class="js-today">—</span></p>');
+    h.push('</div></header>');
+
+    var bullets = [];
+    if (c.ops) {
+      bullets.push(c.Y + '년 ' + c.M + '월 개강 강좌는 ' + n0(at(c.CC.courses, c.M)) + '개로 ' +
+        vs(at(c.CC.courses, c.M), at(c.CCPREV.courses, c.M), '개') + '했습니다.');
+      bullets.push(c.M + '월 수강회원 등록은 ' + n0(at(c.CUR.members, c.M)) + '명으로 ' +
+        vs(at(c.CUR.members, c.M), at(c.PREV.members, c.M), '명') + '했습니다.');
+      bullets.push(c.M + '월 이용인원(강좌·일일입장·대관 합계)은 ' + n0(at(c.usageCur, c.M)) + '명으로 ' +
+        vs(at(c.usageCur, c.M), at(c.usagePrev, c.M), '명') + '했고, ' +
+        '1~' + c.M + '월 누계는 ' + n0(sumTo(c.usageCur, c.M)) + '명으로 ' +
+        vs(sumTo(c.usageCur, c.M), sumTo(c.usagePrev, c.M), '명', '전년 동기') + '했습니다.');
+      bullets.push(c.M + '월 환불은 ' + n0(at(c.CUR.refundCount, c.M)) + '건(' + n0(at(c.CUR.refundAmount, c.M)) + '천원)으로 ' +
+        '환불 건수는 ' + vs(at(c.CUR.refundCount, c.M), at(c.PREV.refundCount, c.M), '건') + '했습니다.');
+    }
+    if (c.INC) {
+      var tot = c.INC.rows[0];
+      var items = c.INC.rows.slice(1).filter(function (r) { return r.target > 0; });
+      var hi = items[0], lo = items[0];
+      items.forEach(function (r) { if (r.rate > hi.rate) hi = r; if (r.rate < lo.rate) lo = r; });
+      bullets.push(c.INC.year + '년 ' + c.INC.month + '월 말 누계 수입은 ' + wonFromWon(tot.total) + '으로 ' +
+        '연간 목표 ' + wonFromWon(tot.target) + '의 ' + pct(tot.rate * 100) + '입니다' +
+        '(부가세 포함, 당월 ' + wonFromWon(tot.month) + ').');
+      if (hi && lo) {
+        bullets.push('항목별 달성률은 ' + esc(hi.label) + ' ' + pct(hi.rate * 100) + '가 가장 높고, ' +
+          esc(lo.label) + ' ' + pct(lo.rate * 100) + '가 가장 낮습니다.');
+      }
+    }
+    h.push('<section><h2>1. 요약</h2><ul class="bul">');
+    bullets.forEach(function (b) { h.push('<li>' + b + '</li>'); });
+    h.push('</ul></section>');
+
+    if (c.ops) {
+      var rows = [
+        ['개강 강좌 수(개) · 누계열은 월 평균',
+          at(c.CC.courses, c.M), at(c.CCPREV.courses, c.M),
+          (sumTo(c.CC.courses, c.M) != null ? sumTo(c.CC.courses, c.M) / c.M : null),
+          (sumTo(c.CCPREV.courses, c.M) != null ? sumTo(c.CCPREV.courses, c.M) / c.M : null)],
+        ['수강회원 등록(명)', at(c.CUR.members, c.M), at(c.PREV.members, c.M),
+          sumTo(c.CUR.members, c.M), sumTo(c.PREV.members, c.M)],
+        ['이용인원 합계(명)', at(c.usageCur, c.M), at(c.usagePrev, c.M),
+          sumTo(c.usageCur, c.M), sumTo(c.usagePrev, c.M)],
+        ['　강좌 이용(명)', at(c.CUR.courseUsers, c.M), at(c.PREV.courseUsers, c.M),
+          sumTo(c.CUR.courseUsers, c.M), sumTo(c.PREV.courseUsers, c.M)],
+        ['　일일입장(명)', at(c.CUR.dailyUsers, c.M), at(c.PREV.dailyUsers, c.M),
+          sumTo(c.CUR.dailyUsers, c.M), sumTo(c.PREV.dailyUsers, c.M)],
+        ['　대관 이용(명)', at(c.CUR.rentalUsers, c.M), at(c.PREV.rentalUsers, c.M),
+          sumTo(c.CUR.rentalUsers, c.M), sumTo(c.PREV.rentalUsers, c.M)],
+        ['강좌수입(천원)', at(c.CUR.courseRevenue, c.M), at(c.PREV.courseRevenue, c.M),
+          sumTo(c.CUR.courseRevenue, c.M), sumTo(c.PREV.courseRevenue, c.M)],
+        ['환불 건수(건)', at(c.CUR.refundCount, c.M), at(c.PREV.refundCount, c.M),
+          sumTo(c.CUR.refundCount, c.M), sumTo(c.PREV.refundCount, c.M)],
+        ['환불액(천원)', at(c.CUR.refundAmount, c.M), at(c.PREV.refundAmount, c.M),
+          sumTo(c.CUR.refundAmount, c.M), sumTo(c.PREV.refundAmount, c.M)]
+      ];
+      h.push('<section><h2>2. 핵심 현황 (' + c.Y + '년 ' + c.M + '월 기준)</h2><div class="tbox"><table class="r-table">');
+      h.push('<thead><tr><th>지표</th><th>' + c.M + '월</th><th>전년 동월</th><th>증감</th>' +
+        '<th>1~' + c.M + '월 누계</th><th>전년 동기</th><th>증감</th></tr></thead><tbody>');
+      rows.forEach(function (row) {
+        h.push('<tr><td>' + row[0] + '</td><td><b>' + n0(row[1]) + '</b></td><td>' + n0(row[2]) + '</td><td>' + chg(change(row[1], row[2])) + '</td>' +
+          '<td><b>' + n0(row[3]) + '</b></td><td>' + n0(row[4]) + '</td><td>' + chg(change(row[3], row[4])) + '</td></tr>');
+      });
+      h.push('</tbody></table></div></section>');
+
+      h.push('<section class="avoid"><h2>3. 월별 추이</h2><div class="r-grid">');
+      h.push('<div><h3>이용인원 합계 (명)</h3>');
+      h.push(monthlyBars(c.usageCur, c.usagePrev, c.Y + '년', (c.Y - 1) + '년', function (v) { return n0(v) + '명'; }));
+      h.push('</div><div><h3>강좌수입 (천원)</h3>');
+      h.push(monthlyBars(c.CUR.courseRevenue || new Array(12).fill(null), c.PREV.courseRevenue, c.Y + '년', (c.Y - 1) + '년', function (v) { return n0(v) + '천원'; }));
+      h.push('</div></div></section>');
+    }
+
+    if (c.ops && c.CC && c.CC.courses) {
+      h.push('<section><h2>4. 강좌 현황</h2><div class="tbox"><table class="r-table">');
+      h.push('<thead><tr><th>구분</th>');
+      for (var i = 0; i < c.M; i++) h.push('<th>' + (i + 1) + '월</th>');
+      h.push('</tr></thead><tbody>');
+      [c.Y, c.Y - 1].forEach(function (yr) {
+        var cc = c.ops.courseCounts[String(yr)];
+        if (!cc) return;
+        h.push('<tr><td>' + yr + '년 개강 강좌(개)</td>');
+        for (var m = 0; m < c.M; m++) h.push('<td>' + n0(m < cc.courses.length ? cc.courses[m] : null) + '</td>');
+        h.push('</tr><tr><td>' + yr + '년 수강회원(명)</td>');
+        for (var m2 = 0; m2 < c.M; m2++) h.push('<td>' + n0(m2 < cc.members.length ? cc.members[m2] : null) + '</td>');
+        h.push('</tr>');
+      });
+      h.push('</tbody></table></div></section>');
+    }
+
+    if (c.ops) {
+      h.push('<section><h2>5. 이용 현황 (' + c.Y + '년, 분야별 · 명)</h2>');
+      h.push(fieldTable(c.ops.usageByField.filter(function (r) { return RENTAL.indexOf(r.field) < 0; }), c.M));
+      h.push('</section>');
+    }
+
+    if (c.INC) {
+      h.push('<section class="avoid"><h2>6. 수입 현황 (' + c.INC.year + '년 ' + c.INC.month + '월 말, 회계 기준 · 원)</h2>' +
+        '<div class="r-grid">');
+      h.push(rateBars(c.INC.rows.map(function (r) {
+        return { label: r.label, rate: r.rate, detail: wonFromWon(r.total) + ' / ' + wonFromWon(r.target) };
+      })));
+      h.push('<div class="tbox"><table class="r-table"><thead><tr><th>구분</th><th>목표</th><th>당월</th><th>누계</th><th>달성률</th></tr></thead><tbody>');
+      c.INC.rows.forEach(function (r) {
+        h.push('<tr><td>' + esc(r.label) + '</td><td>' + n0(r.target) + '</td><td>' + n0(r.month) + '</td>' +
+          '<td><b>' + n0(r.total) + '</b></td><td>' + pct(r.rate * 100) + '</td></tr>');
+      });
+      h.push('</tbody></table></div></div>');
+      h.push('<p class="r-note">부가세 포함 금액이며, 운영현황의 강좌수입(천원)과는 집계 기준이 다릅니다.</p></section>');
+    }
+
+    if (c.ops) {
+      h.push('<section><h2>7. 분야별 수입 (' + c.Y + '년, 천원)</h2>');
+      h.push(fieldTable(c.ops.revenueByField.filter(function (r) { return RENTAL.indexOf(r.field) < 0; }), c.M, true));
+      h.push('<p class="r-note">목표·달성률은 원본 표 기준으로 해당 분야의 일일입장수입을 포함한 총계로 ' +
+        '계산된 값이라, 같은 행의 강좌수입 누계만으로 나눈 값과 다를 수 있습니다.</p></section>');
+      h.push('<section><h2>8. 환불 현황 (' + c.Y + '년, 건 · 천원)</h2>');
+      h.push(fieldTable(c.ops.refundByField, c.M));
+      h.push('</section>');
+    }
+
+    var rentalUsage = c.ops ? c.ops.usageByField.filter(function (r) { return RENTAL.indexOf(r.field) >= 0; }) : [];
+    var rentalRevenue = c.ops ? c.ops.revenueByField.filter(function (r) { return RENTAL.indexOf(r.field) >= 0; }) : [];
+    if (c.ops && rentalUsage.length) {
+      h.push('<section><h2>9. 대관·공연 (' + c.Y + '년)</h2><h3>시설별 이용인원 (명)</h3>');
+      h.push(fieldTable(rentalUsage, c.M));
+      h.push('<h3 style="margin-top:12px">시설별 대관수입 (천원)</h3>');
+      h.push(fieldTable(rentalRevenue, c.M, true));
+      h.push('</section>');
+    }
+
+    h.push('<footer class="r-foot">수원도시공사 장안구민회관 · 위 수치는 업로드된 운영현황·수입현황 자료를 그대로 집계한 값입니다.</footer>');
+    h.push('</article></section>');
+    return h.join('');
+  }
+
+  /* ============================================================ 앱 상태 */
+
+  var PAYLOAD = null;
+  var PRISTINE = '';
+  var STATE = null;
+  var DEFAULT_STORE = null;
+  var usingSaved = false;
+  var savedAt = '';
+  var busy = false;
+
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+
+  function kst(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    try {
+      var parts = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', hour12: false
+      }).formatToParts(d);
+      var o = {};
+      parts.forEach(function (p) { o[p.type] = p.value; });
+      if (o.hour === '24') o.hour = '00';
+      return o.year + '-' + o.month + '-' + o.day + ' ' + o.hour + ':' + o.minute;
+    } catch (e) {
+      var z = new Date(d.getTime() + 9 * 3600 * 1000);
+      return z.toISOString().slice(0, 16).replace('T', ' ');
+    }
+  }
+
+  function loadSaved() {
+    try {
+      var raw = localStorage.getItem(STATE_KEY);
+      if (!raw) return null;
+      var obj = JSON.parse(raw);
+      if (!obj || !obj.store || (!obj.store.ops && !(obj.store.income || []).length)) return null;
+      return obj;
+    } catch (e) { return null; }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STATE_KEY, JSON.stringify({ v: 1, savedAt: new Date().toISOString(), store: STATE }));
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function setHTML(id, html) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    // 화면 함수는 원본처럼 <section class="screen" id="..."> 로 감싸 돌려준다.
+    // 껍데기 HTML 에 이미 같은 section 이 있으므로 안쪽만 넣는다.
+    var m = /^<section[^>]*>([\s\S]*)<\/section>$/.exec(html || '');
+    el.innerHTML = m ? m[1] : (html || '');
+  }
+
+  function renderAll() {
+    var c = compute(STATE);
+    setHTML('home', homeSection(c));
+    setHTML('courses', coursesSection(c));
+    setHTML('usage', usageSection(c));
+    setHTML('revenue', revenueSection(c));
+    setHTML('rental', rentalSection(c));
+    setHTML('report', reportSection(c));
+    fillToday();
+    bindReport();
+    renderBanner();
+    renderFooter();
+    renderStoreSummary();
+  }
+
+  function fillToday() {
+    try {
+      var s = new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', year: 'numeric', month: 'long', day: 'numeric' }).format(new Date());
+      Array.prototype.forEach.call(document.querySelectorAll('.js-today'), function (el) { el.textContent = s; });
+    } catch (e) { }
+  }
+
+  function renderBanner() {
+    var el = document.getElementById('saved-banner');
+    if (!el) return;
+    if (usingSaved) {
+      el.hidden = false;
+      el.className = 'saved-note no-print';
+      el.innerHTML = '<b>이 브라우저에 임시 저장된 자료 기준입니다</b> (' + esc(kst(savedAt)) + ' 저장). ' +
+        '파일에 들어 있는 처음 자료로 되돌리려면 <a href="#upload" data-tab="upload">자료 올리기</a> 탭에서 ‘원본 데이터로 초기화’를 누르세요.';
+    } else {
+      el.hidden = true;
+      el.innerHTML = '';
+    }
+  }
+
+  function renderFooter() {
+    var el = document.getElementById('foot-updated');
+    if (!el) return;
+    var bits = ['오프라인 단일 파일 · 외부 연결 없이 동작'];
+    if (STATE.updatedAt) bits.push('자료 갱신 ' + kst(STATE.updatedAt) + ' (KST)');
+    el.textContent = bits.join(' · ');
+  }
+
+  function renderStoreSummary() {
+    var el = document.getElementById('store-summary');
+    if (!el) return;
+    var s = STATE, d = DEFAULT_STORE;
+    var h = [];
+    h.push('<p class="note">마지막 갱신: ' + (s.updatedAt ? esc(kst(s.updatedAt)) : '없음') + (usingSaved ? ' (이 브라우저에 저장됨)' : ' (파일에 들어 있는 처음 자료)') + '</p>');
+    h.push('<p style="margin:0 0 6px"><b>운영현황</b>: ' + (s.ops ? s.ops.basisYear + '년 ' + s.ops.basisMonth + '월 기준' : '없음') + '</p>');
+    var inc = (s.income || []).slice().reverse();
+    h.push('<b>수입현황 이력</b>');
+    h.push('<div class="tbox" style="margin-top:6px"><table><thead><tr><th>기준월</th><th>합계(누계)</th><th>달성률</th></tr></thead><tbody>');
+    if (inc.length) {
+      inc.forEach(function (x) {
+        h.push('<tr><td>' + x.year + '년 ' + x.month + '월</td><td>' + wonFromWon(x.rows[0].total) + '</td><td>' + (x.rows[0].rate * 100).toFixed(1) + '%</td></tr>');
+      });
+    } else {
+      h.push('<tr><td colspan="3">없음</td></tr>');
+    }
+    h.push('</tbody></table></div>');
+    if (d && (d.ops || (d.income || []).length)) {
+      h.push('<p class="note" style="margin:12px 0 0">파일에 들어 있는 처음 자료: ' +
+        (d.ops ? '운영현황 ' + d.ops.basisYear + '년 ' + d.ops.basisMonth + '월' : '운영현황 없음') +
+        ((d.income || []).length ? ' · 수입현황 ' + d.income[d.income.length - 1].year + '년 ' + d.income[d.income.length - 1].month + '월' : '') +
+        '</p>');
+    }
+    el.innerHTML = h.join('');
+  }
+
+  /* ---------- 보고서 인쇄 ---------- */
+
+  var orient = 'portrait';
+
+  function applyOrient(o) {
+    var el = document.getElementById('report-page-style');
+    if (!el) { el = document.createElement('style'); el.id = 'report-page-style'; document.head.appendChild(el); }
+    el.textContent = '@page { size: A4 ' + o + '; margin: 10mm 10mm 10mm 10mm; }';
+    document.documentElement.dataset.orient = o;
+  }
+
+  function bindReport() {
+    var segBtns = Array.prototype.slice.call(document.querySelectorAll('.seg button[data-orient]'));
+    function paint() {
+      segBtns.forEach(function (b) {
+        var on = b.getAttribute('data-orient') === orient;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-checked', on ? 'true' : 'false');
+      });
+    }
+    segBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        orient = b.getAttribute('data-orient');
+        applyOrient(orient);
+        try { localStorage.setItem(ORIENT_KEY, orient); } catch (e) { }
+        paint();
+      });
+    });
+    paint();
+    applyOrient(orient);
+    var printBtn = document.getElementById('print-btn');
+    // 자료 올리기 탭에서 바로 인쇄(Ctrl+P)해도 빈 종이가 나오지 않도록 보고서로 바꿔 인쇄한다
+    if (!window.__staPrintHooked) {
+      window.__staPrintHooked = true;
+      var back = null;
+      window.addEventListener('beforeprint', function () {
+        var act = document.querySelector('.screen.active');
+        if (act && act.id === 'upload' && window.__staShow) { back = 'upload'; window.__staShow('report'); }
+      });
+      window.addEventListener('afterprint', function () {
+        if (back && window.__staShow) { window.__staShow(back); back = null; }
+      });
+    }
+    if (printBtn) {
+      printBtn.addEventListener('click', function () {
+        applyOrient(orient);
+        var old = document.title, c = compute(STATE);
+        document.title = fileTitle(c);
+        var restore = function () {
+          document.title = old;
+          window.removeEventListener('afterprint', restore);
+        };
+        window.addEventListener('afterprint', restore);
+        window.print();
+      });
+    }
+  }
+
+  /* ---------- 자료 올리기 ---------- */
+
+  function showResult(ok, lines) {
+    var box = document.getElementById('upload-result');
+    if (!box) return;
+    box.hidden = false;
+    box.className = 'cov ' + (ok ? 'ok' : 'bad');
+    box.innerHTML = lines.map(function (l) { return '<div>' + esc(l) + '</div>'; }).join('');
+  }
+
+  function clearResult() {
+    var box = document.getElementById('upload-result');
+    if (!box) return;
+    box.hidden = true;
+    box.innerHTML = '';
+  }
+
+  function checkFile(file, label) {
+    if (!file) return null;
+    if (!/\.xlsx$/i.test(file.name)) throw new Error(label + ': .xlsx 파일만 올릴 수 있습니다. (.xls는 엑셀에서 xlsx로 저장해 주세요)');
+    if (file.size > MAX_BYTES) throw new Error(label + ': 파일이 너무 큽니다. (최대 10MB)');
+    return file;
+  }
+
+  function readMagic(file) {
+    return file.slice(0, 2).arrayBuffer().then(function (b) {
+      var u = new Uint8Array(b);
+      return u[0] === 0x50 && u[1] === 0x4b;
+    });
+  }
+
+  function handleUpload(opsFile, incFile) {
+    var errors = [], messages = [], ops = null, inc = null;
+    var tasks = [];
+    if (opsFile) {
+      tasks.push(readMagic(opsFile).then(function (ok) {
+        if (!ok) throw new Error('올바른 xlsx 파일이 아닙니다.');
+        return opsFile.arrayBuffer();
+      }).then(parseOps).then(function (r) { ops = r; }).catch(function (e) {
+        errors.push('운영현황: ' + (e && e.message ? e.message : '읽지 못했습니다.'));
+      }));
+    }
+    if (incFile) {
+      tasks.push(readMagic(incFile).then(function (ok) {
+        if (!ok) throw new Error('올바른 xlsx 파일이 아닙니다.');
+        return incFile.arrayBuffer();
+      }).then(parseIncome).then(function (r) { inc = r; }).catch(function (e) {
+        errors.push('수입현황: ' + (e && e.message ? e.message : '읽지 못했습니다.'));
+      }));
+    }
+    return Promise.all(tasks).then(function () {
+      if (errors.length) return { ok: false, lines: errors };
+      if (!ops && !inc) return { ok: false, lines: ['올릴 파일을 선택해 주세요.'] };
+
+      var next = clone(STATE);
+      if (ops) {
+        var old = next.ops;
+        if (old && (ops.basisYear < old.basisYear || (ops.basisYear === old.basisYear && ops.basisMonth < old.basisMonth))) {
+          messages.push('주의: 기존(' + old.basisYear + '년 ' + old.basisMonth + '월)보다 이전 달(' + ops.basisYear + '년 ' + ops.basisMonth + '월) 자료로 교체했습니다.');
+        }
+        next.ops = ops;
+        messages.push('운영현황 저장: ' + ops.basisYear + '년 ' + ops.basisMonth + '월 기준');
+      }
+      if (inc) {
+        var list = (next.income || []).filter(function (x) { return !(x.year === inc.year && x.month === inc.month); });
+        var replaced = (next.income || []).some(function (x) { return x.year === inc.year && x.month === inc.month; });
+        list.push(inc);
+        list.sort(function (a, b) { return a.year - b.year || a.month - b.month; });
+        next.income = list;
+        messages.push('수입현황 저장: ' + inc.year + '년 ' + inc.month + '월, 합계 ' + inc.rows[0].total.toLocaleString('ko-KR') + '원' + (replaced ? ' (같은 달 자료를 덮어씀)' : ''));
+      }
+      next.updatedAt = new Date().toISOString();
+      STATE = next;
+      var okSaved = saveState();
+      usingSaved = okSaved;
+      savedAt = okSaved ? next.updatedAt : '';
+      if (!okSaved) messages.push('주의: 이 브라우저에 저장하지 못했습니다(저장 공간 부족). 화면에는 반영되어 있으니 필요하면 HTML 파일로 내려받아 두세요.');
+      renderAll();
+      return { ok: true, lines: messages };
+    });
+  }
+
+  function onUploadSubmit(e) {
+    e.preventDefault();
+    if (busy) return;
+    var opsInput = document.getElementById('ops');
+    var incInput = document.getElementById('income');
+    var opsFile = opsInput && opsInput.files ? opsInput.files[0] : null;
+    var incFile = incInput && incInput.files ? incInput.files[0] : null;
+    var errors = [];
+    try { opsFile = checkFile(opsFile, '운영현황'); } catch (err) { errors.push(err.message); opsFile = null; }
+    try { incFile = checkFile(incFile, '수입현황'); } catch (err) { errors.push(err.message); incFile = null; }
+    if (errors.length) { showResult(false, errors); return; }
+    if (!opsFile && !incFile) { showResult(false, ['올릴 파일을 선택해 주세요.']); return; }
+
+    busy = true;
+    var btn = document.getElementById('upload-btn');
+    if (btn) { btn.disabled = true; btn.textContent = '확인하는 중…'; }
+    clearResult();
+    handleUpload(opsFile, incFile).catch(function (err) {
+      return { ok: false, lines: ['파일을 읽지 못했습니다. ' + (err && err.message ? err.message : '잠시 후 다시 시도해 주세요.')] };
+    }).then(function (res) {
+      busy = false;
+      if (btn) { btn.disabled = false; btn.textContent = '올리기'; }
+      showResult(res.ok, res.lines);
+      if (res.ok) {
+        var f = document.getElementById('upload-form');
+        if (f) f.reset();
+      }
+    });
+  }
+
+  function exportHtml() {
+    var out = {};
+    Object.keys(PAYLOAD).forEach(function (k) { out[k] = PAYLOAD[k]; });
+    out.store = STATE;
+    out.exportedAt = new Date().toISOString();
+    var json = JSON.stringify(out).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+    var html = PRISTINE.replace(/(<script type="application\/json" id="sta-data">)[\s\S]*?(<\/script>)/, function (m, a, b) {
+      return a + json + b;
+    });
+    var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'jangan-stats_갱신.html';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }, 1500);
+    var msg = document.getElementById('export-msg');
+    if (msg) {
+      msg.className = 'cov ok';
+      msg.hidden = false;
+      msg.innerHTML = 'jangan-stats_갱신.html 로 내려받았습니다. 이 파일을 다른 PC로 옮겨 열면 지금 자료가 그대로 보입니다.';
+    }
+  }
+
+  function resetData() {
+    var ok = window.confirm('이 브라우저에 저장된 수정 자료를 지우고, 파일에 들어 있는 처음 자료로 되돌립니다. 계속할까요?');
+    if (!ok) return;
+    try { localStorage.removeItem(STATE_KEY); } catch (e) { }
+    STATE = clone(DEFAULT_STORE);
+    usingSaved = false;
+    savedAt = '';
+    renderAll();
+    clearResult();
+    showResult(true, ['원본 데이터로 되돌렸습니다. (' + (DEFAULT_STORE.ops ? DEFAULT_STORE.ops.basisYear + '년 ' + DEFAULT_STORE.ops.basisMonth + '월 운영현황 기준' : '운영현황 없음') + ')']);
+    var msg = document.getElementById('export-msg');
+    if (msg) { msg.hidden = true; msg.innerHTML = ''; }
+  }
+
+  /* ---------- 탭 ---------- */
+
+  // 붙어 있는( sticky ) 머리글 높이만큼 화면 위를 비워 두고 이동한다
+  function syncHeaderOffset() {
+    var top = document.querySelector('.top');
+    var h = top ? top.getBoundingClientRect().height : 72;
+    document.documentElement.style.setProperty('--hdr', Math.round(h) + 'px');
+  }
+
+  function setupTabs() {
+    var screens = Array.prototype.slice.call(document.querySelectorAll('.screen'));
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-tab]'));
+    function show(id) {
+      var target = document.getElementById(id);
+      if (!target || target.className.indexOf('screen') < 0) { id = 'home'; target = document.getElementById('home'); }
+      screens.forEach(function (s) { s.classList.toggle('active', s === target); });
+      tabs.forEach(function (a) {
+        var on = a.getAttribute('data-tab') === id;
+        a.classList.toggle('on', on);
+        if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      });
+    }
+    window.__staShow = show;
+    function fromHash() {
+      var h = (location.hash || '').replace(/^#\/?/, '');
+      show(h || 'home');
+    }
+    window.addEventListener('hashchange', fromHash);
+    window.addEventListener('resize', syncHeaderOffset);
+    syncHeaderOffset();
+    fromHash();
+    window.addEventListener('load', function () {
+      syncHeaderOffset();
+      if (!document.querySelector('.screen.active')) show('home');
+    });
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('[data-tab]') : null;
+      if (!a || !a.getAttribute('data-tab')) return;
+      var id = a.getAttribute('data-tab');
+      e.preventDefault();
+      syncHeaderOffset();
+      show(id);
+      if (location.hash === '#' + id) {
+        // 같은 탭을 다시 누르면 앵커 이동이 일어나지 않으므로 직접 올린다
+        var el = document.getElementById(id);
+        if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.pageYOffset - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr')) || 0) - 6);
+      } else {
+        location.hash = '#' + id;
+      }
+    });
+  }
+
+  /* ---------- 시작 ---------- */
+
+  function boot() {
+    PRISTINE = '<!doctype html>\n' + document.documentElement.outerHTML;
+    PAYLOAD = JSON.parse(document.getElementById('sta-data').textContent);
+    DEFAULT_STORE = PAYLOAD.store;
+
+    try { orient = localStorage.getItem(ORIENT_KEY) === 'landscape' ? 'landscape' : 'portrait'; } catch (e) { orient = 'portrait'; }
+
+    var saved = loadSaved();
+    if (saved) { STATE = saved.store; usingSaved = true; savedAt = saved.savedAt || STATE.updatedAt || ''; }
+    else { STATE = clone(DEFAULT_STORE); usingSaved = false; savedAt = ''; }
+
+    setupTabs();
+    renderAll();
+
+    var form = document.getElementById('upload-form');
+    if (form) form.addEventListener('submit', onUploadSubmit);
+    var exp = document.getElementById('export-btn');
+    if (exp) exp.addEventListener('click', exportHtml);
+    var rst = document.getElementById('reset-btn');
+    if (rst) rst.addEventListener('click', resetData);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+
+</script>
+</body></html>
