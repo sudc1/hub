@@ -55,7 +55,7 @@ def draw_icon(size, h_w, h_h, stem_r, bar_r, radius_r, maskable):
 
 # 비율: (가로, 세로, 기둥 두께, 가로대 두께, 모서리 반경)
 ANY = dict(h_w=0.62, h_h=0.64, stem_r=0.158, bar_r=0.155, radius_r=0.19, maskable=False)
-MASKABLE = dict(h_w=0.545, h_h=0.565, stem_r=0.140, bar_r=0.138, radius_r=0.0, maskable=True)
+MASKABLE = dict(h_w=0.500, h_h=0.520, stem_r=0.128, bar_r=0.127, radius_r=0.0, maskable=True)
 
 targets = [
     ("icon-512.png", 512, ANY),
