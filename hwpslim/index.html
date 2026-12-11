@@ -635,11 +635,9 @@ async function processFile(file, opts, onProgress) {
       }
     }
 
-    const orig = zip.entries.find((x) => x.name === e.name && x !== e);
     items.push({ name: e.name, data, store, time: e.time, date: e.date });
     done++;
     if (done % 3 === 0 || done === total) onProgress(done, total, '묶는 중…');
-    void orig;
   }
 
   // manifest 갱신 (형식이 바뀐 사진만)
