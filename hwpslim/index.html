@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>한글(HWPX) 파일 용량 줄이기</title>
+<!-- hwpslim v1.0 · 2026-12-11 -->
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#fff; --ink:#1b2430; --sub:#5b6676; --line:#e2e7ee;
+    --brand:#0b5cad; --brand-soft:#e7f0fa; --ok:#1f8a4c; --warn:#c0392b; --test:#b7791f;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",
+      "Noto Sans KR",system-ui,sans-serif;
+    background:var(--bg); color:var(--ink); -webkit-text-size-adjust:100%;
+  }
+  header{background:var(--card);border-bottom:1px solid var(--line);padding:18px 20px 14px}
+  .wrap{max-width:880px;margin:0 auto}
+  h1{font-size:20px;margin:0 0 6px;font-weight:800;letter-spacing:-.3px}
+  .sub{font-size:13.5px;color:var(--sub);line-height:1.55;margin:0}
+  main{padding:18px 20px 70px}
+  .privacy{
+    display:flex;gap:9px;align-items:flex-start;background:var(--brand-soft);border:1px solid #cfe0f2;
+    color:#0a4a8a;border-radius:12px;padding:11px 13px;font-size:13px;line-height:1.5;margin-bottom:16px
+  }
+  .privacy b{font-weight:700}
+  .drop{
+    background:var(--card);border:2px dashed #c3cede;border-radius:16px;padding:34px 20px;text-align:center;
+    cursor:pointer;transition:.15s
+  }
+  .drop:hover,.drop.over{border-color:var(--brand);background:#fbfdff}
+  .drop .big{font-size:15.5px;font-weight:700;margin-bottom:6px}
+  .drop .small{font-size:12.5px;color:var(--sub);line-height:1.6}
+  .drop .icon{font-size:30px;line-height:1;margin-bottom:10px}
+  .opts{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:14px}
+  .opts h2{font-size:14px;margin:0 0 10px;font-weight:700}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:7px 0;font-size:13.5px}
+  .row > label{min-width:132px;color:var(--sub)}
+  select,input[type=range]{font:inherit}
+  select{padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:13.5px;color:var(--ink)}
+  input[type=range]{flex:1;min-width:130px;accent-color:var(--brand)}
+  .qval{font-variant-numeric:tabular-nums;color:var(--ink);font-size:13px;min-width:34px;text-align:right}
+  .chk{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.5}
+  .chk input{margin-top:3px;width:16px;height:16px;accent-color:var(--brand);flex:none}
+  .hint{font-size:12px;color:var(--sub);line-height:1.55;margin:4px 0 0}
+  .status{margin-top:16px;display:none}
+  .status.show{display:block}
+  .bar{height:8px;background:#e6ebf2;border-radius:99px;overflow:hidden}
+  .bar > i{display:block;height:100%;width:0;background:var(--brand);transition:width .2s}
+  .stext{font-size:12.5px;color:var(--sub);margin-top:7px}
+  .results{margin-top:18px;display:flex;flex-direction:column;gap:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px}
+  .card.err{border-color:#f0c8c3;background:#fff9f8}
+  .fname{font-weight:700;font-size:14.5px;word-break:break-all;line-height:1.4}
+  .nums{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-top:8px;font-variant-numeric:tabular-nums}
+  .from{color:var(--sub);font-size:13.5px}
+  .arrow{color:var(--sub)}
+  .to{font-weight:800;font-size:16px}
+  .pct{background:#e6f4ec;color:var(--ok);font-weight:700;font-size:12.5px;border-radius:8px;padding:3px 9px}
+  .pct.zero{background:#fbf1de;color:var(--test)}
+  .meta{font-size:12.5px;color:var(--sub);margin-top:7px;line-height:1.6}
+  details{margin-top:9px}
+  summary{cursor:pointer;font-size:12.5px;color:var(--brand);outline:none}
+  table{border-collapse:collapse;width:100%;margin-top:9px;font-size:12px}
+  th,td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+  th{color:var(--sub);font-weight:600}
+  td.n{text-align:right;font-variant-numeric:tabular-nums}
+  .download{
+    display:inline-block;margin-top:12px;background:var(--brand);color:#fff;border:0;border-radius:10px;
+    padding:11px 18px;font:inherit;font-size:14px;font-weight:700;cursor:pointer
+  }
+  .download:hover{opacity:.92}
+  .errmsg{font-size:13.5px;color:var(--warn);line-height:1.6;margin-top:8px}
+  .allbtn{background:#fff;color:var(--brand);border:1px solid var(--brand);border-radius:10px;
+    padding:9px 14px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+  footer{font-size:12px;color:var(--sub);line-height:1.7;border-top:1px solid var(--line);margin-top:26px;padding-top:14px}
+  footer b{color:var(--ink);font-weight:700}
+  @media (max-width:520px){
+    .row > label{min-width:100%}
+    .drop{padding:26px 14px}
+    main{padding:14px 14px 60px}
+    header{padding:16px 14px 12px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>🗜️ 한글(HWPX) 파일 용량 줄이기</h1>
+    <p class="sub">사진이 많이 들어가 무거워진 한글 문서를, 문서 모양 그대로 가볍게 만들어 줍니다.</p>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="privacy">
+    <span aria-hidden="true">🔒</span>
+    <div><b>파일은 이 브라우저 안에서만 처리되고, 어디로도 전송되지 않습니다.</b><br>
+    서버를 거치지 않으니 내부 문서·개인정보가 밖으로 나가지 않습니다. 인터넷이 끊겨도 이 화면은 그대로 동작합니다.</div>
+  </div>
+
+  <div class="drop" id="drop" role="button" tabindex="0" aria-label="한글 파일 선택">
+    <div class="icon">📄</div>
+    <div class="big">한글 파일을 여기로 끌어다 놓거나 눌러서 고르기</div>
+    <div class="small">.hwpx 파일 · 여러 개 한꺼번에 가능<br>옛 한글 문서(.hwp)는 한글에서 HWPX로 저장한 뒤 올려 주세요</div>
+    <input type="file" id="file" accept=".hwpx,.hwp" multiple hidden>
+  </div>
+
+  <div class="opts">
+    <h2>줄이는 방법</h2>
+    <div class="row">
+      <label for="maxDim">사진 최대 크기</label>
+      <select id="maxDim">
+        <option value="0">원본 크기 그대로</option>
+        <option value="2400">긴 변 2400px</option>
+        <option value="2000">긴 변 2000px</option>
+        <option value="1600" selected>긴 변 1600px (권장)</option>
+        <option value="1200">긴 변 1200px</option>
+        <option value="800">긴 변 800px</option>
+      </select>
+    </div>
+    <div class="row">
+      <label for="quality">사진 화질</label>
+      <input type="range" id="quality" min="0.5" max="0.95" step="0.05" value="0.75">
+      <span class="qval" id="qval">0.75</span>
+    </div>
+    <div class="row" style="padding-bottom:2px">
+      <div class="chk">
+        <input type="checkbox" id="png2jpg" checked>
+        <label for="png2jpg" style="cursor:pointer">PNG 사진을 JPEG로 바꿔 더 줄이기
+          <span class="hint" style="display:block">사진은 효과가 크지만, 글자·도표 위주의 그림은 조금 흐려질 수 있습니다. 투명 배경 이미지는 건드리지 않습니다.</span>
+        </label>
+      </div>
+    </div>
+    <div class="row" style="padding-top:8px">
+      <div class="chk">
+        <input type="checkbox" id="skipImages">
+        <label for="skipImages" style="cursor:pointer">사진은 그대로 두고 압축만 다시 하기
+          <span class="hint" style="display:block">화질을 전혀 손대지 않고, 파일 통을 다시 압축합니다. 줄어드는 양은 적습니다.</span>
+        </label>
+      </div>
+    </div>
+    <p class="hint">위쪽 사진 설정은 문서 안의 50KB 넘는 사진에만 적용됩니다. 아이콘·작은 그림은 원래대로 둡니다.</p>
+  </div>
+
+  <div class="status" id="status">
+    <div class="bar"><i id="bar"></i></div>
+    <div class="stext" id="stext">준비 중…</div>
+  </div>
+
+  <div class="results" id="results"></div>
+  <div id="allWrap" style="margin-top:14px;display:none">
+    <button class="allbtn" id="allBtn">결과 모두 내려받기</button>
+  </div>
+
+  <footer>
+    <b>알아두실 점</b><br>
+    · 원본 파일은 절대 바뀌지 않습니다. 결과는 <code>원본이름_용량줄임.hwpx</code>라는 새 파일로 내려받습니다.<br>
+    · 사진을 줄이면 인쇄했을 때 해상도가 조금 낮아질 수 있습니다. 크게 인쇄할 문서라면 ‘사진 최대 크기’를 2000px 이상으로 두세요.<br>
+    · 사진의 촬영 정보(EXIF)·색상 프로필은 저장 과정에서 빠집니다. 문서 모양과 글자는 그대로입니다.<br>
+    · 한글 프로그램 자체가 없는 PC에서도 동작합니다. 크롬·엣지 최신 버전 기준입니다.
+  </footer>
+</div>
+</main>
+
+<script>
+"use strict";
+
+/* =========================================================
+   0. 공통
+   ========================================================= */
+const $ = (s) => document.querySelector(s);
+const els = {
+  drop: $('#drop'), file: $('#file'), maxDim: $('#maxDim'), quality: $('#quality'),
+  qval: $('#qval'), png2jpg: $('#png2jpg'), skipImages: $('#skipImages'),
+  status: $('#status'), bar: $('#bar'), stext: $('#stext'),
+  results: $('#results'), allWrap: $('#allWrap'), allBtn: $('#allBtn')
+};
+
+class AppError extends Error {
+  constructor(kind, message) { super(message); this.kind = kind; }
+}
+
+const enc = new TextEncoder();
+const dec = new TextDecoder('utf-8');
+
+function fmtSize(bytes) {
+  if (bytes < 1024) return bytes + ' B';
+  if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+  return (bytes / 1024 / 1024).toFixed(2) + ' MB';
+}
+
+/* ---------- CRC32 ---------- */
+const CRC_TABLE = (() => {
+  const t = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    t[n] = c >>> 0;
+  }
+  return t;
+})();
+function crc32(u8) {
+  let c = 0xFFFFFFFF;
+  for (let i = 0; i < u8.length; i++) c = CRC_TABLE[(c ^ u8[i]) & 0xFF] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+
+/* ---------- deflate/inflate (브라우저 기본) ---------- */
+async function inflateRaw(bytes) {
+  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+async function deflateRaw(bytes) {
+  const stream = new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+
+/* =========================================================
+   1. ZIP 읽기
+   ========================================================= */
+async function readZip(buffer) {
+  const dv = new DataView(buffer);
+  const n = buffer.byteLength;
+  let eocd = -1;
+  const first = Math.max(0, n - 22 - 65535);
+  for (let i = n - 22; i >= first; i--) {
+    if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  }
+  if (eocd < 0) throw new AppError('zip', 'ZIP 구조를 찾지 못했습니다. HWPX 파일이 맞는지 확인해 주세요.');
+
+  let count = dv.getUint16(eocd + 10, true);
+  let cdSize = dv.getUint32(eocd + 12, true);
+  let cdOff = dv.getUint32(eocd + 16, true);
+
+  if (count === 0xFFFF || cdOff === 0xFFFFFFFF || cdSize === 0xFFFFFFFF) {
+    const loc = eocd - 20;
+    if (loc >= 0 && dv.getUint32(loc, true) === 0x07064b50) {
+      const z = Number(dv.getBigUint64(loc + 8, true));
+      if (z + 56 <= n && dv.getUint32(z, true) === 0x06064b50) {
+        count = Number(dv.getBigUint64(z + 32, true));
+        cdSize = Number(dv.getBigUint64(z + 40, true));
+        cdOff = Number(dv.getBigUint64(z + 48, true));
+      }
+    }
+  }
+  if (cdOff + 4 > n) throw new AppError('zip', 'ZIP 목록 위치가 올바르지 않습니다.');
+
+  const entries = [];
+  let p = cdOff;
+  for (let i = 0; i < count; i++) {
+    if (p + 46 > n || dv.getUint32(p, true) !== 0x02014b50) {
+      throw new AppError('zip', 'ZIP 파일 목록이 손상되었습니다.');
+    }
+    const flags = dv.getUint16(p + 8, true);
+    const method = dv.getUint16(p + 10, true);
+    const time = dv.getUint16(p + 12, true);
+    const date = dv.getUint16(p + 14, true);
+    let compSize = dv.getUint32(p + 20, true);
+    let uncompSize = dv.getUint32(p + 24, true);
+    const nameLen = dv.getUint16(p + 28, true);
+    const extraLen = dv.getUint16(p + 30, true);
+    const cmtLen = dv.getUint16(p + 32, true);
+    let localOffset = dv.getUint32(p + 42, true);
+    const name = dec.decode(new Uint8Array(buffer, p + 46, nameLen));
+
+    if (compSize === 0xFFFFFFFF || uncompSize === 0xFFFFFFFF || localOffset === 0xFFFFFFFF) {
+      let e = p + 46 + nameLen;
+      const end = e + extraLen;
+      while (e + 4 <= end) {
+        const id = dv.getUint16(e, true), sz = dv.getUint16(e + 2, true);
+        if (id === 0x0001) {
+          let q = e + 4;
+          const lim = e + 4 + sz;
+          if (uncompSize === 0xFFFFFFFF && q + 8 <= lim) { uncompSize = Number(dv.getBigUint64(q, true)); q += 8; }
+          if (compSize === 0xFFFFFFFF && q + 8 <= lim) { compSize = Number(dv.getBigUint64(q, true)); q += 8; }
+          if (localOffset === 0xFFFFFFFF && q + 8 <= lim) { localOffset = Number(dv.getBigUint64(q, true)); q += 8; }
+        }
+        e += 4 + sz;
+      }
+    }
+    entries.push({ name, flags, method, time, date, compSize, uncompSize, localOffset });
+    p += 46 + nameLen + extraLen + cmtLen;
+  }
+
+  for (const e of entries) {
+    const lo = e.localOffset;
+    if (lo + 30 > n || dv.getUint32(lo, true) !== 0x04034b50) {
+      throw new AppError('zip', 'ZIP 압축 데이터 위치가 올바르지 않습니다.');
+    }
+    const nl = dv.getUint16(lo + 26, true);
+    const el = dv.getUint16(lo + 28, true);
+    e.dataStart = lo + 30 + nl + el;
+    if (e.dataStart + e.compSize > n) throw new AppError('zip', 'ZIP 데이터가 파일 크기를 넘어갑니다.');
+  }
+  return { entries, buffer };
+}
+
+async function entryBytes(zip, e) {
+  if (e.flags & 1) {
+    throw new AppError('enc', '암호가 걸린 HWPX입니다. 한글에서 암호를 풀고 저장한 뒤 다시 올려 주세요.');
+  }
+  if (e.name.endsWith('/')) return new Uint8Array(0);
+  const raw = new Uint8Array(zip.buffer, e.dataStart, e.compSize);
+  if (e.method === 0) return raw.slice();
+  if (e.method === 8) return await inflateRaw(raw);
+  throw new AppError('zip', '지원하지 않는 압축 방식입니다 (' + e.method + ').');
+}
+
+/* =========================================================
+   2. ZIP 쓰기 (mimetype 첫 엔트리·무압축)
+   ========================================================= */
+async function buildZip(items) {
+  const out = [];
+  const central = [];
+  let offset = 0;
+
+  for (const it of items) {
+    const nameBytes = enc.encode(it.name);
+    const hasNonAscii = /[^\x00-\x7F]/.test(it.name);
+    const flags = hasNonAscii ? 0x0800 : 0;
+    const crc = crc32(it.data);
+    let method = 0;
+    let payload = it.data;
+    if (!it.store && it.data.length > 0) {
+      const c = await deflateRaw(it.data);
+      if (c.length < it.data.length) { method = 8; payload = c; }
+    }
+    const lh = new Uint8Array(30 + nameBytes.length);
+    const ld = new DataView(lh.buffer);
+    ld.setUint32(0, 0x04034b50, true);
+    ld.setUint16(4, 20, true);
+    ld.setUint16(6, flags, true);
+    ld.setUint16(8, method, true);
+    ld.setUint16(10, it.time || 0, true);
+    ld.setUint16(12, it.date || 0, true);
+    ld.setUint32(14, crc, true);
+    ld.setUint32(18, payload.length, true);
+    ld.setUint32(22, it.data.length, true);
+    ld.setUint16(26, nameBytes.length, true);
+    ld.setUint16(28, 0, true);
+    lh.set(nameBytes, 30);
+    out.push(lh, payload);
+    central.push({ nameBytes, flags, method, time: it.time || 0, date: it.date || 0, crc, comp: payload.length, uncomp: it.data.length, offset });
+    offset += lh.length + payload.length;
+  }
+
+  const cdStart = offset;
+  let cdLen = 0;
+  for (const c of central) {
+    const ch = new Uint8Array(46 + c.nameBytes.length);
+    const cd = new DataView(ch.buffer);
+    cd.setUint32(0, 0x02014b50, true);
+    cd.setUint16(4, 20, true);
+    cd.setUint16(6, 20, true);
+    cd.setUint16(8, c.flags, true);
+    cd.setUint16(10, c.method, true);
+    cd.setUint16(12, c.time, true);
+    cd.setUint16(14, c.date, true);
+    cd.setUint32(16, c.crc, true);
+    cd.setUint32(20, c.comp, true);
+    cd.setUint32(24, c.uncomp, true);
+    cd.setUint16(28, c.nameBytes.length, true);
+    cd.setUint16(30, 0, true);
+    cd.setUint16(32, 0, true);
+    cd.setUint16(34, 0, true);
+    cd.setUint16(36, 0, true);
+    cd.setUint32(38, 0, true);
+    cd.setUint32(42, c.offset, true);
+    ch.set(c.nameBytes, 46);
+    out.push(ch);
+    cdLen += ch.length;
+  }
+
+  const eocd = new Uint8Array(22);
+  const ed = new DataView(eocd.buffer);
+  ed.setUint32(0, 0x06054b50, true);
+  ed.setUint16(4, 0, true);
+  ed.setUint16(6, 0, true);
+  ed.setUint16(8, central.length, true);
+  ed.setUint16(10, central.length, true);
+  ed.setUint32(12, cdLen, true);
+  ed.setUint32(16, cdStart, true);
+  ed.setUint16(20, 0, true);
+  out.push(eocd);
+
+  return new Blob(out, { type: 'application/hwp+zip' });
+}
+
+/* =========================================================
+   3. 이미지 줄이기
+   ========================================================= */
+const IMG_RE = /^BinData\/(.+\.(jpe?g|png|bmp))$/i;
+const MIN_BYTES = 50 * 1024;
+
+function extOf(name) {
+  const m = name.match(/\.([a-z0-9]+)$/i);
+  return m ? m[1].toLowerCase() : '';
+}
+
+function pngInfo(bytes) {
+  // 시그니처 8 + IHDR 길이4 + 'IHDR'4 + width4 + height4 + bitDepth1 + colorType1
+  if (bytes.length < 33) return null;
+  if (!(bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4E && bytes[3] === 0x47)) return null;
+  const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const w = dv.getUint32(16);
+  const h = dv.getUint32(20);
+  const colorType = bytes[25];
+  let hasTRNS = false;
+  // tRNS 청크 존재 여부 (팔레트/단일색 투명도)
+  const lim = Math.min(bytes.length, 1 << 20);
+  for (let i = 8; i < lim - 8; i++) {
+    if (bytes[i] === 0x74 && bytes[i + 1] === 0x52 && bytes[i + 2] === 0x4E && bytes[i + 3] === 0x53) { hasTRNS = true; break; }
+  }
+  return { w, h, alpha: colorType === 4 || colorType === 6 || hasTRNS };
+}
+
+async function decodeBitmap(bytes, mime) {
+  const blob = new Blob([bytes], { type: mime });
+  if (typeof createImageBitmap === 'function') {
+    try { return await createImageBitmap(blob); } catch (e) { /* fallback */ }
+  }
+  return await new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(blob);
+    const img = new Image();
+    img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('이미지를 읽지 못했습니다.')); };
+    img.src = url;
+  });
+}
+
+function canvasBytes(canvas, type, quality) {
+  return new Promise((resolve) => {
+    canvas.toBlob((b) => {
+      if (!b) return resolve(null);
+      b.arrayBuffer().then((a) => resolve(new Uint8Array(a))).catch(() => resolve(null));
+    }, type, quality);
+  });
+}
+
+function drawScaled(bmp, w, h, alpha) {
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  const ctx = c.getContext('2d', { alpha: !!alpha });
+  if (!alpha) { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h); }
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(bmp, 0, 0, w, h);
+  return c;
+}
+
+// 사진다운 그림인지 (색이 많은지) — 글자·도표 그림을 JPEG로 망가뜨리지 않기 위한 판단
+function looksPhotographic(bmp) {
+  const s = 48;
+  const c = document.createElement('canvas');
+  c.width = s; c.height = s;
+  const ctx = c.getContext('2d', { alpha: false });
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, s, s);
+  ctx.drawImage(bmp, 0, 0, s, s);
+  let d;
+  try { d = ctx.getImageData(0, 0, s, s).data; } catch (e) { return true; }
+  const set = new Set();
+  for (let i = 0; i < d.length; i += 4) {
+    set.add(((d[i] >> 3) << 10) | ((d[i + 1] >> 3) << 5) | (d[i + 2] >> 3));
+    if (set.size > 900) return true;
+  }
+  return set.size > 450;
+}
+
+/**
+ * @returns {{data:Uint8Array, ext:string|null, w0:number,h0:number,w1:number,h1:number}|null}
+ */
+async function slimImage(name, bytes, opts) {
+  const ext = extOf(name);
+  if (!['jpg', 'jpeg', 'png', 'bmp'].includes(ext)) return null;
+  if (bytes.length < MIN_BYTES) return null;
+
+  const mime = ext === 'png' ? 'image/png' : ext === 'bmp' ? 'image/bmp' : 'image/jpeg';
+  let bmp;
+  try { bmp = await decodeBitmap(bytes, mime); } catch (e) { return null; }
+
+  const w0 = bmp.width, h0 = bmp.height;
+  if (!w0 || !h0) return null;
+
+  let alpha = false;
+  if (ext === 'png') {
+    const info = pngInfo(bytes);
+    alpha = info ? info.alpha : true; // 확실치 않으면 투명도가 있다고 보고 PNG 유지
+  }
+  // 투명 배경은 JPEG로 바꾸면 깨지므로 형식 유지
+  const keepFormat = alpha || ext === 'gif';
+  const photographic = keepFormat ? false : looksPhotographic(bmp);
+
+  let scale = 1;
+  if (opts.maxDim > 0) scale = Math.min(1, opts.maxDim / Math.max(w0, h0));
+
+  let w1 = Math.max(1, Math.round(w0 * scale));
+  let h1 = Math.max(1, Math.round(h0 * scale));
+
+  const attempts = [];
+  if (!keepFormat && (ext === 'bmp' || (photographic && opts.pngToJpeg))) {
+    // JPEG 후보 (PNG/BMP → JPEG)
+    attempts.push({ type: 'jpeg', scale });
+  }
+  attempts.push({ type: (keepFormat || ext === 'jpg' || ext === 'jpeg') ? 'orig-format' : 'png', scale });
+  if (scale < 1) attempts.push({ type: 'png', scale });
+
+  let best = null;
+  for (const a of attempts) {
+    const W = Math.max(1, Math.round(w0 * a.scale));
+    const H = Math.max(1, Math.round(h0 * a.scale));
+    let outType, newExt, quality;
+    if (a.type === 'jpeg') { outType = 'image/jpeg'; newExt = 'jpg'; quality = opts.quality; }
+    else if (a.type === 'png' || keepFormat) { outType = 'image/png'; newExt = 'png'; quality = undefined; }
+    else if (ext === 'jpg' || ext === 'jpeg') { outType = 'image/jpeg'; newExt = 'jpg'; quality = opts.quality; }
+    else { outType = 'image/png'; newExt = 'png'; quality = undefined; }
+
+    const needAlpha = outType === 'image/png' && alpha;
+    const canvas = drawScaled(bmp, W, H, needAlpha);
+    if (outType === 'image/jpeg' && !needAlpha) {
+      // 위에서 흰 배경을 깔았음
+    }
+    const out = await canvasBytes(canvas, outType, quality);
+    if (!out || out.length === 0) continue;
+    if (!best || out.length < best.data.length) {
+      best = { data: out, ext: newExt, w1: W, h1: H };
+    }
+    if (a.type === 'jpeg' && out.length < bytes.length * 0.85) break; // 충분히 줄면 중단
+  }
+
+  if (!best || best.data.length >= bytes.length * 0.97) return null;
+  // 형식이 그대로면 이름도 그대로 (manifest 손 볼 필요 없음)
+  if (best.w1 === w0 && best.h1 === h0 && best.data.length >= bytes.length * 0.9) return null;
+
+  return {
+    data: best.data,
+    newExt: best.ext === ext || (ext === 'jpeg' && best.ext === 'jpg') ? null : best.ext,
+    w0, h0, w1: best.w1, h1: best.h1
+  };
+}
+
+/* =========================================================
+   4. content.hpf(manifest) 갱신
+   ========================================================= */
+function updateManifest(text, renames) {
+  if (!renames.size) return { text, applied: 0 };
+  let applied = 0;
+  const ITEM = /<(?:[\w.-]+:)?item\b[^>]*>/g;
+  const out = text.replace(ITEM, (tag) => {
+    for (const [oldHref, newHref] of renames) {
+      if (tag.includes('href="' + oldHref + '"') || tag.includes("href='" + oldHref + "'")) {
+        let t = tag.replace('href="' + oldHref + '"', 'href="' + newHref + '"')
+                   .replace("href='" + oldHref + "'", "href='" + newHref + "'");
+        t = t.replace(/media-type\s*=\s*"[^"]*"/, 'media-type="image/jpeg"')
+             .replace(/media-type\s*=\s*'[^']*'/, "media-type='image/jpeg'");
+        applied++;
+        return t;
+      }
+    }
+    return tag;
+  });
+  return { text: out, applied };
+}
+
+/* =========================================================
+   5. 한 파일 처리
+   ========================================================= */
+async function processFile(file, opts, onProgress) {
+  const buf = await file.arrayBuffer();
+  const head = new Uint8Array(buf, 0, Math.min(8, buf.byteLength));
+
+  const isOLE = head.length >= 8 && head[0] === 0xD0 && head[1] === 0xCF && head[2] === 0x11 && head[3] === 0xE0;
+  if (isOLE) {
+    throw new AppError('hwp',
+      '이 파일은 옛 한글 문서(.hwp)입니다. 이 도구는 HWPX만 다룹니다. 한글에서 [파일 → 다른 이름으로 저장] 후 파일 형식을 ‘한글 문서(*.hwpx)’로 골라 저장하고, 그 파일을 올려 주세요.');
+  }
+  if (!(head[0] === 0x50 && head[1] === 0x4B)) {
+    throw new AppError('notzip',
+      'HWPX 파일이 아닙니다. 한글 문서(.hwpx)를 올려 주세요.');
+  }
+
+  const zip = await readZip(buf);
+  const mt = zip.entries.find((e) => e.name === 'mimetype');
+  const rest = zip.entries.filter((e) => e !== mt);
+
+  const items = [];
+  if (mt) {
+    items.push({ name: 'mimetype', data: await entryBytes(zip, mt), store: true, time: mt.time, date: mt.date });
+  }
+
+  const total = rest.length;
+  let done = 0;
+  const renames = new Map();
+  const imgStats = [];
+  let imgChanged = 0;
+
+  for (const e of rest) {
+    let data;
+    try {
+      data = await entryBytes(zip, e);
+    } catch (err) {
+      if (err instanceof AppError) throw err;
+      throw new AppError('zip', '"' + e.name + '" 항목을 읽지 못했습니다.');
+    }
+    let store = e.method === 0;
+
+    if (!opts.skipImages && IMG_RE.test(e.name) && !e.name.endsWith('/')) {
+      onProgress(done, total, '사진 줄이는 중 · ' + e.name.replace('BinData/', ''));
+      try {
+        const r = await slimImage(e.name, data, opts);
+        if (r) {
+          const before = data.length;
+          data = r.data;
+          if (r.newExt) {
+            const newName = e.name.replace(/\.[a-z0-9]+$/i, '.' + r.newExt);
+            renames.set(e.name, newName);
+            e.name = newName;
+          }
+          imgChanged++;
+          imgStats.push({
+            name: e.name.replace('BinData/', ''),
+            before, after: data.length,
+            w0: r.w0, h0: r.h0, w1: r.w1, h1: r.h1,
+            converted: !!r.newExt
+          });
+        }
+      } catch (err) {
+        // 사진 하나 실패해도 문서 전체는 계속 (그 사진은 원본 유지)
+        data = await entryBytes(zip, e);
+      }
+    }
+
+    const orig = zip.entries.find((x) => x.name === e.name && x !== e);
+    items.push({ name: e.name, data, store, time: e.time, date: e.date });
+    done++;
+    if (done % 3 === 0 || done === total) onProgress(done, total, '묶는 중…');
+    void orig;
+  }
+
+  // manifest 갱신 (형식이 바뀐 사진만)
+  if (renames.size) {
+    const hpf = items.find((i) => i.name === 'Contents/content.hpf');
+    if (hpf) {
+      const text = dec.decode(hpf.data);
+      const { text: nt, applied } = updateManifest(text, renames);
+      if (applied > 0) {
+        const hadBom = hpf.data.length > 2 && hpf.data[0] === 0xEF && hpf.data[1] === 0xBB && hpf.data[2] === 0xBF;
+        let bytes = enc.encode(nt);
+        if (hadBom) {
+          const withBom = new Uint8Array(bytes.length + 3);
+          withBom.set([0xEF, 0xBB, 0xBF], 0);
+          withBom.set(bytes, 3);
+          bytes = withBom;
+        }
+        hpf.data = bytes;
+      } else {
+        // manifest에서 못 찾았으면 이름 바꾼 것을 되돌린다 (안전)
+        for (const it of items) {
+          for (const [oldN, newN] of renames) {
+            if (it.name === newN) {
+              it.name = oldN;
+              const st = imgStats.find((s) => s.name === newN.replace('BinData/', ''));
+              if (st) { st.failed = true; st.converted = false; }
+            }
+          }
+        }
+        renames.clear();
+      }
+    }
+  }
+
+  onProgress(total, total, '마무리 중…');
+  const blob = await buildZip(items);
+
+  return {
+    name: file.name,
+    size0: buf.byteLength,
+    size1: blob.size,
+    blob,
+    imgChanged: imgStats.filter((s) => !s.failed).length,
+    imgStats: imgStats.filter((s) => !s.failed),
+    outName: file.name.replace(/\.hwpx$/i, '') + '_용량줄임.hwpx'
+  };
+}
+
+/* =========================================================
+   6. 화면
+   ========================================================= */
+let results = [];
+
+function currentOpts() {
+  return {
+    maxDim: Number(els.maxDim.value),
+    quality: Number(els.quality.value),
+    pngToJpeg: els.png2jpg.checked,
+    skipImages: els.skipImages.checked
+  };
+}
+
+function onProgress(done, total, label) {
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  els.bar.style.width = pct + '%';
+  els.stext.textContent = label ? label + ' (' + done + '/' + total + ')' : label;
+}
+
+function addResultCard(r) {
+  const pct = r.size0 ? (1 - r.size1 / r.size0) * 100 : 0;
+  const card = document.createElement('div');
+  card.className = 'card';
+
+  const saved = r.size0 - r.size1;
+  const reduced = pct >= 1;
+  const pctText = reduced ? pct.toFixed(0) + '% 줄었습니다' : '거의 그대로';
+
+  let detailHtml = '';
+  if (r.imgStats.length) {
+    detailHtml = '<details><summary>바꾼 사진 ' + r.imgStats.length + '개 보기</summary>' +
+      '<table><thead><tr><th>사진</th><th class="n">전</th><th class="n">후</th><th>해상도</th></tr></thead><tbody>' +
+      r.imgStats.map((s) =>
+        '<tr><td>' + escapeHtml(s.name) + (s.converted ? ' → JPG' : '') + '</td>' +
+        '<td class="n">' + fmtSize(s.before) + '</td>' +
+        '<td class="n">' + fmtSize(s.after) + '</td>' +
+        '<td>' + s.w0 + '×' + s.h0 + (s.w1 !== s.w0 || s.h1 !== s.h0 ? ' → ' + s.w1 + '×' + s.h1 : '') + '</td></tr>'
+      ).join('') + '</tbody></table></details>';
+  }
+
+  card.innerHTML =
+    '<div class="fname">' + escapeHtml(r.name) + '</div>' +
+    '<div class="nums"><span class="from">' + fmtSize(r.size0) + '</span>' +
+    '<span class="arrow">→</span><span class="to">' + fmtSize(r.size1) + '</span>' +
+    '<span class="pct' + (reduced ? '' : ' zero') + '">' + pctText + '</span></div>' +
+    '<div class="meta">' + (saved >= 1024 ? fmtSize(saved) + ' 줄임 · ' : '') +
+    (r.imgStats.length ? '사진 ' + r.imgStats.length + '개 줄임 · ' : '사진은 건드리지 않았습니다 · ') +
+    '원본은 그대로 있고 새 파일로 내려받습니다</div>' +
+    detailHtml;
+
+  const btn = document.createElement('button');
+  btn.className = 'download';
+  btn.textContent = '내려받기 → ' + r.outName;
+  btn.addEventListener('click', () => downloadResult(r));
+  card.appendChild(btn);
+  els.results.appendChild(card);
+  els.results.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function addErrorCard(fileName, message) {
+  const card = document.createElement('div');
+  card.className = 'card err';
+  card.innerHTML = '<div class="fname">' + escapeHtml(fileName) + '</div>' +
+    '<div class="errmsg">' + escapeHtml(message) + '</div>';
+  els.results.appendChild(card);
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function downloadResult(r) {
+  if (r.url) URL.revokeObjectURL(r.url);
+  r.url = URL.createObjectURL(r.blob);
+  const a = document.createElement('a');
+  a.href = r.url;
+  a.download = r.outName;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
+async function handleFiles(fileList) {
+  const files = Array.from(fileList || []);
+  if (!files.length) return;
+  const opts = currentOpts();
+  els.status.classList.add('show');
+  els.results.innerHTML = '';
+  results = [];
+  els.allWrap.style.display = 'none';
+
+  for (let i = 0; i < files.length; i++) {
+    const f = files[i];
+    onProgress(0, 1, '읽는 중 · ' + f.name);
+    try {
+      const r = await processFile(f, opts, onProgress);
+      results.push(r);
+      addResultCard(r);
+      if (results.length > 1) els.allWrap.style.display = 'block';
+    } catch (err) {
+      const msg = err && err.message ? err.message : '알 수 없는 오류가 났습니다.';
+      addErrorCard(f.name, msg);
+    }
+  }
+
+  els.bar.style.width = '100%';
+  els.stext.textContent = '끝났습니다. ' + (results.length ? '아래에서 내려받으세요.' : '');
+}
+
+/* ---------- 이벤트 ---------- */
+els.drop.addEventListener('click', () => els.file.click());
+els.drop.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); els.file.click(); }
+});
+els.file.addEventListener('change', (e) => {
+  handleFiles(e.target.files);
+  e.target.value = '';
+});
+['dragenter', 'dragover'].forEach((ev) =>
+  els.drop.addEventListener(ev, (e) => { e.preventDefault(); els.drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach((ev) =>
+  els.drop.addEventListener(ev, (e) => { e.preventDefault(); els.drop.classList.remove('over'); }));
+els.drop.addEventListener('drop', (e) => {
+  if (e.dataTransfer && e.dataTransfer.files) handleFiles(e.dataTransfer.files);
+});
+els.quality.addEventListener('input', () => { els.qval.textContent = Number(els.quality.value).toFixed(2); });
+els.skipImages.addEventListener('change', () => {
+  const off = els.skipImages.checked;
+  els.maxDim.disabled = off;
+  els.quality.disabled = off;
+  els.png2jpg.disabled = off;
+});
+els.allBtn.addEventListener('click', () => {
+  results.forEach((r, i) => setTimeout(() => downloadResult(r), i * 400));
+});
+</script>
+</body>
+</html>

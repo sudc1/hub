@@ -164,6 +164,17 @@ window.SITES = [
     added: "2026-12-11"
   },
      {
+    url: "https://sudc1.github.io/hub/hwpslim/",
+    title: "한글 용량 줄이기",
+    category: "업무관리",
+    status: "운영",
+    audience: "내부",
+    platform: "GitHub Pages",
+    desc: "사진 많은 한글(hwpx) 문서 용량 줄이기 (브라우저 안에서만 처리)",
+    tags: ["한글", "HWPX"],
+    added: "2026-12-11"
+  },
+  {
     url: "https://sudc1.github.io/longterm/",
     title: "장기요양신규",
     category: "장기요양",
