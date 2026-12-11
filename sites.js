@@ -170,7 +170,7 @@ window.SITES = [
     status: "운영",
     audience: "내부",
     platform: "GitHub Pages",
-    desc: "사진 많은 한글(hwpx) 문서 용량 줄이기 (브라우저 안에서만 처리)",
+    desc: "사진 많은 한글(hwpx) 문서 용량 줄이기 (브라우저 안에서만 처리 · 화면용 800px)",
     tags: ["한글", "HWPX"],
     added: "2026-12-11"
   },
