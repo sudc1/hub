@@ -927,7 +927,10 @@ function mapRender(){
   if(!host) return;
   const W = host.clientWidth, H = host.clientHeight;
   if(W < 40 || H < 40) return;
-  const narrow = W < 720;
+  const narrow = W < 900;
+  // 범례는 권역도(넓은 배치)에서만 — 좁은 배치에서는 확대도·띠를 가리므로 숨긴다
+  const lg = document.querySelector(".map-legend");
+  if(lg) lg.style.display = narrow ? "none" : "";   // 약도가 좁으면 태안읍 확대 + 권역 띠로 세로 배치
   const o = narrow
     ? { labelSize: 10.2, pinR: 10.5 }
     : { labelSize: 12, pinR: 12.5 };
