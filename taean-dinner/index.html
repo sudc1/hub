@@ -921,7 +921,7 @@ footer.small a{color:var(--green-700);border-bottom:1px solid rgba(27,94,69,.25)
       영업시간·메뉴·가격은 2026-12-14에 네이버 플레이스·구글 지도·매장 안내·블로그 후기로 확인한 값입니다. 식당 사정으로 바뀔 수 있으니 예약 전 전화로 한 번 더 확인하세요.
       평점은 네이버 방문자 평점을 우선 쓰고, 네이버 확인이 안 되는 곳은 구글로 표시했습니다(카드에 출처 표기).
       지도의 점선 원은 <b>직선 10km</b> 참고 원이고, 실제 20분 권역은 도로와 신호에 따라 달라집니다.
-      <br><br>지도 © OpenStreetMap contributors · CARTO · Leaflet · 이동 시간 TMAP
+      <br><br>지도 © OpenStreetMap contributors · Esri(대체 지도) · Leaflet · 이동 시간 TMAP
     </footer>
     </div>
   </aside>
@@ -1217,13 +1217,10 @@ document.getElementById("q").addEventListener("input", e=>{
 });
 
 /* ── 지도 ── */
-/* 타일 서버 사슬: Carto Voyager → OpenStreetMap → Esri World Street Map
-   한 곳이 막히면(403·429·CORS·Referer·통신망 차단) 자동으로 다음 타일로 넘어갑니다. */
+/* 타일 서버 사슬: OpenStreetMap 표준 → Esri World Street Map → OSM 독일 서버
+   한 곳이 막히면(403·429·CORS·Referer·통신망 차단) 자동으로 다음 타일로 넘어갑니다.
+   ※ Carto Voyager는 2026-12부터 API 키 없이는 "API KEY REQUIRED" 워터마크 타일을 돌려줘서 뺐습니다. */
 const TILE_SETS = [
-  { name:"Carto Voyager",
-    url:"https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
-    subdomains:"abcd", maxZoom:20, retina:true,
-    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>' },
   { name:"OpenStreetMap",
     url:"https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
     subdomains:"abc", maxZoom:19,
@@ -1231,7 +1228,11 @@ const TILE_SETS = [
   { name:"Esri World Street Map",
     url:"https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
     maxZoom:19,
-    attribution:'Tiles &copy; <a href="https://www.esri.com" target="_blank" rel="noopener">Esri</a>' }
+    attribution:'Tiles &copy; <a href="https://www.esri.com" target="_blank" rel="noopener">Esri</a>' },
+  { name:"OSM (de)",
+    url:"https://tile.openstreetmap.de/{z}/{x}/{y}.png",
+    maxZoom:18,
+    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors' }
 ];
 let baseLayer=null, tileIdx=-1, tileLoaded=0, tileErrors=0, tileLocked=false, tileTimer=null;
 
