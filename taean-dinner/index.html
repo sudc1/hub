@@ -191,10 +191,10 @@ footer.small a{color:var(--green-700);border-bottom:1px solid rgba(27,94,69,.25)
 
 @media (max-width:900px){
   .layout{display:flex;flex-direction:column}
-  .mapwrap{order:-1;position:sticky;top:0;height:52vh;height:clamp(330px,52vh,470px);min-height:330px;z-index:20;border-bottom:1px solid var(--line)}
+  .mapwrap{order:-1;position:sticky;top:0;height:48vh;height:clamp(330px,48vh,440px);min-height:330px;z-index:20;border-bottom:1px solid var(--line)}
   .panel{max-height:none;border-right:0}
   .controls{position:static;z-index:auto;backdrop-filter:none}
-  .card{scroll-margin-top:52vh}
+  .card{scroll-margin-top:48vh}
   .map-legend{display:none}
   h1{font-size:17px}
   header.top{padding:11px 14px 13px}
@@ -901,8 +901,8 @@ function drawStrip(bx, by, bw, bh, o){
   s += `<text x="${ccx}" y="${(ccy+pr*0.42).toFixed(1)}" text-anchor="middle" font-size="${pr*1.05}" fill="#fff">⛳</text>`;
   s += `<text x="${ccx}" y="${(by+bh-7).toFixed(1)}" text-anchor="middle" font-size="${(size-1).toFixed(1)}" font-weight="800" fill="#0f3326" ${FONT}>솔라고CC</text>`;
   s += `<text x="${ccx}" y="${(by+11).toFixed(1)}" text-anchor="middle" font-size="${(size-2.2).toFixed(1)}" font-weight="700" fill="#6b8a76" ${FONT}>권역 안내</text>`;
-  s += `<text x="${(ccx+19).toFixed(1)}" y="${(ccy-13).toFixed(1)}" font-size="${(size-2.4).toFixed(1)}" font-weight="800" fill="#5d7a68" ${FONT}>10분</text>`;
-  s += `<text x="${(ccx+34).toFixed(1)}" y="${(ccy-26).toFixed(1)}" font-size="${(size-2.4).toFixed(1)}" font-weight="800" fill="#7d9686" ${FONT}>20분</text>`;
+  s += `<text x="${(ccx+6).toFixed(1)}" y="${(ccy+26).toFixed(1)}" font-size="${(size-2.6).toFixed(1)}" font-weight="800" fill="#5d7a68" ${FONT}>10분</text>`;
+  s += `<text x="${(ccx+26).toFixed(1)}" y="${(ccy+38).toFixed(1)}" font-size="${(size-2.6).toFixed(1)}" font-weight="800" fill="#7d9686" ${FONT}>20분</text>`;
 
   const rows = [
     { id:"myeongnyang", place:"기업도시 · 차로 9분", fy:0.30 },
