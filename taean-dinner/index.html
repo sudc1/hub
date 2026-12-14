@@ -808,7 +808,7 @@ h1 small{display:block;font-size:11.5px;font-weight:500;opacity:.8;letter-spacin
 .empty{padding:40px 10px;text-align:center;color:var(--ink-3);font-size:13px}
 
 /* ── map ── */
-.mapwrap{position:relative;min-width:0;height:calc(100vh - 72px);min-height:520px;background:#e8eee9;overflow:hidden}
+.mapwrap{position:relative;min-width:0;height:var(--mapH,calc(100vh - 78px));min-height:520px;background:#e8eee9;overflow:hidden}
 #map{position:absolute;inset:0;min-height:100%;background:#e8eee9}
 .leaflet-container{background:#e8eee9;font-family:inherit;font-size:13px}
 .leaflet-container.leaflet-touch{-webkit-tap-highlight-color:transparent}
@@ -1330,7 +1330,19 @@ function buildSvgMap(){
   });
 }
 
+/* 헤더 높이가 화면 폭에 따라 달라져도 지도가 화면을 꼭 쓴다 (PC 전용) */
+function fitMapHeight(){
+  const wrap = document.querySelector(".mapwrap"), head = document.querySelector("header.top");
+  if(!wrap || !head) return;
+  if(window.innerWidth > 900){
+    wrap.style.height = Math.max(window.innerHeight - head.getBoundingClientRect().height, 520) + "px";
+  } else {
+    wrap.style.height = "";
+  }
+}
+
 function initMap(){
+  fitMapHeight();
   if(typeof L === "undefined"){
     buildSvgMap();
     return;
@@ -1458,10 +1470,10 @@ initMap();
 let __resizeT = 0;
 function onViewportChange(){
   clearTimeout(__resizeT);
-  __resizeT = setTimeout(()=>{ if(map) map.invalidateSize({animate:false}); }, 180);
+  __resizeT = setTimeout(()=>{ fitMapHeight(); if(map) map.invalidateSize({animate:false}); }, 180);
 }
 window.addEventListener("resize", onViewportChange);
-window.addEventListener("orientationchange", ()=>setTimeout(()=>{ if(map) map.invalidateSize({animate:false}); }, 350));
+window.addEventListener("orientationchange", ()=>setTimeout(()=>{ fitMapHeight(); if(map) map.invalidateSize({animate:false}); }, 350));
 // Leaflet 로드가 늦어진 경우(내장 스크립트가 없을 때)를 대비한 재시도
 document.addEventListener("visibilitychange", ()=>{ if(!map && typeof L !== "undefined") initMap(); });
 </script>
