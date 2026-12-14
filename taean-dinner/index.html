@@ -900,9 +900,8 @@ function drawStrip(bx, by, bw, bh, o){
   s += `<rect x="${ccx-pr}" y="${ccy-pr}" width="${pr*2}" height="${pr*2}" rx="${pr*0.55}" fill="#0f3326" stroke="#fff" stroke-width="2.2" filter="url(#ds)"/>`;
   s += `<text x="${ccx}" y="${(ccy+pr*0.42).toFixed(1)}" text-anchor="middle" font-size="${pr*1.05}" fill="#fff">⛳</text>`;
   s += `<text x="${ccx}" y="${(by+bh-7).toFixed(1)}" text-anchor="middle" font-size="${(size-1).toFixed(1)}" font-weight="800" fill="#0f3326" ${FONT}>솔라고CC</text>`;
-  s += `<text x="${ccx}" y="${(by+11).toFixed(1)}" text-anchor="middle" font-size="${(size-2.2).toFixed(1)}" font-weight="700" fill="#6b8a76" ${FONT}>권역 안내</text>`;
-  s += `<text x="${(ccx+6).toFixed(1)}" y="${(ccy+26).toFixed(1)}" font-size="${(size-2.6).toFixed(1)}" font-weight="800" fill="#5d7a68" ${FONT}>10분</text>`;
-  s += `<text x="${(ccx+26).toFixed(1)}" y="${(ccy+38).toFixed(1)}" font-size="${(size-2.6).toFixed(1)}" font-weight="800" fill="#7d9686" ${FONT}>20분</text>`;
+  s += `<text x="${ccx}" y="${(by+11).toFixed(1)}" text-anchor="middle" font-size="${(size-2.2).toFixed(1)}" font-weight="700" fill="#6b8a76" ${FONT}>차로 10·20분 권역</text>`;
+  
 
   const rows = [
     { id:"myeongnyang", place:"기업도시 · 차로 9분", fy:0.30 },
