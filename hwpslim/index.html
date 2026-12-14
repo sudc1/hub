@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex, nofollow">
 <meta http-equiv="Content-Security-Policy"
       content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
-<title>수원도시공사 · 한글(HWPX) 파일 용량 줄이기</title>
-<!-- hwpslim v1.1 · 2026-12-11 · 800px(화면용) 선택지·기관 로고 -->
+<title>수원도시공사 · 한글·엑셀 파일 용량 줄이기</title>
+<!-- hwpslim v1.2 · 2026-12-14 · 엑셀(.xlsx) 사진 줄이기 추가 / v1.1 · 2026-12-11 · 800px(화면용) 선택지·기관 로고 -->
 <style>
   :root{
     --bg:#f4f6f9; --card:#fff; --ink:#1b2430; --sub:#5b6676; --line:#e2e7ee;
@@ -106,8 +106,8 @@
            alt="수원도시공사 Suwon Urban Development Corporation 로고">
       <span class="orgBadge">수원도시공사</span>
     </div>
-    <h1>🗜️ 한글(HWPX) 파일 용량 줄이기</h1>
-    <p class="sub">사진이 많이 들어가 무거워진 한글 문서를, 문서 모양 그대로 가볍게 만들어 줍니다.</p>
+    <h1>🗜️ 한글·엑셀 파일 용량 줄이기</h1>
+    <p class="sub">사진이 많이 들어가 무거워진 한글 문서(.hwpx)와 엑셀 파일(.xlsx)을, 모양과 내용 그대로 가볍게 만들어 줍니다.</p>
   </div>
 </header>
 
@@ -120,11 +120,11 @@
     서버를 거치지 않으니 내부 문서·개인정보가 밖으로 나가지 않습니다. 인터넷이 끊겨도 이 화면은 그대로 동작합니다.</div>
   </div>
 
-  <div class="drop" id="drop" role="button" tabindex="0" aria-label="한글 파일 선택">
+  <div class="drop" id="drop" role="button" tabindex="0" aria-label="한글·엑셀 파일 선택">
     <div class="icon">📄</div>
-    <div class="big">한글 파일을 여기로 끌어다 놓거나 눌러서 고르기</div>
-    <div class="small">.hwpx 파일 · 여러 개 한꺼번에 가능<br>옛 한글 문서(.hwp)는 한글에서 HWPX로 저장한 뒤 올려 주세요</div>
-    <input type="file" id="file" accept=".hwpx,.hwp" multiple hidden>
+    <div class="big">한글·엑셀 파일을 여기로 끌어다 놓거나 눌러서 고르기</div>
+    <div class="small">.hwpx · .xlsx 파일 · 여러 개 한꺼번에 가능 (섞어서 올려도 됩니다)<br>옛 한글 문서(.hwp)·옛 엑셀 파일(.xls)은 새 형식(.hwpx·.xlsx)으로 저장한 뒤 올려 주세요</div>
+    <input type="file" id="file" accept=".hwpx,.hwp,.xlsx,.xlsm,.xls" multiple hidden>
   </div>
 
   <div class="opts">
@@ -162,7 +162,7 @@
         </label>
       </div>
     </div>
-    <p class="hint">위쪽 사진 설정은 문서 안의 50KB 넘는 사진에만 적용됩니다. 아이콘·작은 그림은 원래대로 둡니다.<br>
+    <p class="hint">위쪽 사진 설정은 문서·엑셀 안의 50KB 넘는 사진에만 적용됩니다. 아이콘·작은 그림은 원래대로 둡니다.<br>
     화면으로 보거나 메일로 보낼 때는 ‘긴 변 800px’을 고르세요. 눈에 띄게 더 작아지고, 인쇄할 문서라면 1600px 이상을 그대로 두시면 됩니다.</p>
   </div>
 
@@ -178,11 +178,13 @@
 
   <footer>
     <b>알아두실 점</b><br>
-    · 원본 파일은 절대 바뀌지 않습니다. 결과는 <code>원본이름_용량줄임.hwpx</code>라는 새 파일로 내려받습니다.<br>
+    · 원본 파일은 절대 바뀌지 않습니다. 결과는 <code>원본이름_용량줄임.hwpx</code>·<code>원본이름_용량줄임.xlsx</code>라는 새 파일로 내려받습니다.<br>
+    · 엑셀은 셀 값·수식·서식·차트는 그대로 두고, 시트에 붙인 사진만 줄입니다. 화면에 보이는 사진 크기도 그대로입니다.<br>
     · 사진을 줄이면 인쇄했을 때 해상도가 조금 낮아질 수 있습니다. 크게 인쇄할 문서라면 ‘사진 최대 크기’를 2000px 이상으로 두세요.<br>
     · 화면 열람·메일 첨부용이면 ‘긴 변 800px(화면·메일용)’을 고르면 훨씬 작아집니다. 800px는 고를 때만 적용됩니다.<br>
     · 사진의 촬영 정보(EXIF)·색상 프로필은 저장 과정에서 빠집니다. 문서 모양과 글자는 그대로입니다.<br>
-    · 한글 프로그램 자체가 없는 PC에서도 동작합니다. 크롬·엣지 최신 버전 기준입니다.
+    · 옛 형식은 먼저 새 형식으로 저장해 주세요. 한글 .hwp → .hwpx, 엑셀 .xls → .xlsx([파일 → 다른 이름으로 저장]에서 형식 선택). 암호가 걸린 파일은 암호를 푼 뒤 올려 주세요.<br>
+    · 한글·엑셀 프로그램이 없는 PC에서도 동작합니다. 크롬·엣지 최신 버전 기준입니다.
   </footer>
 </div>
 </main>
@@ -251,7 +253,7 @@ async function readZip(buffer) {
   for (let i = n - 22; i >= first; i--) {
     if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
   }
-  if (eocd < 0) throw new AppError('zip', 'ZIP 구조를 찾지 못했습니다. HWPX 파일이 맞는지 확인해 주세요.');
+  if (eocd < 0) throw new AppError('zip', 'ZIP 구조를 찾지 못했습니다. 한글(.hwpx)·엑셀(.xlsx) 파일이 맞는지 확인해 주세요.');
 
   let count = dv.getUint16(eocd + 10, true);
   let cdSize = dv.getUint32(eocd + 12, true);
@@ -322,7 +324,7 @@ async function readZip(buffer) {
 
 async function entryBytes(zip, e) {
   if (e.flags & 1) {
-    throw new AppError('enc', '암호가 걸린 HWPX입니다. 한글에서 암호를 풀고 저장한 뒤 다시 올려 주세요.');
+    throw new AppError('enc', '암호가 걸린 파일입니다. 한글·엑셀에서 암호를 풀고 저장한 뒤 다시 올려 주세요.');
   }
   if (e.name.endsWith('/')) return new Uint8Array(0);
   const raw = new Uint8Array(zip.buffer, e.dataStart, e.compSize);
@@ -334,7 +336,7 @@ async function entryBytes(zip, e) {
 /* =========================================================
    2. ZIP 쓰기 (mimetype 첫 엔트리·무압축)
    ========================================================= */
-async function buildZip(items) {
+async function buildZip(items, mime) {
   const out = [];
   const central = [];
   let offset = 0;
@@ -408,13 +410,18 @@ async function buildZip(items) {
   ed.setUint16(20, 0, true);
   out.push(eocd);
 
-  return new Blob(out, { type: 'application/hwp+zip' });
+  return new Blob(out, { type: mime || 'application/zip' });
 }
 
 /* =========================================================
    3. 이미지 줄이기
    ========================================================= */
-const IMG_RE = /^BinData\/(.+\.(jpe?g|png|bmp))$/i;
+/* 파일 종류별 사진 위치: 한글은 BinData/, 엑셀은 xl/media/ */
+const KINDS = {
+  hwpx: { label: '한글', ext: 'hwpx', img: /^BinData\/.+\.(jpe?g|png|bmp)$/i, mime: 'application/hwp+zip' },
+  xlsx: { label: '엑셀', ext: 'xlsx', img: /^xl\/media\/[^/]+\.(jpe?g|png|bmp)$/i,
+          mime: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }
+};
 const MIN_BYTES = 50 * 1024;
 
 function extOf(name) {
@@ -587,25 +594,134 @@ function updateManifest(text, renames) {
 }
 
 /* =========================================================
-   5. 한 파일 처리
+   4-2. 엑셀(.xlsx) 참조 갱신 — 관계 파일(*.rels)·[Content_Types].xml
    ========================================================= */
+function xmlBytes(item, text) {
+  const hadBom = item.data.length > 2 && item.data[0] === 0xEF && item.data[1] === 0xBB && item.data[2] === 0xBF;
+  const body = enc.encode(text);
+  if (!hadBom) return body;
+  const out = new Uint8Array(body.length + 3);
+  out.set([0xEF, 0xBB, 0xBF], 0);
+  out.set(body, 3);
+  return out;
+}
+function xmlText(item) {
+  let t = dec.decode(item.data);
+  if (t.charCodeAt(0) === 0xFEFF) t = t.slice(1);
+  return t;
+}
+function attrOf(tag, name) {
+  const m = tag.match(new RegExp('\\b' + name + '\\s*=\\s*(?:"([^"]*)"|\'([^\']*)\')'));
+  return m ? (m[1] !== undefined ? m[1] : m[2]) : null;
+}
+function normPath(p) {
+  const out = [];
+  for (const seg of p.split('/')) {
+    if (seg === '' || seg === '.') continue;
+    if (seg === '..') out.pop(); else out.push(seg);
+  }
+  return out.join('/');
+}
+function safeDecode(s) { try { return decodeURIComponent(s); } catch (e) { return s; } }
+function baseName(p) { return p.slice(p.lastIndexOf('/') + 1); }
+
+/**
+ * renames: Map(옛 경로 → 새 경로). 관계 파일의 Target과 [Content_Types].xml을 고친다.
+ * @returns {Set<string>} 참조를 하나 이상 고친 옛 경로
+ */
+function updateXlsxRefs(items, renames) {
+  const hit = new Set();
+  const REL_FILE = /(^|\/)_rels\/[^/]+\.rels$/i;
+  for (const it of items) {
+    if (!REL_FILE.test(it.name)) continue;
+    // xl/drawings/_rels/drawing1.xml.rels → 기준 폴더 xl/drawings/
+    const baseDir = it.name.replace(/_rels\/[^/]+\.rels$/i, '');
+    let changed = false;
+    const text = xmlText(it).replace(/<(?:[\w.-]+:)?Relationship\b[^>]*>/g, (tag) => {
+      if ((attrOf(tag, 'TargetMode') || '').toLowerCase() === 'external') return tag;
+      const target = attrOf(tag, 'Target');
+      if (!target) return tag;
+      const t = safeDecode(target);
+      const full = t.startsWith('/') ? normPath(t) : normPath(baseDir + t);
+      const to = renames.get(full);
+      if (!to) return tag;
+      const oldBase = baseName(full), newBase = baseName(to);
+      if (!target.endsWith(oldBase)) return tag; // 인코딩된 이름 등 예상 밖 형태는 손대지 않음
+      const newTarget = target.slice(0, target.length - oldBase.length) + newBase;
+      hit.add(full);
+      changed = true;
+      return tag.replace(/(\bTarget\s*=\s*)("[^"]*"|'[^']*')/, (m0, a, q) => a + q[0] + newTarget + q[0]);
+    });
+    if (changed) it.data = xmlBytes(it, text);
+  }
+
+  const ct = items.find((i) => i.name === '[Content_Types].xml');
+  if (ct && hit.size) {
+    let text = xmlText(ct);
+    // 이름이 바뀐 사진을 콕 집어 둔 Override가 있으면 함께 고친다
+    text = text.replace(/<(?:[\w.-]+:)?Override\b[^>]*>/g, (tag) => {
+      const part = attrOf(tag, 'PartName');
+      if (!part) return tag;
+      const full = normPath(safeDecode(part));
+      const to = renames.get(full);
+      if (!to || !hit.has(full)) return tag;
+      return tag.replace(/(\bPartName\s*=\s*)("[^"]*"|'[^']*')/, (m0, a, q) => a + q[0] + '/' + to + q[0])
+                .replace(/(\bContentType\s*=\s*)("[^"]*"|'[^']*')/, (m0, a, q) => a + q[0] + 'image/jpeg' + q[0]);
+    });
+    // .jpg 확장자 기본 형식이 없으면 넣는다 (없으면 엑셀이 파일을 손상됐다고 봄)
+    const hasJpg = /<(?:[\w.-]+:)?Default\b[^>]*\bExtension\s*=\s*["']jpg["']/i.test(text);
+    if (!hasJpg) {
+      text = text.replace(/(<(?:[\w.-]+:)?Types\b[^>]*>)/, (m0, open) => {
+        const pfx = (open.match(/^<([\w.-]+:)/) || [])[1] || '';
+        return open + '<' + pfx + 'Default Extension="jpg" ContentType="image/jpeg"/>';
+      });
+    }
+    ct.data = xmlBytes(ct, text);
+  }
+  return hit;
+}
+
+/* =========================================================
+   5. 한 파일 처리 (한글 HWPX · 엑셀 XLSX)
+   ========================================================= */
+function detectKind(zip) {
+  const names = new Set(zip.entries.map((e) => e.name));
+  if (names.has('[Content_Types].xml') && names.has('xl/workbook.xml')) return 'xlsx';
+  if (names.has('mimetype') || names.has('Contents/content.hpf')) return 'hwpx';
+  if (names.has('[Content_Types].xml')) {
+    throw new AppError('notsupported', '워드·파워포인트 등 다른 오피스 파일은 지원하지 않습니다. 한글(.hwpx)·엑셀(.xlsx) 파일을 올려 주세요.');
+  }
+  throw new AppError('notzip', '한글(.hwpx)·엑셀(.xlsx) 파일이 아닙니다.');
+}
+
 async function processFile(file, opts, onProgress) {
   const buf = await file.arrayBuffer();
   const head = new Uint8Array(buf, 0, Math.min(8, buf.byteLength));
+  const lname = (file.name || '').toLowerCase();
 
   const isOLE = head.length >= 8 && head[0] === 0xD0 && head[1] === 0xCF && head[2] === 0x11 && head[3] === 0xE0;
   if (isOLE) {
+    if (/\.xls$/.test(lname)) {
+      throw new AppError('xls',
+        '이 파일은 옛 엑셀 파일(.xls)입니다. 이 도구는 .xlsx만 다룹니다. 엑셀에서 [파일 → 다른 이름으로 저장] 후 파일 형식을 ‘Excel 통합 문서(*.xlsx)’로 골라 저장하고, 그 파일을 올려 주세요.');
+    }
+    if (/\.xls[xm]$/.test(lname)) {
+      throw new AppError('enc',
+        '암호가 걸린 엑셀 파일입니다. 엑셀에서 [파일 → 정보 → 통합 문서 보호]의 암호를 지우고 저장한 뒤 다시 올려 주세요.');
+    }
     throw new AppError('hwp',
       '이 파일은 옛 한글 문서(.hwp)입니다. 이 도구는 HWPX만 다룹니다. 한글에서 [파일 → 다른 이름으로 저장] 후 파일 형식을 ‘한글 문서(*.hwpx)’로 골라 저장하고, 그 파일을 올려 주세요.');
   }
   if (!(head[0] === 0x50 && head[1] === 0x4B)) {
-    throw new AppError('notzip',
-      'HWPX 파일이 아닙니다. 한글 문서(.hwpx)를 올려 주세요.');
+    throw new AppError('notzip', '한글(.hwpx)·엑셀(.xlsx) 파일이 아닙니다.');
   }
 
   const zip = await readZip(buf);
-  const mt = zip.entries.find((e) => e.name === 'mimetype');
+  const kind = detectKind(zip);
+  const K = KINDS[kind];
+  const mt = kind === 'hwpx' ? zip.entries.find((e) => e.name === 'mimetype') : null;
   const rest = zip.entries.filter((e) => e !== mt);
+  const allNames = new Set(zip.entries.map((e) => e.name));
 
   const items = [];
   if (mt) {
@@ -614,9 +730,9 @@ async function processFile(file, opts, onProgress) {
 
   const total = rest.length;
   let done = 0;
-  const renames = new Map();
+  const renames = new Map();      // 옛 경로 → 새 경로 (PNG/BMP → JPG)
+  const originals = new Map();    // 새 경로 → 되돌릴 원본 {name, data}
   const imgStats = [];
-  let imgChanged = 0;
 
   for (const e of rest) {
     let data;
@@ -626,82 +742,91 @@ async function processFile(file, opts, onProgress) {
       if (err instanceof AppError) throw err;
       throw new AppError('zip', '"' + e.name + '" 항목을 읽지 못했습니다.');
     }
-    let store = e.method === 0;
+    const store = e.method === 0;
+    let name = e.name;
 
-    if (!opts.skipImages && IMG_RE.test(e.name) && !e.name.endsWith('/')) {
-      onProgress(done, total, '사진 줄이는 중 · ' + e.name.replace('BinData/', ''));
+    if (!opts.skipImages && K.img.test(name)) {
+      onProgress(done, total, '사진 줄이는 중 · ' + baseName(name));
       try {
-        const r = await slimImage(e.name, data, opts);
+        const r = await slimImage(name, data, opts);
         if (r) {
-          const before = data.length;
-          data = r.data;
+          let ok = true;
+          let newName = name;
           if (r.newExt) {
-            const newName = e.name.replace(/\.[a-z0-9]+$/i, '.' + r.newExt);
-            renames.set(e.name, newName);
-            e.name = newName;
+            newName = name.replace(/\.[a-z0-9]+$/i, '.' + r.newExt);
+            // 같은 이름의 파일이 이미 있으면 형식 바꾸기를 포기 (원본 유지)
+            if (allNames.has(newName) || renames.has(newName)) ok = false;
           }
-          imgChanged++;
-          imgStats.push({
-            name: e.name.replace('BinData/', ''),
-            before, after: data.length,
-            w0: r.w0, h0: r.h0, w1: r.w1, h1: r.h1,
-            converted: !!r.newExt
-          });
+          if (ok) {
+            const before = data.length;
+            if (r.newExt) {
+              renames.set(name, newName);
+              originals.set(newName, { name, data });
+              allNames.add(newName);
+            }
+            data = r.data;
+            name = newName;
+            imgStats.push({
+              path: name, name: baseName(name),
+              before, after: data.length,
+              w0: r.w0, h0: r.h0, w1: r.w1, h1: r.h1,
+              converted: !!r.newExt
+            });
+          }
         }
       } catch (err) {
-        // 사진 하나 실패해도 문서 전체는 계속 (그 사진은 원본 유지)
+        // 사진 하나 실패해도 전체는 계속 (그 사진은 원본 유지)
         data = await entryBytes(zip, e);
+        name = e.name;
       }
     }
 
-    items.push({ name: e.name, data, store, time: e.time, date: e.date });
+    items.push({ name, data, store, time: e.time, date: e.date });
     done++;
     if (done % 3 === 0 || done === total) onProgress(done, total, '묶는 중…');
   }
 
-  // manifest 갱신 (형식이 바뀐 사진만)
+  // 형식이 바뀐 사진의 참조 갱신 — 못 고친 사진은 원본으로 되돌린다 (안전)
   if (renames.size) {
-    const hpf = items.find((i) => i.name === 'Contents/content.hpf');
-    if (hpf) {
-      const text = dec.decode(hpf.data);
-      const { text: nt, applied } = updateManifest(text, renames);
-      if (applied > 0) {
-        const hadBom = hpf.data.length > 2 && hpf.data[0] === 0xEF && hpf.data[1] === 0xBB && hpf.data[2] === 0xBF;
-        let bytes = enc.encode(nt);
-        if (hadBom) {
-          const withBom = new Uint8Array(bytes.length + 3);
-          withBom.set([0xEF, 0xBB, 0xBF], 0);
-          withBom.set(bytes, 3);
-          bytes = withBom;
-        }
-        hpf.data = bytes;
-      } else {
-        // manifest에서 못 찾았으면 이름 바꾼 것을 되돌린다 (안전)
-        for (const it of items) {
-          for (const [oldN, newN] of renames) {
-            if (it.name === newN) {
-              it.name = oldN;
-              const st = imgStats.find((s) => s.name === newN.replace('BinData/', ''));
-              if (st) { st.failed = true; st.converted = false; }
-            }
+    let fixed = new Set();
+    if (kind === 'hwpx') {
+      const hpf = items.find((i) => i.name === 'Contents/content.hpf');
+      if (hpf) {
+        const { text: nt, applied } = updateManifest(xmlText(hpf), renames);
+        if (applied > 0) {
+          hpf.data = xmlBytes(hpf, nt);
+          for (const [oldN] of renames) {
+            if (nt.includes(renames.get(oldN))) fixed.add(oldN);
           }
         }
-        renames.clear();
       }
+    } else {
+      fixed = updateXlsxRefs(items, renames);
+    }
+    for (const [oldN, newN] of renames) {
+      if (fixed.has(oldN)) continue;
+      const it = items.find((i) => i.name === newN);
+      const orig = originals.get(newN);
+      if (it && orig) { it.name = orig.name; it.data = orig.data; }
+      const idx = imgStats.findIndex((s) => s.path === newN);
+      if (idx >= 0) imgStats.splice(idx, 1);
     }
   }
 
   onProgress(total, total, '마무리 중…');
-  const blob = await buildZip(items);
+  const blob = await buildZip(items, K.mime);
 
+  const m = file.name.match(/\.(hwpx|xlsx|xlsm)$/i);
+  const outExt = m ? m[1].toLowerCase() : K.ext;
   return {
     name: file.name,
+    kind,
     size0: buf.byteLength,
     size1: blob.size,
     blob,
-    imgChanged: imgStats.filter((s) => !s.failed).length,
-    imgStats: imgStats.filter((s) => !s.failed),
-    outName: file.name.replace(/\.hwpx$/i, '') + '_용량줄임.hwpx'
+    imgChanged: imgStats.length,
+    imgStats,
+    outName: file.name.replace(/\.(hwpx|xlsx|xlsm)$/i, '') + '_용량줄임.' + outExt
   };
 }
 

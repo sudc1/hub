@@ -165,13 +165,13 @@ window.SITES = [
   },
      {
     url: "https://sudc1.github.io/hub/hwpslim/",
-    title: "한글 용량 줄이기",
+    title: "한글·엑셀 용량 줄이기",
     category: "업무관리",
     status: "운영",
     audience: "내부",
     platform: "GitHub Pages",
-    desc: "사진 많은 한글(hwpx) 문서 용량 줄이기 (브라우저 안에서만 처리 · 화면용 800px)",
-    tags: ["한글", "HWPX"],
+    desc: "사진 많은 한글(hwpx)·엑셀(xlsx) 파일 용량 줄이기 (브라우저 안에서만 처리 · 화면용 800px)",
+    tags: ["한글", "HWPX", "엑셀", "XLSX"],
     added: "2026-12-11"
   },
   {
