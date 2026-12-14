@@ -53,7 +53,7 @@ main{display:block}
 .maphead span{font-size:11.5px;color:var(--ink-3);margin-left:auto}
 .mapscroll{display:block;width:100%;background:#f6f1e4}
 .mapstage{position:relative;width:100%;line-height:0}
-.mapzoom{display:block;width:100%;padding:0;margin:0;border:0;background:none;cursor:zoom-in;line-height:0}
+.mapzoom{display:block;width:100%;padding:0;margin:0;border:0;background:none;line-height:0}
 .mapstage img{width:100%;height:auto;display:block;max-width:none}
 
 /* 약도 위 투명 클릭 영역 — 약도 SVG(1240×1760)의 식당 글자·핀 위치를 % 로 얹는다 */
@@ -205,6 +205,34 @@ footer.small .ref{background:#fff;border:1px dashed var(--line);border-radius:11
 #lb .lbtip{position:fixed;left:0;right:0;bottom:0;padding:12px 14px calc(12px + env(safe-area-inset-bottom));
   background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.85));color:#fff;font-size:12px;text-align:center}
 
+/* ── 약도 바로가기 시트 ── */
+#sheet{position:fixed;inset:0;z-index:1000;background:rgba(10,20,15,0);pointer-events:none;transition:background .2s ease}
+#sheet.open{background:rgba(10,20,15,.45);pointer-events:auto}
+.sh-panel{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:560px;background:#fff;border-radius:20px 20px 0 0;
+  padding:8px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(0,0,0,.18);
+  transform:translateY(105%);transition:transform .22s ease}
+#sheet.open .sh-panel{transform:translateY(0)}
+.sh-grip{width:40px;height:5px;border-radius:3px;background:#ddd5c5;margin:2px auto 10px}
+.sh-x{position:absolute;right:10px;top:10px;width:40px;height:40px;border-radius:50%;border:0;background:var(--cream-2);font-size:16px;font-weight:800;color:var(--ink-2);cursor:pointer}
+.sh-top{display:flex;gap:11px;align-items:center;padding-right:44px}
+.sh-num{flex:0 0 auto;width:38px;height:38px;border-radius:11px;background:var(--orange);color:#fff;font-weight:900;font-size:17px;display:grid;place-items:center}
+.sh-num.cc{background:var(--green-800);font-size:19px}
+.sh-name{font-size:18px;font-weight:800;letter-spacing:-.4px;line-height:1.3}
+.sh-sub{font-size:12.5px;color:var(--ink-3);margin-top:2px}
+.sh-sub .open{color:#1c7a4d;font-weight:800}.sh-sub .open.tight{color:#a8641c}
+.sh-menus{background:var(--cream-2);border-radius:11px;padding:8px 11px;margin:12px 0}
+.sh-menus div{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:3px 0;color:var(--ink-2)}
+.sh-menus div span:last-child{font-weight:800;color:var(--ink);white-space:nowrap}
+.sh-links{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sh-links.two{grid-template-columns:1fr 1fr;margin-top:14px}
+.sh-links a{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:12px;font-size:14.5px;font-weight:800;white-space:nowrap}
+.sh-links .nv{background:#03c75a;color:#fff}
+.sh-links .kk{background:#fee500;color:#191919}
+.sh-links .tel{background:var(--green-700);color:#fff}
+.sh-links a:active{transform:scale(.98)}
+.sh-card{display:block;width:100%;margin-top:10px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink-2);font-size:13.5px;font-weight:700;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.sh-panel,#sheet{transition:none}}
+
 /* ── 데스크톱 ── */
 @media (min-width:960px){
   .top-meta{display:flex}
@@ -250,12 +278,12 @@ footer.small .ref{background:#fff;border:1px dashed var(--line);border-radius:11
 <main>
   <section class="mapwrap">
     <div class="mapcard">
-      <div class="maphead"><b>권역별 약도</b><span>번호·이름을 누르면 카드로</span></div>
+      <div class="maphead"><b>권역별 약도</b><span>식당을 누르면 지도·전화 바로가기</span></div>
       <div class="mapscroll">
         <div class="mapstage">
-          <button class="mapzoom" id="openMap" aria-label="약도 크게 보기">
+          <div class="mapzoom">
             <img src="img/약도_권역.png" alt="솔라고CC 라운딩 후 식사 권역별 약도 — 기업도시·남면·태안읍 10곳" width="1240" height="1760">
-          </button>
+          </div>
           <div class="hotspots" id="hsMain"></div>
         </div>
       </div>
@@ -263,7 +291,7 @@ footer.small .ref{background:#fff;border:1px dashed var(--line);border-radius:11
         <a id="dlMap" href="img/약도_권역_고화질.png" download="솔라고CC_맛집_권역별_약도.png">📥 약도 이미지 저장 <span class="hiq">고화질</span></a>
         <button id="zoomMap">🔍 크게 보기</button>
       </div>
-      <p class="maphint">약도에서 <b>번호나 식당 이름을 누르면</b> 그 식당 카드로 이동합니다. 이미지를 사진첩에 저장해 일행에게 보내려면 아래 저장 버튼을 누르세요. 저장이 안 되면 이미지를 길게 눌러 ‘사진에 저장’을 고르면 됩니다.</p>
+      <p class="maphint">약도에서 <b>식당을 누르면</b> 네이버 지도·카카오 길찾기·전화 버튼이 바로 뜹니다. 이미지를 사진첩에 저장해 일행에게 보내려면 아래 저장 버튼을 누르세요. 저장이 안 되면 이미지를 길게 눌러 ‘사진에 저장’을 고르면 됩니다.</p>
       <div class="zones" id="zones">
         <button class="on" data-zone="all">전체 <span class="cnt">10</span></button>
         <button data-zone="기업도시">기업도시 <span class="cnt">1</span></button>
@@ -321,7 +349,14 @@ footer.small .ref{background:#fff;border:1px dashed var(--line);border-radius:11
     <img id="lbImg" src="img/약도_권역.png" alt="권역별 약도 크게 보기">
     <div class="hotspots" id="hsLb"></div>
   </div>
-  <div class="lbtip">번호·이름을 누르면 그 카드로 · 밀어서 보기 · ✕ 닫기</div>
+  <div class="lbtip">식당을 누르면 지도·전화 바로가기 · 밀어서 보기 · ✕ 닫기</div>
+</div>
+<div id="sheet" aria-hidden="true">
+  <div class="sh-panel" role="dialog" aria-modal="true" aria-label="식당 바로가기">
+    <div class="sh-grip"></div>
+    <button class="sh-x" type="button" aria-label="닫기">✕</button>
+    <div id="shBody"></div>
+  </div>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -585,37 +620,36 @@ function openLb(){
   });
 }
 function closeLb(){ lb.classList.remove("open"); document.body.style.overflow=""; }
-$("#openMap").addEventListener("click", openLb);
 $("#zoomMap").addEventListener("click", openLb);
 $("#lbClose").addEventListener("click", closeLb);
-lb.addEventListener("click", e=>{ if(e.target===lb || e.target.id==="lbImg") closeLb(); });
-document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeLb(); });
+lb.addEventListener("click", e=>{ if(e.target===lb) closeLb(); });
+document.addEventListener("keydown", e=>{ if(e.key!=="Escape") return; if(sheet.classList.contains("open")) closeSheet(); else closeLb(); });
 
 /* ── 약도 위 투명 클릭 영역 ──
    좌표는 약도 SVG(1240×1760)에서 각 식당의 번호 핀 + 이름 글자 그룹 bbox에
    손가락 여백(가로 12, 세로 14)을 더한 값. 이미지 폭이 어떻게 줄어도 % 라 그대로 겹친다. */
 const MAPW = 1240, MAPH = 1760;
 const HS_BOX = {
-  saeammul:   [356, 341, 215, 109],
-  hanmaeum:   [356, 459, 270, 109],
-  yongwang:   [191, 975, 232, 109],
-  deoksu:     [356, 577, 232, 109],
-  hwaro:      [356, 695, 216, 109],
-  myeongnyang:[779, 955, 276, 102],
-  anheung:    [661, 341, 216, 109],
-  daewoo:     [661, 459, 216, 109],
-  wonjo:      [661, 577, 270, 109],
-  baekhwa:    [661, 695, 220, 109],
-  cc:         [924,1088, 156, 164]
+  saeammul:   [350, 336, 296, 116],
+  hanmaeum:   [350, 454, 296, 116],
+  deoksu:     [350, 572, 296, 116],
+  hwaro:      [350, 690, 296, 116],
+  anheung:    [655, 336, 300, 116],
+  daewoo:     [655, 454, 300, 116],
+  wonjo:      [655, 572, 300, 116],
+  baekhwa:    [655, 690, 300, 116],
+  yongwang:   [185, 968, 250, 116],
+  myeongnyang:[775, 950, 300, 110],
+  cc:         [918,1084, 168, 172]
 };
 const pcv = (v,base)=>(v/base*100).toFixed(3)+"%";
 function hsStyle(b){ return `left:${pcv(b[0],MAPW)};top:${pcv(b[1],MAPH)};width:${pcv(b[2],MAPW)};height:${pcv(b[3],MAPH)}`; }
 function hotspotHTML(){
   const out = R.map(r=>{
     const b = HS_BOX[r.id]; if(!b) return "";
-    return `<a class="hs" href="#c-${r.id}" data-card="${r.id}" aria-label="약도 ${r.num}번 ${r.name} — 카드로 이동" style="${hsStyle(b)}"></a>`;
+    return `<a class="hs" href="${r.nmap}" target="_blank" rel="noopener" data-card="${r.id}" aria-label="약도 ${r.num}번 ${r.name} — 지도·전화 열기" style="${hsStyle(b)}"></a>`;
   });
-  out.push(`<button class="hs hs-cc" type="button" data-cc="1" aria-label="솔라고CC — 출발지 안내" style="${hsStyle(HS_BOX.cc)}"></button>`);
+  out.push(`<a class="hs hs-cc" href="${naverLink("솔라고CC")}" target="_blank" rel="noopener" data-cc="1" aria-label="솔라고CC — 지도 열기" style="${hsStyle(HS_BOX.cc)}"></a>`);
   return out.join("");
 }
 
@@ -648,13 +682,54 @@ function jumpToCard(id){
   });
 }
 
+/* 약도에서 식당을 누르면 하단 시트: 네이버 지도·카카오 길찾기·전화 바로가기 */
+const sheet = $("#sheet");
+function openSheet(html){
+  $("#shBody").innerHTML = html;
+  sheet.classList.add("open"); sheet.setAttribute("aria-hidden","false");
+  document.body.style.overflow="hidden";
+  setTimeout(()=>{ const f = sheet.querySelector(".sh-links a"); if(f) f.focus({preventScroll:true}); }, 60);
+}
+function closeSheet(){
+  sheet.classList.remove("open"); sheet.setAttribute("aria-hidden","true");
+  if(!lb.classList.contains("open")) document.body.style.overflow="";
+}
+function sheetHTML(r){
+  const menus = r.menus.slice(0,3).map(m=>`<div><span>${m[0]}</span><span>${m[1]}원</span></div>`).join("");
+  return `
+    <div class="sh-top">
+      <span class="sh-num">${r.num}</span>
+      <div><div class="sh-name">${r.name}</div>
+      <div class="sh-sub">${r.zone} · ${r.cat} · 🚗 ${r.min}분 · <span class="open ${r.openCls}">${r.openTxt}</span></div></div>
+    </div>
+    <div class="sh-menus">${menus}</div>
+    <div class="sh-links">
+      <a class="nv" href="${r.nmap}" target="_blank" rel="noopener">네이버 지도</a>
+      <a class="kk" href="${r.kakao}" target="_blank" rel="noopener">카카오 길찾기</a>
+      <a class="tel" href="tel:${r.telRaw}">☎ 전화</a>
+    </div>
+    <button class="sh-card" type="button" data-go="${r.id}">카드에서 자세히 보기 ↓</button>`;
+}
+function ccHTML(){
+  return `
+    <div class="sh-top"><span class="sh-num cc">⛳</span>
+      <div><div class="sh-name">솔라고CC</div><div class="sh-sub">출발지 · 각 식당까지 차로 9~18분 (추정)</div></div></div>
+    <div class="sh-links two">
+      <a class="nv" href="${naverLink("솔라고CC")}" target="_blank" rel="noopener">네이버 지도</a>
+      <a class="kk" href="https://map.kakao.com/link/map/${encodeURIComponent("솔라고CC")},${CC.lat},${CC.lng}" target="_blank" rel="noopener">카카오맵</a>
+    </div>`;
+}
 function onHotspot(e){
   const el = e.target.closest(".hs"); if(!el) return;
   e.preventDefault(); e.stopPropagation();
-  if(el.dataset.cc){ showToast("⛳ 솔라고CC — 여기서 각 식당까지 차로 9~18분"); return; }
-  if(lb.classList.contains("open")) closeLb();
-  jumpToCard(el.dataset.card);
+  if(el.dataset.cc){ openSheet(ccHTML()); return; }
+  const r = R.find(x=>x.id===el.dataset.card); if(r) openSheet(sheetHTML(r));
 }
+sheet.addEventListener("click", e=>{
+  if(e.target===sheet || e.target.closest(".sh-x")){ closeSheet(); return; }
+  const go = e.target.closest("[data-go]");
+  if(go){ closeSheet(); if(lb.classList.contains("open")) closeLb(); jumpToCard(go.dataset.go); }
+});
 const hsMain = $("#hsMain"), hsLb = $("#hsLb");
 hsMain.innerHTML = hotspotHTML();
 hsLb.innerHTML = hotspotHTML();
