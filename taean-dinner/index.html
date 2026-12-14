@@ -815,6 +815,15 @@ h1 small{display:block;font-size:11.5px;font-weight:500;opacity:.8;letter-spacin
 #map.tiles-failed{background-color:#e8eee9;background-image:linear-gradient(rgba(27,94,69,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(27,94,69,.07) 1px,transparent 1px);background-size:44px 44px}
 .mapnote{position:absolute;left:12px;top:12px;z-index:600;display:none;max-width:calc(100% - 90px);background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:9px;padding:6px 10px;font-size:11.5px;line-height:1.45;color:var(--ink-2);box-shadow:var(--shadow)}
 .mapnote.on{display:block}
+/* 지도 종류 전환 버튼 (우상단) */
+.mapsw{position:absolute;right:12px;top:12px;z-index:600;display:flex;gap:2px;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:10px;padding:3px;box-shadow:var(--shadow)}
+.mapsw button{border:0;background:transparent;color:var(--ink-2);font-size:11.5px;font-weight:700;padding:6px 9px;border-radius:7px;cursor:pointer;white-space:nowrap;transition:.15s}
+.mapsw button:hover{background:var(--cream-2)}
+.mapsw button.on{background:var(--green-700);color:#fff}
+/* 좌표지도(오프라인 SVG) 오버레이 */
+.mapoff{position:absolute;inset:0;z-index:450;display:none;background-color:#e8eee9;background-image:linear-gradient(rgba(27,94,69,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(27,94,69,.07) 1px,transparent 1px);background-size:44px 44px;overflow:hidden}
+.mapoff.on{display:block}
+.mapwrap.offmode #map{visibility:hidden}
 .map-legend{
   position:absolute;left:12px;bottom:14px;z-index:500;background:rgba(255,255,255,.95);
   border:1px solid var(--line);border-radius:11px;padding:9px 11px;font-size:11px;color:var(--ink-2);
@@ -835,6 +844,8 @@ h1 small{display:block;font-size:11.5px;font-weight:500;opacity:.8;letter-spacin
 .pin.cc{background:linear-gradient(135deg,#0f3326,#2a7a5c);border-radius:10px;transform:none;width:34px;height:34px;font-size:16px}
 .pin.cc span{transform:none}
 .leaflet-popup-content{margin:12px 14px;font-family:inherit}
+.leaflet-tooltip.cc-label{background:#fff;color:#0f3326;border:1px solid var(--green-700);font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,.22);white-space:nowrap}
+.leaflet-tooltip.cc-label::before{border-top-color:var(--green-700)}
 .pop-name{font-weight:800;font-size:14.5px;letter-spacing:-.3px;margin-bottom:2px}
 .pop-meta{font-size:11.5px;color:var(--ink-3);margin-bottom:7px}
 .pop-menu{font-size:12px;color:var(--ink-2);margin-bottom:9px;line-height:1.5}
@@ -855,6 +866,8 @@ footer.small a{color:var(--green-700);border-bottom:1px solid rgba(27,94,69,.25)
   .controls{position:static;z-index:auto;backdrop-filter:none}
   .card{scroll-margin-top:44vh}
   .map-legend{font-size:10px;max-width:170px;bottom:10px;left:10px;padding:7px 9px}
+  .mapsw{right:8px;top:8px;padding:2px;gap:1px}
+  .mapsw button{font-size:10.5px;padding:5px 7px}
   h1{font-size:17px}
   header.top{padding:11px 14px 13px}
 }
@@ -921,13 +934,19 @@ footer.small a{color:var(--green-700);border-bottom:1px solid rgba(27,94,69,.25)
       영업시간·메뉴·가격은 2026-12-14에 네이버 플레이스·구글 지도·매장 안내·블로그 후기로 확인한 값입니다. 식당 사정으로 바뀔 수 있으니 예약 전 전화로 한 번 더 확인하세요.
       평점은 네이버 방문자 평점을 우선 쓰고, 네이버 확인이 안 되는 곳은 구글로 표시했습니다(카드에 출처 표기).
       지도의 점선 원은 <b>직선 10km</b> 참고 원이고, 실제 20분 권역은 도로와 신호에 따라 달라집니다.
-      <br><br>지도 © OpenStreetMap contributors · Esri(대체 지도) · Leaflet · 이동 시간 TMAP
+      <br><br>지도 © Esri (World Street Map · World Imagery) · Leaflet · 이동 시간 TMAP
     </footer>
     </div>
   </aside>
 
   <section class="mapwrap">
     <div id="map"></div>
+    <div id="mapoff" class="mapoff" aria-hidden="true"></div>
+    <div class="mapsw" id="mapsw" role="group" aria-label="지도 종류">
+      <button type="button" data-base="street" class="on" title="Esri 일반지도">일반지도</button>
+      <button type="button" data-base="sat" title="Esri 위성지도 (지명 표시)">위성지도</button>
+      <button type="button" data-base="off" title="인터넷 없이 보는 좌표 지도">좌표지도</button>
+    </div>
     <div class="mapnote" id="mapnote"></div>
     <div class="map-fallback" id="mapfallback">지도를 불러오지 못했습니다. 네트워크 연결을 확인해 주세요.</div>
     <div class="map-legend">
@@ -1217,24 +1236,24 @@ document.getElementById("q").addEventListener("input", e=>{
 });
 
 /* ── 지도 ── */
-/* 타일 서버 사슬: OpenStreetMap 표준 → Esri World Street Map → OSM 독일 서버
-   한 곳이 막히면(403·429·CORS·Referer·통신망 차단) 자동으로 다음 타일로 넘어갑니다.
-   ※ Carto Voyager는 2026-12부터 API 키 없이는 "API KEY REQUIRED" 워터마크 타일을 돌려줘서 뺐습니다. */
+/* 타일 서버: Esri 두 벌만 씁니다.
+   ▲ OpenStreetMap(tile.openstreetmap.org)은 앱 트래픽 정책 위반으로 "403 Access blocked" 이미지를
+     내려줘서 2026-12-14에 기본 사슬에서 완전히 뺐습니다(로컬 file:// · GitHub Pages 양쪽 모두).
+   ▲ 1순위 기본 = Esri World Street Map, 2순위 위성 = Esri World Imagery.
+     (Esri 지명만 있는 Reference/World_Boundaries_and_Places 레이어는 지금 z10 이상에서 빈 타일을 돌려주고
+       Carto 라벨 레이어는 API 키를 요구해서, 위성은 지명 없이 깨끗한 사진만 켭니다.)
+   ▲ 둘 다 실패하면(기관망·오프라인·차단) SVG 좌표지도로 자동 전환. 사용자는 우상단 버튼으로 언제든 직접 고를 수 있습니다. */
 const TILE_SETS = [
-  { name:"OpenStreetMap",
-    url:"https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-    subdomains:"abc", maxZoom:19,
-    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors' },
-  { name:"Esri World Street Map",
+  { id:"street", name:"일반지도",
     url:"https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
     maxZoom:19,
-    attribution:'Tiles &copy; <a href="https://www.esri.com" target="_blank" rel="noopener">Esri</a>' },
-  { name:"OSM (de)",
-    url:"https://tile.openstreetmap.de/{z}/{x}/{y}.png",
-    maxZoom:18,
-    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors' }
+    attribution:'지도 &copy; <a href="https://www.esri.com" target="_blank" rel="noopener">Esri</a>, HERE, Garmin' },
+  { id:"sat", name:"위성지도",
+    url:"https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+    maxZoom:19,
+    attribution:'위성 &copy; <a href="https://www.esri.com" target="_blank" rel="noopener">Esri</a>, Maxar, Earthstar Geographics' }
 ];
-let baseLayer=null, tileIdx=-1, tileLoaded=0, tileErrors=0, tileLocked=false, tileTimer=null;
+let baseLayer=null, labelLayer=null, tileLoaded=0, tileErrors=0, tileTimer=null, currentBase="street";
 
 function showNote(msg){
   const n = document.getElementById("mapnote");
@@ -1243,24 +1262,45 @@ function showNote(msg){
   n.textContent = msg; n.classList.add("on");
 }
 
+function markSw(key){
+  currentBase = key;
+  document.querySelectorAll("#mapsw button").forEach(b=>b.classList.toggle("on", b.dataset.base===key));
+}
+
+function clearBase(){
+  clearTimeout(tileTimer);
+  try{ if(labelLayer && map) map.removeLayer(labelLayer); }catch(e){}
+  try{ if(baseLayer && map) map.removeLayer(baseLayer); }catch(e){}
+  labelLayer = null; baseLayer = null;
+}
+
 function addTiles(idx){
-  if(!map) return;
+  if(!map){ showSvgMap(); return; }
   if(idx >= TILE_SETS.length){ tilesAllFailed(); return; }
   const t = TILE_SETS[idx];
-  tileIdx = idx; tileLoaded = 0; tileErrors = 0; tileLocked = false;
-  clearTimeout(tileTimer);
-  const opts = {maxZoom:t.maxZoom||19, attribution:t.attribution, crossOrigin:true};
-  if(t.subdomains) opts.subdomains = t.subdomains;
-  if(t.retina){ opts.detectRetina = true; }
-  const tl = L.tileLayer(t.url, opts);
-  tl.on("tileload", ()=>{ tileLoaded++; if(tileLoaded===1) showNote(""); });
-  tl.on("tileerror", ()=>{ if(tileLocked||baseLayer!==tl) return; tileErrors++; if(tileErrors>=2 && tileLoaded===0) switchTiles(idx); });
+  tileLoaded = 0; tileErrors = 0;
+  markSw(t.id);
+  clearBase();
+  hideSvgMap();
+  const tl = L.tileLayer(t.url, {maxZoom:t.maxZoom||19, attribution:t.attribution});
+  tl.on("tileload", ()=>{ if(baseLayer!==tl) return; tileLoaded++; if(tileLoaded===1) showNote(""); });
+  tl.on("tileerror", ()=>{
+    if(baseLayer!==tl) return;
+    tileErrors++;
+    if(tileLoaded===0 && tileErrors>=3) switchTiles(idx);
+  });
   tl.addTo(map);
   baseLayer = tl;
-  // 7초 안에 한 장도 못 받으면 다음 타일로 (지도 크기가 0이면 한 번 더 기다린다)
+  if(t.labels){
+    // 위성 사진 위에 지명만 얹는 반투명 레이어. 이게 실패해도 위성 사진은 그대로 씁니다.
+    const ll = L.tileLayer(t.labels, {maxZoom:t.maxZoom||19, opacity:1});
+    ll.addTo(map);
+    labelLayer = ll;
+  }
+  // 7초 안에 한 장도 못 받으면 다음 타일로 (지도 크기가 아직 0이면 한 번 더 기다린다)
   const check = (retry) => {
     tileTimer = setTimeout(()=>{
-      if(tileLocked || baseLayer!==tl) return;
+      if(baseLayer!==tl) return;
       if(tileLoaded>0) return;
       const sz = map.getSize();
       if((sz.x < 20 || sz.y < 20) && retry){ map.invalidateSize({animate:false}); check(false); return; }
@@ -1270,56 +1310,119 @@ function addTiles(idx){
   check(true);
 }
 
-function switchTiles(idx){
-  if(tileLocked) return;
-  tileLocked = true;
-  clearTimeout(tileTimer);
-  try{ if(baseLayer && map) map.removeLayer(baseLayer); }catch(e){}
-  baseLayer = null;
-  addTiles(idx+1);
+/* 자동 사슬: 일반지도 → 위성지도 → 좌표지도 */
+function switchTiles(idx){ addTiles(idx+1); }
+
+function setBase(key){
+  if(key === "off" || !map){
+    clearBase(); showSvgMap(); markSw("off");
+    showNote("인터넷 없이 그리는 좌표 지도입니다. 번호 핀을 누르면 해당 식당 카드로 이동합니다.");
+    return;
+  }
+  const idx = TILE_SETS.findIndex(t=>t.id===key);
+  addTiles(idx < 0 ? 0 : idx);
 }
 
 function tilesAllFailed(){
-  const el = document.getElementById("map");
-  if(el) el.classList.add("tiles-failed");
-  document.getElementById("mapfallback").style.display = "none";
-  showNote("지도 배경(타일)을 불러오지 못해 좌표로 표시 중입니다. 마커·카드는 그대로 쓸 수 있어요.");
+  clearBase();
+  showSvgMap();
+  markSw("off");
+  showNote("지도 배경을 불러오지 못해 좌표 지도로 표시 중입니다. 우상단 [일반지도]·[위성지도]로 다시 시도해 보세요.");
 }
 
-/* Leaflet을 아예 못 불러온 경우: 좌표를 그대로 그리는 기본 SVG 지도 */
+/* 좌표지도(SVG): 타일을 못 받든, 사용자가 [좌표지도]를 고르든 인터넷 없이 그리는 지도.
+   Leaflet 지도 위에 덮는 오버레이(#mapoff)에 그려서 언제든 [일반지도]로 되돌아갈 수 있게 합니다. */
+function showSvgMap(){
+  const wrap = document.querySelector(".mapwrap");
+  const off = document.getElementById("mapoff");
+  if(off){ off.classList.add("on"); off.setAttribute("aria-hidden", "false"); }
+  if(wrap) wrap.classList.add("offmode");
+  buildSvgMap();
+}
+
+function hideSvgMap(){
+  const wrap = document.querySelector(".mapwrap");
+  if(wrap) wrap.classList.remove("offmode");
+  const off = document.getElementById("mapoff");
+  if(off){ off.classList.remove("on"); off.setAttribute("aria-hidden", "true"); }
+}
+
+function isSvgMode(){
+  const off = document.getElementById("mapoff");
+  return !!(off && off.classList.contains("on"));
+}
+
 function buildSvgMap(){
   document.getElementById("mapfallback").style.display = "none";
-  showNote("간단 지도로 표시 중입니다. 자세한 길찾기는 카드의 카카오·네이버 지도를 눌러 주세요.");
-  const host = document.getElementById("map");
-  const W = Math.max(host.clientWidth, 320), H = Math.max(host.clientHeight, 300);
-  const pad = 46;
-  const lats = [CC.lat, ...R.map(r=>r.lat)], lngs = [CC.lng, ...R.map(r=>r.lng)];
+  const host = document.getElementById("mapoff");
+  if(!host) return;
+  const W = Math.max(host.clientWidth || (host.parentElement && host.parentElement.clientWidth) || 0, 320);
+  const H = Math.max(host.clientHeight || (host.parentElement && host.parentElement.clientHeight) || 0, 300);
+  const pad = 40;
+  const kmDeg = 10000 / 111320; // 직선 10km (도 단위)
+  // 직선 10km 원까지 화면에 다 들어오도록 범위를 잡는다
+  const lats = [CC.lat - kmDeg, CC.lat + kmDeg, ...R.map(r=>r.lat)];
+  const lngs = [CC.lng - kmDeg, CC.lng + kmDeg, ...R.map(r=>r.lng)];
   const minLat = Math.min(...lats), maxLat = Math.max(...lats);
   const minLng = Math.min(...lngs), maxLng = Math.max(...lngs);
-  const sx = (W - pad*2) / Math.max(maxLng - minLng, 0.001);
-  const sy = (H - pad*2) / Math.max(maxLat - minLat, 0.001);
-  const s = Math.min(sx, sy);
+  const sx = (W - pad*2 - 24) / Math.max(maxLng - minLng, 0.001);
+  const sy = (H - pad*2 - 24) / Math.max(maxLat - minLat, 0.001);
+  const s = Math.max(Math.min(sx, sy), 1);
   const cx = W/2 - ((minLng+maxLng)/2) * s, cy = H/2 + ((minLat+maxLat)/2) * s;
-  const px = (lat,lng)=>[ (lng*s + cx).toFixed(1), (cy - lat*s).toFixed(1) ];
+  const px = (lat,lng)=>[ lng*s + cx, cy - lat*s ];
   const [ccx, ccy] = px(CC.lat, CC.lng);
-  const kmDeg = 10000 / 111320; // 직선 10km
-  let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 ${W} ${H}" role="img" aria-label="식당 위치 간단 지도">`;
+
+  // 겹치는 핀은 조금씩 밀어내 숫자가 다 보이게 (Leaflet 쪽 layoutPins와 같은 방식의 간단한 판)
+  const pins = R.map(r=>{ const [x,y] = px(r.lat, r.lng); return { r, x, y, dx:0, dy:0 }; });
+  const MIN = 30, MAXOFF = 62;
+  for(let iter=0; iter<80; iter++){
+    let moved = false;
+    for(let i=0;i<pins.length;i++){
+      for(let j=i+1;j<pins.length;j++){
+        const a=pins[i], b=pins[j];
+        let vx=(b.x+b.dx)-(a.x+a.dx), vy=(b.y+b.dy)-(a.y+a.dy);
+        let d=Math.hypot(vx,vy);
+        if(d < MIN){
+          moved = true;
+          if(d < 0.01){ const ang=((i*37+j*71)%360)*Math.PI/180; vx=Math.cos(ang); vy=Math.sin(ang); d=1; }
+          const push=(MIN-d)/2, ux=vx/d, uy=vy/d;
+          a.dx-=ux*push; a.dy-=uy*push; b.dx+=ux*push; b.dy+=uy*push;
+        }
+      }
+    }
+    pins.forEach(p=>{
+      const m = Math.hypot(p.dx, p.dy);
+      if(m > MAXOFF){ p.dx = p.dx/m*MAXOFF; p.dy = p.dy/m*MAXOFF; }
+      const cx2 = p.x + p.dx, cy2 = p.y + p.dy;
+      if(cx2 < 22) p.dx += 22 - cx2;
+      if(cx2 > W-22) p.dx -= cx2 - (W-22);
+      if(cy2 < 22) p.dy += 22 - cy2;
+      if(cy2 > H-22) p.dy -= cy2 - (H-22);
+    });
+    if(!moved) break;
+  }
+
+  let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="식당 위치 좌표 지도">`;
   svg += `<rect width="${W}" height="${H}" fill="#eef3ee"/>`;
   for(let gx=pad; gx<W; gx+=44) svg += `<line x1="${gx}" y1="0" x2="${gx}" y2="${H}" stroke="rgba(27,94,69,.07)"/>`;
   for(let gy=pad; gy<H; gy+=44) svg += `<line x1="0" y1="${gy}" x2="${W}" y2="${gy}" stroke="rgba(27,94,69,.07)"/>`;
-  svg += `<circle cx="${ccx}" cy="${ccy}" r="${(kmDeg*s).toFixed(1)}" fill="rgba(27,94,69,.045)" stroke="#1b5e45" stroke-width="1.6" stroke-dasharray="7 6"/>`;
-  svg += `<text x="${ccx}" y="${(+ccy + kmDeg*s + 16).toFixed(1)}" text-anchor="middle" font-size="11" fill="#4d564f">직선 10km (차로 20분 참고)</text>`;
-  R.forEach(r=>{
-    const [x,y] = px(r.lat, r.lng);
-    svg += `<g class="svgpin" data-id="${r.id}" style="cursor:pointer">`
-        +  `<circle cx="${x}" cy="${y}" r="14" fill="${r.color}" stroke="#fff" stroke-width="2"/>`
-        +  `<text x="${x}" y="${(+y+4.3).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">${r.rank}</text></g>`;
+  svg += `<circle cx="${ccx.toFixed(1)}" cy="${ccy.toFixed(1)}" r="${(kmDeg*s).toFixed(1)}" fill="rgba(27,94,69,.045)" stroke="#1b5e45" stroke-width="1.6" stroke-dasharray="7 6"/>`;
+  svg += `<text x="${ccx.toFixed(1)}" y="${(ccy + kmDeg*s + 16).toFixed(1)}" text-anchor="middle" font-size="11" fill="#4d564f">직선 10km (차로 20분 참고)</text>`;
+  pins.forEach(p=>{
+    const x = (p.x + p.dx), y = (p.y + p.dy);
+    if(p.dx || p.dy){
+      svg += `<line x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#6f7d72" stroke-width="1" stroke-dasharray="2 3"/>`;
+    }
+    svg += `<g class="svgpin" data-id="${p.r.id}" style="cursor:pointer">`
+        +  `<circle cx="${(p.x).toFixed(1)}" cy="${(p.y).toFixed(1)}" r="3" fill="#6f7d72" opacity=".8"/>`
+        +  `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="14" fill="${p.r.color}" stroke="#fff" stroke-width="2"/>`
+        +  `<text x="${x.toFixed(1)}" y="${(y+4.3).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" style="pointer-events:none">${p.r.rank}</text></g>`;
   });
-  svg += `<g><rect x="${(+ccx-17).toFixed(1)}" y="${(+ccy-17).toFixed(1)}" width="34" height="34" rx="10" fill="#1b5e45" stroke="#fff" stroke-width="2"/>`
-      +  `<text x="${ccx}" y="${(+ccy+6).toFixed(1)}" text-anchor="middle" font-size="16" fill="#fff">⛳</text></g>`;
+  svg += `<g><rect x="${(ccx-17).toFixed(1)}" y="${(ccy-17).toFixed(1)}" width="34" height="34" rx="10" fill="#1b5e45" stroke="#fff" stroke-width="2"/>`
+      +  `<text x="${ccx.toFixed(1)}" y="${(ccy+6).toFixed(1)}" text-anchor="middle" font-size="16" fill="#fff">⛳</text></g>`;
+  svg += `<text x="${ccx.toFixed(1)}" y="${(ccy+30).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f3326" paint-order="stroke" stroke="#fff" stroke-width="3">솔라고CC</text>`;
   svg += `</svg>`;
-  host.classList.add("tiles-failed");
-  host.style.position = "relative";
+  host.style.position = "";
   host.innerHTML = svg;
   host.querySelectorAll(".svgpin").forEach(g=>{
     g.addEventListener("click", ()=>{
@@ -1345,7 +1448,9 @@ function fitMapHeight(){
 function initMap(){
   fitMapHeight();
   if(typeof L === "undefined"){
-    buildSvgMap();
+    showSvgMap();
+    markSw("off");
+    showNote("지도 라이브러리를 불러오지 못해 좌표 지도로 표시 중입니다. 카드의 카카오·네이버 지도를 이용해 주세요.");
     return;
   }
   const host = document.getElementById("map");
@@ -1362,7 +1467,7 @@ function initMap(){
   // 리조트 마커
   const ccIcon = L.divIcon({className:"pin-wrap", html:`<div class="pin cc"><span>⛳</span></div>`, iconSize:[34,34], iconAnchor:[17,30], popupAnchor:[0,-28]});
   L.marker([CC.lat, CC.lng], {icon:ccIcon, zIndexOffset:1000}).addTo(map)
-    .bindTooltip("솔라고CC (출발지)", {direction:"top", offset:[0,-24]})
+    .bindTooltip("⛳ 솔라고CC (출발지)", {permanent: window.innerWidth > 900, direction:"top", offset:[0,-26], className:"cc-label"})
     .bindPopup(`<div class="pop-name">⛳ 솔라고CC</div><div class="pop-meta">충남 태안군 태안읍 기업도시9길 176</div><div class="pop-menu">여기서 차로 20분 이내 식당만 골랐습니다.</div>`);
 
   R.forEach(r=>{
@@ -1467,11 +1572,20 @@ function initMap(){
 render();
 initMap();
 
+// 지도 종류 버튼 (일반지도 · 위성지도 · 좌표지도)
+document.querySelectorAll("#mapsw button").forEach(b=>{
+  b.addEventListener("click", ()=>setBase(b.dataset.base));
+});
+
 // 창 크기·회전·모바일 주소창 변화에 따라 지도 다시 맞춤
 let __resizeT = 0;
 function onViewportChange(){
   clearTimeout(__resizeT);
-  __resizeT = setTimeout(()=>{ fitMapHeight(); if(map) map.invalidateSize({animate:false}); }, 180);
+  __resizeT = setTimeout(()=>{
+    fitMapHeight();
+    if(map) map.invalidateSize({animate:false});
+    if(isSvgMode()) buildSvgMap();
+  }, 180);
 }
 window.addEventListener("resize", onViewportChange);
 window.addEventListener("orientationchange", ()=>setTimeout(()=>{ fitMapHeight(); if(map) map.invalidateSize({animate:false}); }, 350));
