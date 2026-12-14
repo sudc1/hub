@@ -390,7 +390,7 @@ const R = [
     note:"네이버 방문자 키워드에 '단체모임 하기 좋아요'가 32표. 주말 저녁은 예약하는 편이 낫다."
   },
   {
-    id:"myeongnyang", num:6, name:"명량 노을지는갯마을편 태안본점", zone:"기업도시", cat:"해물·게국지", badge:"가장 가까움",
+    id:"myeongnyang", num:6, name:"명량 노을지는갯마을편 태안본점", nq:"충남 태안군 태안읍 기업도시7길 36", zone:"기업도시", cat:"해물·게국지", badge:"가장 가까움",
     addr:"태안읍 기업도시7길 36 1층", tel:"041-672-3600", telRaw:"0416723600",
     lat:36.7168957, lng:126.3340455, min:9, km:4.4,
     rating:[4.1,3,"다이닝코드"], photo:"img/myeongnyang.jpg", credit:"사진 다이닝코드",
@@ -462,7 +462,8 @@ function kakaoLink(name, lat, lng){
 }
 R.forEach(r=>{
   r.color = CATCOLOR[r.cat] || "#4d564f";
-  r.nmap = naverLink(r.name);
+  /* 네이버에서 상호로 안 잡히는 곳은 nq(도로명 주소)로 검색 */
+  r.nmap = r.nq ? "https://map.naver.com/p/search/" + encodeURIComponent(r.nq) : naverLink(r.name);
   r.kakao = kakaoLink(r.name, r.lat, r.lng);
   r.score = r.rating ? r.rating[0] : 0;
   r.reviews = r.rating ? r.rating[1] : 0;
