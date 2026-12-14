@@ -1542,10 +1542,12 @@ function initMap(){
         if(m>MAXOFF){ it.dx=it.dx/m*MAXOFF; it.dy=it.dy/m*MAXOFF; }
         // 지도 밖으로 밀려나 헤더를 덮지 않도록 가장자리 안으로 잡아 준다 (모바일에서 특히 중요)
         const size = map.getSize(), M = 20;
+        // 폰에서는 우상단 지도 전환 버튼 높이만큼은 비워 핀·숫자가 가려지지 않게 (핀 몸통이 위로 28px 솟음)
+        const MT = (window.innerWidth <= 900) ? 74 : 40;
         const px = it.p.x + it.dx, py = it.p.y + it.dy;
         if(px < M) it.dx += M - px;
         if(px > size.x - M) it.dx -= px - (size.x - M);
-        if(py < M) it.dy += M - py;
+        if(py < MT) it.dy += MT - py;
         if(py > size.y - M) it.dy -= py - (size.y - M);
       });
       if(!moved) break;
