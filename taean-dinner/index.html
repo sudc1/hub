@@ -51,8 +51,29 @@ main{display:block}
 .maphead{display:flex;align-items:baseline;gap:8px;padding:11px 13px 9px;border-bottom:1px solid #efe7d7}
 .maphead b{font-size:14.5px;font-weight:800;letter-spacing:-.3px}
 .maphead span{font-size:11.5px;color:var(--ink-3);margin-left:auto}
-.mapimg{display:block;width:100%;padding:0;border:0;background:#f6f1e4;cursor:zoom-in;position:relative;line-height:0}
-.mapimg img{width:100%;height:auto;display:block}
+.mapscroll{display:block;width:100%;background:#f6f1e4}
+.mapstage{position:relative;width:100%;line-height:0}
+.mapzoom{display:block;width:100%;padding:0;margin:0;border:0;background:none;cursor:zoom-in;line-height:0}
+.mapstage img{width:100%;height:auto;display:block;max-width:none}
+
+/* 약도 위 투명 클릭 영역 — 약도 SVG(1240×1760)의 식당 글자·핀 위치를 % 로 얹는다 */
+.hotspots{position:absolute;inset:0;pointer-events:none}
+.hotspots .hs{
+  position:absolute;display:block;padding:0;margin:0;border:1px solid transparent;border-radius:14px;
+  background:transparent;cursor:pointer;pointer-events:auto;touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+  transition:background .16s ease,border-color .16s ease,box-shadow .16s ease;
+}
+.hotspots .hs:hover,.hotspots .hs:focus-visible{
+  background:rgba(217,83,47,.09);border-color:rgba(217,83,47,.55);box-shadow:0 0 0 4px rgba(217,83,47,.10);
+}
+.hotspots .hs:active{background:rgba(217,83,47,.17);border-color:rgba(217,83,47,.7);box-shadow:0 0 0 5px rgba(217,83,47,.16)}
+.hotspots .hs:focus{outline:none}
+.hotspots .hs-cc:hover,.hotspots .hs-cc:focus-visible{background:rgba(21,69,47,.10);border-color:rgba(21,69,47,.5);box-shadow:0 0 0 4px rgba(21,69,47,.10)}
+@media (hover:none){
+  /* 터치 기기에는 호버가 없어 아주 옅은 테두리로 '누를 수 있음'을 미리 보여 준다 */
+  .hotspots .hs{border-color:rgba(217,83,47,.13)}
+}
 .mapbtns{display:grid;grid-template-columns:1fr auto;gap:8px;padding:10px 12px 12px;background:#fff}
 .mapbtns a,.mapbtns button{
   display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;
@@ -105,6 +126,22 @@ main{display:block}
   background:#fff;border:1px solid var(--line);border-radius:var(--radius);
   margin-bottom:12px;overflow:hidden;box-shadow:0 1px 2px rgba(15,51,38,.04);
 }
+.card.active{border-color:var(--gold);box-shadow:0 0 0 3px rgba(193,154,79,.30);animation:cardflash 1.9s ease}
+@keyframes cardflash{
+  0%{box-shadow:0 0 0 0 rgba(193,154,79,0)}
+  16%{box-shadow:0 0 0 7px rgba(193,154,79,.48)}
+  100%{box-shadow:0 0 0 3px rgba(193,154,79,.30)}
+}
+@media (prefers-reduced-motion:reduce){.card.active{animation:none}}
+
+/* 약도 → 카드 안내 토시 */
+#toast{
+  position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,14px);z-index:950;
+  background:rgba(15,51,38,.95);color:#fff;font-size:13px;font-weight:700;padding:11px 16px;border-radius:12px;
+  box-shadow:0 10px 28px rgba(0,0,0,.30);opacity:0;pointer-events:none;max-width:calc(100% - 32px);text-align:center;
+  transition:opacity .18s ease,transform .18s ease;
+}
+#toast.on{opacity:1;transform:translate(-50%,0)}
 .cm{position:relative;aspect-ratio:16/9;background:#e8eee9;overflow:hidden}
 .cm img{width:100%;height:100%;object-fit:cover;display:block}
 .cm .num{
@@ -158,7 +195,8 @@ footer.small .ref{background:#fff;border:1px dashed var(--line);border-radius:11
 /* ── 라이트박스 ── */
 #lb{position:fixed;inset:0;z-index:900;background:rgba(10,20,15,.95);display:none;overflow:auto;-webkit-overflow-scrolling:touch}
 #lb.open{display:block}
-#lb img{display:block;width:152%;max-width:none;height:auto;margin:0}
+#lb .lbstage{position:relative;width:152%;line-height:0}
+#lb .lbstage img{display:block;width:100%;max-width:none;height:auto;margin:0}
 #lb .lbclose{
   position:fixed;right:12px;top:calc(12px + env(safe-area-inset-top));width:46px;height:46px;border-radius:50%;
   border:0;background:rgba(255,255,255,.92);color:#1d2420;font-size:20px;font-weight:800;cursor:pointer;z-index:2;
@@ -176,13 +214,14 @@ footer.small .ref{background:#fff;border:1px dashed var(--line);border-radius:11
   .mapwrap{order:2;position:sticky;top:0;height:100vh;padding:0;display:flex;flex-direction:column;align-items:center;background:#f4eee0}
   .panel{order:1;padding:0 18px 60px;border-right:1px solid var(--line);min-height:100vh}
   .mapcard{margin:14px;width:100%;max-width:560px;flex:1;min-height:0;display:flex;flex-direction:column;border-radius:18px}
-  .mapimg{flex:1 1 auto;min-height:0;display:block;background:#f6f1e4;overflow:auto}
-  .mapimg img{width:100%;height:auto;max-width:none}
+  .mapscroll{flex:1 1 auto;min-height:0;display:block;overflow:auto}
+  .mapstage img{width:100%;height:auto;max-width:none}
   .maphint{display:none}
   .controls{padding-top:20px}
   .card{margin-bottom:13px}
   .cm{aspect-ratio:21/9}
-  #lb img{width:auto;max-width:96vw;height:auto;margin:4vh auto}
+  #lb .lbstage{width:auto;height:88vh;aspect-ratio:1240/1760;margin:4vh auto;display:block}
+  #lb .lbstage img{width:100%;height:100%}
 }
 @media (max-width:360px){
   .nm{font-size:16px}
@@ -211,15 +250,20 @@ footer.small .ref{background:#fff;border:1px dashed var(--line);border-radius:11
 <main>
   <section class="mapwrap">
     <div class="mapcard">
-      <div class="maphead"><b>권역별 약도</b><span>번호는 카드 목록 순서</span></div>
-      <button class="mapimg" id="openMap" aria-label="약도 크게 보기">
-        <img src="img/약도_권역.png" alt="솔라고CC 라운딩 후 식사 권역별 약도 — 기업도시·남면·태안읍 10곳" width="1240" height="1760">
-      </button>
+      <div class="maphead"><b>권역별 약도</b><span>번호·이름을 누르면 카드로</span></div>
+      <div class="mapscroll">
+        <div class="mapstage">
+          <button class="mapzoom" id="openMap" aria-label="약도 크게 보기">
+            <img src="img/약도_권역.png" alt="솔라고CC 라운딩 후 식사 권역별 약도 — 기업도시·남면·태안읍 10곳" width="1240" height="1760">
+          </button>
+          <div class="hotspots" id="hsMain"></div>
+        </div>
+      </div>
       <div class="mapbtns">
         <a id="dlMap" href="img/약도_권역_고화질.png" download="솔라고CC_맛집_권역별_약도.png">📥 약도 이미지 저장 <span class="hiq">고화질</span></a>
         <button id="zoomMap">🔍 크게 보기</button>
       </div>
-      <p class="maphint">사진첩에 저장한 뒤 일행에게 그대로 보내면 됩니다. 저장이 안 되면 이미지를 길게 눌러 ‘사진에 저장’을 골라 주세요.</p>
+      <p class="maphint">약도에서 <b>번호나 식당 이름을 누르면</b> 그 식당 카드로 이동합니다. 이미지를 사진첩에 저장해 일행에게 보내려면 아래 저장 버튼을 누르세요. 저장이 안 되면 이미지를 길게 눌러 ‘사진에 저장’을 고르면 됩니다.</p>
       <div class="zones" id="zones">
         <button class="on" data-zone="all">전체 <span class="cnt">10</span></button>
         <button data-zone="기업도시">기업도시 <span class="cnt">1</span></button>
@@ -273,9 +317,13 @@ footer.small .ref{background:#fff;border:1px dashed var(--line);border-radius:11
 
 <div id="lb" role="dialog" aria-modal="true" aria-label="약도 크게 보기">
   <button class="lbclose" id="lbClose" aria-label="닫기">✕</button>
-  <img id="lbImg" src="img/약도_권역.png" alt="권역별 약도 크게 보기">
-  <div class="lbtip">손가락으로 밀어서 볼 수 있어요 · ✕ 를 누르면 닫힙니다</div>
+  <div class="lbstage" id="lbStage">
+    <img id="lbImg" src="img/약도_권역.png" alt="권역별 약도 크게 보기">
+    <div class="hotspots" id="hsLb"></div>
+  </div>
+  <div class="lbtip">번호·이름을 누르면 그 카드로 · 밀어서 보기 · ✕ 닫기</div>
 </div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 const CC = {lat:36.6972, lng:126.3241, name:"솔라고CC"};
@@ -531,9 +579,9 @@ const lb = $("#lb");
 function openLb(){
   lb.classList.add("open"); document.body.style.overflow="hidden";
   requestAnimationFrame(()=>{
-    const img = $("#lbImg");
+    const stage = $("#lbStage");
     lb.scrollTop = 0;
-    lb.scrollLeft = Math.max(0, (img.clientWidth - lb.clientWidth) / 2);
+    lb.scrollLeft = Math.max(0, (stage.clientWidth - lb.clientWidth) / 2);
   });
 }
 function closeLb(){ lb.classList.remove("open"); document.body.style.overflow=""; }
@@ -542,6 +590,75 @@ $("#zoomMap").addEventListener("click", openLb);
 $("#lbClose").addEventListener("click", closeLb);
 lb.addEventListener("click", e=>{ if(e.target===lb || e.target.id==="lbImg") closeLb(); });
 document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeLb(); });
+
+/* ── 약도 위 투명 클릭 영역 ──
+   좌표는 약도 SVG(1240×1760)에서 각 식당의 번호 핀 + 이름 글자 그룹 bbox에
+   손가락 여백(가로 12, 세로 14)을 더한 값. 이미지 폭이 어떻게 줄어도 % 라 그대로 겹친다. */
+const MAPW = 1240, MAPH = 1760;
+const HS_BOX = {
+  saeammul:   [356, 341, 215, 109],
+  hanmaeum:   [356, 459, 270, 109],
+  yongwang:   [191, 975, 232, 109],
+  deoksu:     [356, 577, 232, 109],
+  hwaro:      [356, 695, 216, 109],
+  myeongnyang:[779, 955, 276, 102],
+  anheung:    [661, 341, 216, 109],
+  daewoo:     [661, 459, 216, 109],
+  wonjo:      [661, 577, 270, 109],
+  baekhwa:    [661, 695, 220, 109],
+  cc:         [924,1088, 156, 164]
+};
+const pcv = (v,base)=>(v/base*100).toFixed(3)+"%";
+function hsStyle(b){ return `left:${pcv(b[0],MAPW)};top:${pcv(b[1],MAPH)};width:${pcv(b[2],MAPW)};height:${pcv(b[3],MAPH)}`; }
+function hotspotHTML(){
+  const out = R.map(r=>{
+    const b = HS_BOX[r.id]; if(!b) return "";
+    return `<a class="hs" href="#c-${r.id}" data-card="${r.id}" aria-label="약도 ${r.num}번 ${r.name} — 카드로 이동" style="${hsStyle(b)}"></a>`;
+  });
+  out.push(`<button class="hs hs-cc" type="button" data-cc="1" aria-label="솔라고CC — 출발지 안내" style="${hsStyle(HS_BOX.cc)}"></button>`);
+  return out.join("");
+}
+
+let toastT;
+function showToast(msg){
+  const t = $("#toast");
+  t.textContent = msg; t.classList.add("on");
+  clearTimeout(toastT); toastT = setTimeout(()=>t.classList.remove("on"), 2400);
+}
+
+/* 필터에 가려둔 카드라도 약도에서 고르면 필터를 풀고 그 카드로 스크롤 + 반짝 */
+function jumpToCard(id){
+  if(!filtered().some(r=>r.id===id)){
+    state.zone = "all"; state.q = "";
+    state.flags = {group:false, reserve:false, parking:false};
+    $("#q").value = "";
+    document.querySelectorAll("#zones button").forEach(b=>b.classList.toggle("on", b.dataset.zone==="all"));
+    document.querySelectorAll(".tg").forEach(t=>t.classList.remove("on"));
+    render();
+  }
+  const card = document.getElementById("c-"+id);
+  if(!card) return;
+  card.classList.remove("active");
+  requestAnimationFrame(()=>{
+    card.classList.add("active");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    card.scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"center"});
+    clearTimeout(card._hl);
+    card._hl = setTimeout(()=>card.classList.remove("active"), 2400);
+  });
+}
+
+function onHotspot(e){
+  const el = e.target.closest(".hs"); if(!el) return;
+  e.preventDefault(); e.stopPropagation();
+  if(el.dataset.cc){ showToast("⛳ 솔라고CC — 여기서 각 식당까지 차로 9~18분"); return; }
+  if(lb.classList.contains("open")) closeLb();
+  jumpToCard(el.dataset.card);
+}
+const hsMain = $("#hsMain"), hsLb = $("#hsLb");
+hsMain.innerHTML = hotspotHTML();
+hsLb.innerHTML = hotspotHTML();
+[hsMain, hsLb].forEach(el=>el.addEventListener("click", onHotspot));
 
 render();
 </script>
