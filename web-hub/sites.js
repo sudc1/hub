@@ -53,7 +53,7 @@ window.SITES = [
     added: "2026-11-12"
   },
   {
-    url: "https://heyzine.com/flip-book/3fe3fac8c8.html",
+    url: "https://heyzine.com/flip-book/57a9f917b0.html#page/1",
     title: "안전관리매뉴얼 (플립북)",
     category: "안전",
     status: "운영",
