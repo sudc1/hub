@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#144534">
 <title>금골사 솔라고 라운딩후 방어회·고기 · 권역별 약도</title>
-<meta name="description" content="태안 솔라고CC에서 18:00 출발해 20분 안에 가는 방어회·횟집·고기 저녁 8곳. 2026.12.19(토) TMAP 기준 약도와 대표 메뉴·가격·영업시간·전화번호, 권역 밖 참고(통큰회수산·태안수산·바다수산).">
+<meta name="description" content="태안 솔라고CC에서 18:00 출발해 20분 안에 가는 방어회·횟집·고기 저녁 8곳과 30분 기준으로 넓힌 대박 후보 5곳. 2026.12.19(토) TMAP 기준 약도와 대표 메뉴·가격·영업시간·전화번호, 권역 밖 참고(통큰회수산·태안수산·바다수산).">
 <style>
 :root{
   --green-900:#0f3326;--green-800:#144534;--green-700:#1b5e45;--green-600:#2a7a5c;
@@ -128,6 +128,10 @@ main{display:block}
 .sechead span{font-size:11.5px;color:var(--ink-3)}
 .sechead.ref{margin-top:26px;padding-top:16px;border-top:2px dashed var(--line);color:#42566e}
 .sechead.ref b{color:#42566e}
+.sechead.big{margin-top:26px;padding-top:16px;border-top:2px dashed #bcd3c4;color:var(--green-700)}
+.sechead.big b{color:var(--green-700)}
+.zonesnote{margin:0;padding:0 13px 12px;font-size:11px;color:var(--ink-3);line-height:1.5}
+.zonesnote a{color:var(--green-700);font-weight:800;text-decoration:underline}
 .refnote{font-size:11.5px;color:var(--ink-3);line-height:1.6;margin:0 2px 10px}
 
 /* ── 카드 ── */
@@ -137,6 +141,7 @@ main{display:block}
   margin-bottom:12px;overflow:hidden;box-shadow:0 1px 2px rgba(15,51,38,.04);
 }
 .card.refcard{border-color:#cfd8e2}
+.card.bigcard{border-color:#bfd8c6}
 .card.active{border-color:var(--gold);box-shadow:0 0 0 3px rgba(193,154,79,.30);animation:cardflash 1.9s ease}
 @keyframes cardflash{
   0%{box-shadow:0 0 0 0 rgba(193,154,79,0)}
@@ -160,6 +165,7 @@ main{display:block}
   box-shadow:0 2px 6px rgba(80,30,10,.28);
 }
 .cm .num.ref{background:#5a6f88;font-size:12.5px}
+.cm .num.big{background:var(--green-700)}
 .cm .zn{
   position:absolute;right:9px;top:9px;padding:4px 9px;border-radius:999px;font-size:11px;font-weight:800;
   background:rgba(15,51,38,.72);color:#fff;backdrop-filter:blur(3px);
@@ -256,8 +262,8 @@ footer.small .ref{background:#fff;border:1px dashed var(--line);border-radius:11
       <small>태안 솔라고CC · 방어회·횟집·고기 저녁 · 2026.12.19(토) 18:00 출발 기준</small>
     </h1>
     <div class="top-meta">
-      <span class="pill">차로 <strong>9~19분</strong></span>
-      <span class="pill">20분 안 <strong>8</strong>곳 + 참고 6곳</span>
+      <span class="pill">차로 <strong>9~21분</strong></span>
+      <span class="pill">20분 안 <strong>8</strong> · 30분 후보 <strong>5</strong> · 참고 6</span>
     </div>
   </div>
 </header>
@@ -278,14 +284,15 @@ footer.small .ref{background:#fff;border:1px dashed var(--line);border-radius:11
         <a id="dlMap" href="img/map.png" download="솔라고CC_방어회_고기_약도.png">📥 약도 이미지 저장 <span class="hiq">고화질</span></a>
         <button id="zoomMap">🔍 크게 보기</button>
       </div>
-      <p class="maphint">솔라고CC <b>18:00 출발(2026-12-19 토)</b> 기준 TMAP 차량 예측입니다. <b>20분 안 8곳</b>만 번호를 붙였고, 20분을 넘는 곳(통큰회수산·태안수산 21분, 근흥면 37~38분)은 아래 <b>'권역 밖 참고'</b>에 따로 있습니다. 약도에서 <b>식당을 누르면</b> 그 식당 카드로 바로 이동합니다.</p>
+      <p class="maphint">솔라고CC <b>18:00 출발(2026-12-19 토)</b> 기준 TMAP 차량 예측입니다. <b>20분 안 8곳</b>만 번호를 붙였고, 20분을 넘는 곳(통큰회수산·태안수산 21분, 근흥면 37~38분)은 아래 <b>'권역 밖 참고'</b>에 따로 있습니다. 30분으로 기준을 넓혀 새로 찾은 새 후보 5곳(태안읍)은 약도 핀 없이 아래 <b>'🙆 30분 안 대박 후보'</b> 섹션에 정리했습니다. 약도에서 <b>식당을 누르면</b> 그 식당 카드로 바로 이동합니다.</p>
       <div class="zones" id="zones">
-        <button class="on" data-zone="all">전체 <span class="cnt">14</span></button>
-        <button data-zone="태안읍">태안읍 <span class="cnt">8</span></button>
+        <button class="on" data-zone="all">전체 <span class="cnt">19</span></button>
+        <button data-zone="태안읍">태안읍 <span class="cnt">13</span></button>
         <button data-zone="기업도시">기업도시 <span class="cnt">2</span></button>
         <button data-zone="남면">남면 <span class="cnt">0</span></button>
         <button data-zone="근흥면">근흥면 <span class="cnt">4</span></button>
       </div>
+      <p class="zonesnote">🙆 30분 안 대박 후보 5곳(태안읍)은 아래 새 섹션에 있습니다 · <a href="#bigHead">바로 가기</a></p>
     </div>
   </section>
 
@@ -305,11 +312,15 @@ footer.small .ref{background:#fff;border:1px dashed var(--line);border-radius:11
         <span class="tg" data-f="meat">🍖 고기집</span>
         <span class="tg" data-f="parking">🅿 주차</span>
       </div>
-      <div class="countline"><span id="count">14곳</span><span>카드를 누르면 네이버 지도</span></div>
+      <div class="countline"><span id="count">19곳</span><span>카드를 누르면 네이버 지도</span></div>
     </div>
 
     <div class="sechead" id="mainHead"><b>솔라고CC 20분 안 · 8곳</b><span>2026-12-19(토) 18:00 출발 · TMAP</span></div>
     <div class="list" id="list"></div>
+
+    <div class="sechead big" id="bigHead"><b>🙆 30분 안 대박 후보 · 5곳</b><span>2026-12-19(토) 18:00 출발 · TMAP 30분 기준 확대</span></div>
+    <p class="refnote" id="bigNote">20분 기준을 30분으로 넓혀 새로 찾은 태안읍 후보 5곳입니다. <b>대방어 메뉴를 직접 확인한 곳은 아직 없고</b> 하은수산만 2024년 방문기에 수조에 대방어가 있었다는 기록이 있어 '취급 확인 필요'로 적었습니다. 약도에는 새 핀을 넣지 않았습니다.</p>
+    <div class="list" id="bigList"></div>
 
     <div class="sechead ref" id="refHead"><b>권역 밖 참고 · 20분 초과</b><span>대방어·횟집 중심 — 시간 될 때 고려</span></div>
     <p class="refnote" id="refNote">20분 기준을 1분 넘는 태안읍 서부시장 2곳(21분)과 근흥면 연포·채석포항 4곳(37~38분)입니다. 여기에는 <b>바다수산</b> 두 곳이 들어 있습니다.</p>
@@ -317,13 +328,16 @@ footer.small .ref{background:#fff;border:1px dashed var(--line);border-radius:11
 
     <footer class="small">
       <h4>이렇게 골랐습니다</h4>
-      <b>2026-12-19(토) 오전</b>에 조사한 <b>솔라고CC 18:00 출발 · TMAP 20분 안</b> 방어회·횟집·고기 저녁 8곳입니다. 주소·전화·영업시간·메뉴는 네이버 플레이스·카카오맵·구글 지도, 다이닝코드·식신, 방문기(블로그)로 확인했습니다.
+      <b>2026-12-19(토) 오전</b>에 조사한 <b>솔라고CC 18:00 출발 · TMAP 20분 안</b> 방어회·횟집·고기 저녁 8곳과, 기준을 30분으로 넓혀 새로 찾은 <b>30분 안 대박 후보 5곳</b>입니다. 주소·전화·영업시간·메뉴는 네이버 플레이스·카카오맵·구글 지도, 다이닝코드·식신, 방문기(블로그)로 확인했습니다.
       고기집 3곳(<b>한마음정육식당 태안동문점·화로상회 태안점·대우식당</b>)과 기업도시 2곳(명량·대청)은 12월 14일 조사한 지난 페이지 자료를 재조사 없이 그대로 옮겼습니다.
       이동 시간은 솔라고CC(36.6972, 126.3241)에서 <b>2026-12-19(토) 18:00 출발</b> 기준 TMAP 차량 예측입니다.
       <h4>대방어 확인 현황</h4>
       20분 안 8곳 중 <b>대방어 메뉴가 확인된 곳은 명화수산</b>(대방어 1kg 90,000원) 1곳입니다.
       20분을 1분 넘는 <b>통큰회수산</b>(대방어 세트 6종)·<b>태안수산</b>(대방어 분할·숙성)은 대방어 메뉴가 확인돼 '권역 밖 참고'에 넣었습니다(21분, 18:00 출발 18:21 도착).
       나머지 횟집(단지횟집·마구잡이수산·명량·환동수산·땜횟집·바다수산)은 <b>방어회(대방어) 취급을 전화로 확인</b>해 주세요. 확인되지 않은 것은 '확인 필요'·'전화 문의'로 적었습니다.
+      <h4>30분 안 대박 후보</h4>
+      20분 기준을 <b>30분</b>으로 넓혀 새로 찾은 태안읍 후보 5곳(<b>하은수산·경희횟집·반도수산·등대수산회집·덕수식당</b>)입니다. 이 중 <b>대방어 메뉴를 직접 확인한 곳은 없고</b>, 하은수산은 2024년 1월 방문기에 수조에 대방어가 있었다는 기록만 있어 '취급 확인 필요'로 두었습니다. 경희횟집·반도수산·등대수산회집은 방어회 취급을 전화로 확인해 주세요. <b>덕수식당</b>은 구글 4.5(605건)의 게국지·게장 한식으로 방어회는 팔지 않습니다(라스트오더 19:30).
+      30분을 1분 넘는 <b>막퍼주는횟집</b>(안면읍 백사장, 31분·방어회 100,000원 확인)과 마검포 선창횟집·바다횟집(33분), 안면도 방포항 승진횟집(4.7·28건, 43분)·대양횟집(겨울철 대방어 2인 110,000원, 43분), 모항항 갈매기수산(방어 1kg 30,000원, 40분), 원북 원북회센타(38분)는 30분 밖이라 이번 섹션에서 뺐습니다.
       <h4>바다수산 확인 결과</h4>
       카카오맵 '바다수산 태안' 두 곳은 <b>용도로 265-23</b>(수산물 판매, 041-673-0814, 네이버 ★4.58·리뷰 121, 주차 가능)과 <b>용도로 267</b>(수산물·건어물 소매 '채석포바다수산', 010-6348-0814)입니다. 네이버에는 식사형 <b>'바다수산 · 생선회'</b>가 <b>용도로 267-1</b>에 따로 있고 방문자 리뷰 11건이 있습니다(영업시간·전화번호 미등록).
       어느 곳이 지금 식사 가능한지, 방어회를 파는지는 확인되지 않아 <b>모두 "확인 필요"</b>로 표시했습니다. 2016년에 근흥면 횟집 신고가 폐업했다는 인허가 기록도 있어 현재 영업시간을 꼭 전화로 확인하세요.
@@ -545,7 +559,81 @@ const X = [
   }
 ];
 
-const CATCOLOR = {"횟집·대방어":"#16657f","횟집·별미":"#16657f","숙성회·룸":"#16657f","해물·회 코스":"#16657f","수산 직영 회집":"#16657f","생선회":"#16657f","연포 바다뷰 회집":"#16657f","수산물 판매":"#16657f","대방어 코스":"#16657f","수산 직영 식당":"#16657f","한식·고기":"#b4552d","고기·한식":"#b4552d"};
+/* ── 🙆 30분 안 대박 후보 (20분 기준을 30분으로 넓혀 새로 찾은 태안읍 5곳) ── */
+const B = [
+  {
+    id:"haeun", big:true, num:9, name:"하은수산", zone:"태안읍", cat:"횟집·활어회", badge:"6시내고향·생생정보",
+    addr:"태안읍 시장1길 34 (서부시장 · 남문리 170-4)", nq:"충남 태안군 태안읍 시장1길 34 하은수산",
+    tel:"041-675-4129", telRaw:"0416754129",
+    lat:36.7528671, lng:126.2960144, min:21, km:9.1,
+    rating:[3.6,17,"구글"], photo:"img/haeun.jpg", credit:"사진 Google Maps",
+    dinner:"ok", openTxt:"22:00까지 (확인 권장)", openCls:"",
+    group:true, reserve:true, parking:true,
+    tf:"check", tfTxt:"대방어 취급 확인 필요",
+    why:"KBS '6시내고향'(새조개 샤부샤부)과 '2TV 생생정보'(우럭젓국)에 나온 서부시장 횟집. 하은스페셜 활어회가 2인 55,000원·4인 100,000원으로 값이 착하고, 2024년 1월 현지 방문기에는 통큰회수산 바로 앞 이 집 수조에 대방어가 있었다고 적혀 있다.",
+    menus:[["하은스페셜 활어회 (2인)","55,000"],["하은스페셜 활어회 (4인)","100,000"],["우럭젓국","40,000"],["물회","20,000"]],
+    hours:"07:30–22:00 (식신 · 2022 방송자료 기준) · 전화 확인 권장",
+    note:"대방어는 2024년 방문기에 수조에 있던 것을 확인했을 뿐, 올겨울 메뉴·가격은 확인 필요. 통큰회수산 바로 옆이라 대방어를 같이 물어보기 좋다. 같은 이름 2호점은 시장2길 19-6."
+  },
+  {
+    id:"gyeonghee", big:true, num:10, name:"경희횟집", zone:"태안읍", cat:"현지인 횟집", badge:"공무원 단골 7회",
+    addr:"태안읍 시장4길 5 (동부시장)", nq:"충남 태안군 태안읍 시장4길 5 경희횟집",
+    tel:"041-674-4055", telRaw:"0416744055",
+    lat:36.7513174, lng:126.2979859, min:19, km:8.7,
+    rating:[3.3,3,"구글"], photo:"img/gyeonghee.jpg", credit:"사진 Google Maps",
+    dinner:"ok", openTxt:"22:00까지", openCls:"",
+    group:true, reserve:true, parking:true,
+    tf:"check", tfTxt:"방어회 확인 필요",
+    why:"태안군청 공무원이 2026년 3월까지 7차례 회식한 동부시장 현지인 횟집. 우럭·광어 70,000원, 농어·도미 80,000원으로 값이 착하고 22시까지 연다. 양념게장·갈치조림(15,000원)도 후기에 자주 나온다.",
+    menus:[["우럭·광어 (회)","70,000"],["농어·도미 (회)","80,000"],["우럭젓국 (중)","50,000"],["갈치조림","15,000"]],
+    hours:"매일 11:00–22:00 (공공데이터 · 리얼코리안이츠) · 전화 확인 권장",
+    note:"대방어 취급은 확인되지 않아 전화 문의. Google 평점은 3.3(3건)으로 표본이 적고, 현지인·공무원 단골이라는 기록이 더 눈에 띈다. 예약 없이 가면 자리가 없을 수 있음."
+  },
+  {
+    id:"bando", big:true, num:11, name:"반도수산", zone:"태안읍", cat:"횟집·한상차림", badge:"4인 한상 170,000",
+    addr:"태안읍 시장4길 29 (동부시장)", nq:"충남 태안군 태안읍 시장4길 29 반도수산",
+    tel:"041-672-7336", telRaw:"0416727336",
+    lat:36.7520329, lng:126.2986818, min:19, km:8.8,
+    rating:[5.0,1,"구글"], photo:"img/bando.jpg", credit:"사진 Google Maps",
+    dinner:"ok", openTxt:"21:00까지 (표기)", openCls:"",
+    group:true, reserve:false, parking:true,
+    tf:"check", tfTxt:"방어회 확인 필요",
+    why:"동부시장 안에서 회 두께가 두껍고 신선하다는 평을 받는 횟집. 회 2인 80,000원·4인 한상차림 170,000원으로 단체 상차림이 있고 대하소금구이·아나고구이도 낸다. 태안군청 업무추진비로도 한 번 결제된 곳.",
+    menus:[["한상차림 (4인)","170,000"],["회 (2인)","80,000"],["우럭매운탕 (중)","60,000"],["대하소금구이","전화 문의"]],
+    hours:"08:00–21:00 (Google 지도 표기) · 토요일 영업시간 전화 확인",
+    note:"Google 평점 5.0은 리뷰 1건뿐이라 참고용. 전화번호는 태안군청 동부시장 목록의 041-672-7336으로 적었으나 구글 지도에는 041-672-6373으로도 나옴. 방어회 취급은 전화 문의."
+  },
+  {
+    id:"deungdae", big:true, num:12, name:"등대수산회집", zone:"태안읍", cat:"동네 횟집", badge:"구글 ★5.0 (5건)",
+    addr:"태안읍 동문리 319-3 (중앙로 일대)", nq:"충남 태안군 태안읍 동문리 319-3 등대수산회집",
+    tel:"041-674-1355", telRaw:"0416741355",
+    lat:36.7522175, lng:126.3027111, min:20, km:8.8,
+    rating:[5.0,5,"구글"], photo:"img/deungdae.jpg", credit:"사진 Google Maps",
+    dinner:"ok", openTxt:"21:00까지", openCls:"",
+    group:false, reserve:false, parking:false,
+    tf:"check", tfTxt:"방어회 확인 필요",
+    why:"태안읍 동문리 골목의 작은 횟집. 구글 평점 5.0(5건)으로 만점이지만 리뷰가 적다. 11:00~21:00 영업하고 동문리·중앙로 상권 안이라 다른 후보와 묶어 비교하기 좋다.",
+    menus:[["모둠회·활어회","전화 문의"],["방어회(대방어)","전화 문의"],["매운탕","전화 문의"],["8인 단체","확인 필요"]],
+    hours:"매일 11:00–21:00 (Google 지도)",
+    note:"리뷰 5건뿐이라 평점만으로 믿기엔 표본이 작다. 메뉴·가격·대방어 취급·주차는 전화 확인 필요."
+  },
+  {
+    id:"deoksu", big:true, num:13, name:"덕수식당", zone:"태안읍", cat:"게국지·게장 한식", badge:"구글 ★4.5 (605건)",
+    addr:"태안읍 중앙로 133-8 (동문리 339-15)", nq:"충남 태안군 태안읍 중앙로 133-8 덕수식당",
+    tel:"041-675-6878", telRaw:"0416756878",
+    lat:36.7517528, lng:126.3031785, min:19, km:8.8,
+    rating:[4.5,605,"구글"], photo:"img/deoksu.jpg", credit:"사진 Google Maps",
+    dinner:"tight", dinnerTxt:"20:30 마감", openTxt:"20:30 마감 · 라스트오더 19:30", openCls:"tight",
+    group:true, reserve:true, parking:true,
+    tf:"other", tfTxt:"횟집 아님 · 게국지·게장",
+    why:"태안 시내에서 구글 평점 4.5·리뷰 605건으로 가장 눈에 띄는 해물 한식. 게국지·게장 백반·갈치찌개가 대표로, 방어회는 없고 게 요리를 제대로 먹는 선택지다. 주말 점심은 대기가 길어 이른 저녁이 낫다.",
+    menus:[["게장백반","33,000"],["게국지","17,000"],["갈치찌개 (소)","40,000"],["우럭젓국 (소)","40,000"]],
+    hours:"매일 10:30–20:30 · 브레이크 15:30–17:30 · 라스트오더 19:30 · 수요일 휴무",
+    note:"18:00 출발 → 18:19 도착이면 20:30 마감까지 약 2시간 10분이지만 라스트오더가 19:30이라 여유가 거의 없다. 방어회를 파는 곳이 아니라 대안용."
+  }
+];
+
+const CATCOLOR = {"횟집·대방어":"#16657f","횟집·별미":"#16657f","숙성회·룸":"#16657f","해물·회 코스":"#16657f","수산 직영 회집":"#16657f","생선회":"#16657f","연포 바다뷰 회집":"#16657f","수산물 판매":"#16657f","대방어 코스":"#16657f","수산 직영 식당":"#16657f","한식·고기":"#b4552d","고기·한식":"#b4552d","횟집·활어회":"#16657f","현지인 횟집":"#16657f","횟집·한상차림":"#16657f","동네 횟집":"#16657f","게국지·게장 한식":"#b4552d"};
 
 /* 지도 링크 — 상호명만 넣으면 엉뚱한 지역이 잡혀 '태안'을 붙인다 (이름에 이미 태안이 있으면 그대로) */
 function linkName(name){ return (name.includes("태안") || name.includes("(")) ? name : "태안 " + name; }
@@ -554,7 +642,7 @@ function kakaoLink(name, lat, lng){
   return "https://map.kakao.com/link/from/" + encodeURIComponent("솔라고CC") + "," + CC.lat + "," + CC.lng +
          "/to/" + encodeURIComponent(linkName(name)) + "," + lat + "," + lng;
 }
-[...R,...X].forEach(r=>{
+[...R,...X,...B].forEach(r=>{
   r.color = CATCOLOR[r.cat] || "#4d565f";
   r.nmap = r.nq ? "https://map.naver.com/p/search/" + encodeURIComponent(r.nq) : naverLink(r.name);
   r.kakao = kakaoLink(r.name.replace(/\s*\(.*\)\s*/,""), r.lat, r.lng);
@@ -568,11 +656,11 @@ const $ = s=>document.querySelector(s);
 
 function dinnerTag(r){
   if(r.dinner==="unknown") return "";
-  if(r.dinner==="tight") return '<span class="tag tight">20시 마감</span>';
+  if(r.dinner==="tight") return `<span class="tag tight">${r.dinnerTxt || "20시 마감"}</span>`;
   return '<span class="tag dinner">저녁 가능</span>';
 }
 function tfTag(r){
-  const cls = r.tf==="ok" ? "bangeo" : r.tf==="meat" ? "meat" : "check";
+  const cls = r.tf==="ok" ? "bangeo" : r.tf==="meat" ? "meat" : r.tf==="other" ? "" : "check";
   return `<span class="tag ${cls}">${r.tfTxt}</span>`;
 }
 function ratingTxt(r){
@@ -588,13 +676,13 @@ function cardHTML(r){
     ? `<img src="${r.photo}" alt="${r.name} 사진" loading="lazy" decoding="async">${r.credit?`<span class="credit">${r.credit}</span>`:""}`
     : `<div class="noimg">등록된 사진 없음<br>${r.out?"확인 필요":"현장 사진으로 확인해 주세요"}</div>`;
   const menus = r.menus.slice(0,4).map(m=>`<div><span>${m[0]}</span><span>${m[1]}</span></div>`).join("");
-  const num = r.out ? `<span class="num ref">참고</span>` : `<span class="num">${r.num}</span>`;
+  const num = r.out ? `<span class="num ref">참고</span>` : `<span class="num${r.big?" big":""}">${r.num}</span>`;
   const zn = `<span class="zn${r.out?" out":""}">${r.out ? r.zone + " · " + r.min + "분" : r.zone}</span>`;
   const callBtn = r.telRaw
       ? `<a class="call" href="tel:${r.telRaw}">☎ 전화</a>`
       : `<span class="off">☎ 번호 미등록</span>`;
   return `
-  <article class="card${r.out?" refcard":""}" id="c-${r.id}">
+  <article class="card${r.out?" refcard":""}${r.big?" bigcard":""}" id="c-${r.id}">
     <div class="cm">${media}
       ${num}
       ${zn}
@@ -642,26 +730,28 @@ function sortRows(rows){
   return rows;
 }
 function filteredMain(){ return sortRows(R.filter(pass)); }
+function filteredBig(){ return sortRows(B.filter(pass)); }
 function filteredRef(){ return sortRows(X.filter(pass)); }
 
 function bindCards(){
   document.querySelectorAll(".card").forEach(c=>{
     c.addEventListener("click", e=>{
       if(e.target.closest("a")) return;
-      const r = [...R,...X].find(x=>x.id===c.id.slice(2));
+      const r = [...R,...X,...B].find(x=>x.id===c.id.slice(2));
       if(r) window.open(r.nmap, "_blank", "noopener");
     });
   });
 }
 
 function render(){
-  const main = filteredMain(), ref = filteredRef();
+  const main = filteredMain(), big = filteredBig(), ref = filteredRef();
   const mainEmpty = state.zone==="남면"
     ? '남면은 20분 안에 확인된 방어회·고기집이 없습니다.<br>마검포·몽산포 횟집은 33~34분(권역 밖)입니다.'
     : '조건에 맞는 곳이 없습니다.<br>권역이나 필터를 하나 풀어 보세요.';
   $("#list").innerHTML = main.length ? main.map(cardHTML).join("") : `<div class="empty">${mainEmpty}</div>`;
+  $("#bigList").innerHTML = big.length ? big.map(cardHTML).join("") : `<div class="empty">조건에 맞는 30분 안 후보가 없습니다.</div>`;
   $("#refList").innerHTML = ref.length ? ref.map(cardHTML).join("") : `<div class="empty">조건에 맞는 권역 밖 참고가 없습니다.</div>`;
-  $("#count").innerHTML = `<b>${main.length + ref.length}</b>곳 표시 중 · 20분 안 <b>${main.length}</b>`;
+  $("#count").innerHTML = `<b>${main.length + big.length + ref.length}</b>곳 표시 중 · 20분 안 <b>${main.length}</b> · 30분 후보 <b>${big.length}</b>`;
   bindCards();
 }
 
@@ -746,7 +836,7 @@ function showToast(msg){
 
 /* 필터에 가려둔 카드라도 약도에서 고르면 필터를 풀고 그 카드로 스크롤 + 반짝 */
 function jumpToCard(id){
-  if(!filteredMain().some(r=>r.id===id) && !filteredRef().some(r=>r.id===id)){
+  if(!filteredMain().some(r=>r.id===id) && !filteredBig().some(r=>r.id===id) && !filteredRef().some(r=>r.id===id)){
     state.zone = "all"; state.q = "";
     state.flags = {bangeo:false, meat:false, parking:false};
     $("#q").value = "";
