@@ -185,4 +185,15 @@ window.SITES = [
     tags: [],
     added: "2026-12-07"
   },
+  {
+    url: "https://sudc1.github.io/hub/taean-bangeo/",
+    title: "솔라고 라운딩후 방어회·고기",
+    category: "개인",
+    status: "운영",
+    audience: "공개",
+    platform: "GitHub Pages",
+    desc: "태안 솔라고CC 20분 안 방어회·횟집·고기 저녁 — 2026-12-19(토) 18:00 출발 TMAP 기준",
+    tags: ["골프", "태안", "방어회", "맛집"],
+    added: "2026-12-19"
+  },
 ];
