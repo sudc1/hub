@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>장안구민회관 하루 운영 체험 · 수원도시공사 3D 시범판</title>
+<meta name="description" content="수원도시공사 장안구민회관을 3D 미니어처로 돌려 보고 접수·점검·안전·주차 네 가지 미션으로 하루 운영을 체험하는 시범판">
+<meta name="theme-color" content="#0b2c5e">
+<link rel="icon" type="image/png" href="assets/sudc-symbol.png">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/app/main.js"></script>
+</head>
+<body>
+<div id="app">
+
+  <header class="topbar">
+    <a class="brand" href="https://sudc1.github.io/hub/" aria-label="수원도시공사">
+      <img class="ci" src="assets/sudc-logo.png" alt="수원도시공사 SUWON URBAN DEVELOPMENT CORPORATION">
+    </a>
+    <div class="title">
+      <h1>장안구민회관 <em>하루 운영 체험</em></h1>
+      <p>수원도시공사 장안구민회관 · 3D 시범판</p>
+    </div>
+    <div class="tools">
+      <button id="btnBook" class="tool" type="button" aria-label="사업 도감 열기"><span class="i">📚</span><span class="t">사업 도감</span><b id="bookCount">0/4</b></button>
+      <button id="btnSound" class="tool" type="button" aria-label="소리 켜기/끄기" aria-pressed="true"><span class="i" id="soundIcon">🔊</span><span class="t" id="soundText">소리 켜짐</span></button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <canvas id="gl" aria-label="장안구민회관 3D 미니어처. 끌어서 회전하고 구역을 눌러 보세요."></canvas>
+    <div id="fallback" class="fallback hidden" aria-label="장안구민회관 구역 지도"></div>
+
+    <div id="timebar" class="timebar" aria-label="하루 진행 상황"></div>
+
+    <div id="pins" class="pins"></div>
+    <div id="hint" class="hint">🖱️ 끌어서 회전 · <span class="long">휠/두 손가락으로 </span>확대 · 구역을 눌러 보세요</div>
+
+    <section id="panel" class="panel" aria-live="polite"></section>
+
+    <div id="mentor" class="mentor" aria-live="polite">
+      <div class="face" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><circle cx="32" cy="35" r="22" fill="#fff3d6"/><path d="M10 31c2-14 12-23 22-23s20 9 22 23c-6-4-14-6-22-6s-16 2-22 6z" fill="#2b8ce0"/><path d="M22 11c3-3 7-4 10-4s7 1 10 4" stroke="#8fd0ff" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="32" cy="8" r="3.6" fill="#ffd54a"/><circle cx="24" cy="37" r="3.4" fill="#1b2a44"/><circle cx="40" cy="37" r="3.4" fill="#1b2a44"/><circle cx="25.2" cy="35.8" r="1.1" fill="#fff"/><circle cx="41.2" cy="35.8" r="1.1" fill="#fff"/><circle cx="18.6" cy="44" r="3.6" fill="#ffb3a7" opacity=".85"/><circle cx="45.4" cy="44" r="3.6" fill="#ffb3a7" opacity=".85"/><path d="M27 44c2 3 8 3 10 0" stroke="#1b2a44" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
+      </div>
+      <div class="bubble"><b>장안이</b><span id="mentorText">안녕하세요! 장안구민회관 안내 도우미 장안이예요.</span></div>
+    </div>
+  </main>
+
+  <!-- 시작 화면 -->
+  <div id="start" class="overlay">
+    <div class="card start-card" role="dialog" aria-labelledby="startTitle">
+      <img class="mark" src="assets/sudc-logo.png" alt="수원도시공사 SUWON URBAN DEVELOPMENT CORPORATION">
+      <span class="pill">3D 시범판 · 체험형</span>
+      <h2 id="startTitle">장안구민회관<br>하루 운영 체험</h2>
+      <p class="lead">회관을 한 바퀴 돌며 <b>접수 · 점검 · 안전 · 주차</b> 네 가지 미션으로<br>장안구민회관의 하루 운영을 경험해 보세요.</p>
+      <div class="feat">
+        <div><i>🏢</i>1층 로비<br>강좌 접수</div>
+        <div><i>🏊</i>수영장<br>생활체육 점검</div>
+        <div><i>🧯</i>안전 점검<br>패트롤</div>
+        <div><i>🅿️</i>주차 안내<br>시민 의견</div>
+      </div>
+      <div class="meta"><span>⏱️ 약 3분</span><span>📱 PC·모바일</span><span>🔊 효과음</span></div>
+      <button id="btnStart" class="primary" type="button">체험 시작 <span aria-hidden="true">→</span></button>
+      <p class="fine">시범판입니다. 프로그램·수치·안내 내용은 실제 운영과 다를 수 있는 <b>체험용 예시</b>이며, 진행 상황은 이 브라우저에만 저장됩니다.</p>
+      <p id="bootMsg" hidden>화면을 불러오지 못하고 있어요. 잠시 뒤 다시 열거나, https 주소(https://sudc1.github.io/hub/jangan-sim/)로 접속해 주세요.</p>
+    </div>
+  </div>
+
+  <!-- 결과 화면 -->
+  <div id="result" class="overlay hidden">
+    <div class="card result-card" role="dialog" aria-labelledby="resultTitle"></div>
+  </div>
+
+  <!-- 사업 도감 -->
+  <div id="scrim" class="scrim hidden"></div>
+  <aside id="book" class="drawer" aria-label="사업 도감">
+    <div class="dr-head">
+      <h2>📚 사업 도감 <b id="drCount">0/4</b></h2>
+      <button id="btnBookClose" class="p-close" type="button" aria-label="사업 도감 닫기">✕</button>
+    </div>
+    <div class="dr-body">
+      <p class="dr-lead">미션을 마치면 <b>실제 장안구민회관은 이런 일을 해요</b> 카드가 열립니다. (체험용 요약)</p>
+      <div id="bookList"></div>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast" role="status"></div>
+</div>
+
+<script>
+/* 모듈을 아직 불러오지 못했을 때 안내 (file:// 로 열거나 네트워크가 막힌 경우) */
+window.__janganBoot = setTimeout(function(){
+  if (!window.__janganReady) { var m = document.getElementById('bootMsg'); if (m) m.hidden = false; }
+}, 7000);
+</script>
+</body>
+</html>
