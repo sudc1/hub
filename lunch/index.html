@@ -160,7 +160,7 @@
   .rec-stats{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
   .chipstat{font-size:13.5px; font-weight:800; padding:5px 10px; border-radius:999px}
   .chipstat.got{background:var(--blue-bg); color:var(--blue)}
-  .chipstat.owe{background:var(--red-bg); color:var(--red)}
+  .chipstat.due{background:var(--red-bg); color:var(--red)}
   .chipstat.paid{background:var(--green-bg); color:var(--green)}
   .rec-acts{display:flex; gap:8px; margin-top:12px}
   .act{flex:1; min-height:48px; border-radius:14px; font-size:15.5px; font-weight:800; border:1.5px solid transparent;
@@ -733,7 +733,7 @@
         chips = '<span class="chipstat paid">완납 ✓ ' + fmtNum(st.paid) + '원 받음</span>';
       } else {
         chips = (st.paid > 0 ? '<span class="chipstat got">받음 ' + fmtNum(st.paid) + '원</span>' : '')
-              + '<span class="chipstat owe">못 받음 ' + fmtNum(st.unpaid) + '원 · ' + st.unpaidCount + '명</span>';
+              + '<span class="chipstat due">못 받음 ' + fmtNum(st.unpaid) + '원 · ' + st.unpaidCount + '명</span>';
       }
 
       var sharesHtml = r.shares.map(function(s, idx){
