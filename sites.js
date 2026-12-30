@@ -185,15 +185,4 @@ window.SITES = [
     tags: [],
     added: "2026-12-07"
   },
-  {
-    url: "https://sudc1.github.io/hub/lunch/?v=953b3af",
-    title: "점심값 정산",
-    category: "업무관리",
-    status: "테스트",
-    audience: "내부",
-    platform: "GitHub Pages",
-    desc: "한 사람이 낸 점심값을 N빵으로 나눠 청구·정산하는 장부(샘플)",
-    tags: ["점심", "정산", "N빵"],
-    added: "2026-12-30"
-  },
 ];
