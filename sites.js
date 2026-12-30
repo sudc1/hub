@@ -186,7 +186,7 @@ window.SITES = [
     added: "2026-12-07"
   },
   {
-    url: "https://sudc1.github.io/hub/lunch/?v=4020c5f",
+    url: "https://sudc1.github.io/hub/lunch/?v=c8d5a44",
     title: "점심값 정산",
     category: "업무관리",
     status: "테스트",
