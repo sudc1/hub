@@ -57,8 +57,8 @@
                     box-shadow:0 0 0 4px rgba(190,24,93,.18); animation:pulse 1.8s infinite}
   @keyframes pulse{50%{box-shadow:0 0 0 9px rgba(190,24,93,0)}}
   .hero{margin:0 0 16px}
-  .hero h1{font-family:"Jua","Pretendard","Malgun Gothic",sans-serif; font-size:clamp(33px,8.4vw,46px);
-           line-height:1.08; font-weight:800; letter-spacing:-.8px; margin-bottom:6px}
+  .hero h1{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,-apple-system,sans-serif;
+           font-size:clamp(33px,8.4vw,46px); line-height:1.08; font-weight:900; letter-spacing:-1.2px; margin-bottom:6px}
   .hero h1 .grad{background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent}
   .hero p{color:var(--sub); font-size:16px; line-height:1.5; font-weight:600}
 
@@ -132,9 +132,9 @@
        text-align:left; transition:transform .12s, background .15s}
   .owe:active{transform:scale(.985)}
   .owe.done{background:#f2f8f4; border-color:#cfe6d8}
-  .owe-txt{font-size:16px; font-weight:600; line-height:1.35; color:var(--ink)}
+  .owe-txt{font-size:16px; font-weight:600; line-height:1.35; color:var(--ink); word-break:keep-all; overflow-wrap:anywhere}
   .owe-txt b{font-weight:900}
-  .owe-txt small{color:var(--muted); font-weight:700; font-size:13px}
+  .owe-txt small{color:var(--muted); font-weight:700; font-size:13px; white-space:nowrap}
   .owe.done .owe-txt{color:#52645a}
   .owe.done .done-txt{font-style:normal; font-size:12.5px; font-weight:800; color:var(--green); background:var(--green-bg);
                       border-radius:999px; padding:1px 7px; margin-left:4px}
@@ -355,7 +355,7 @@
 
     <section class="card reveal d3" aria-labelledby="recTitle">
       <div class="sec-head">
-        <h2 id="recTitle">🍽 점심 기록</h2>
+        <h2 id="recTitle">🍜 점심 기록</h2>
         <span class="count" id="recCount">0건</span>
       </div>
       <div id="recordList"></div>
@@ -620,8 +620,8 @@
     setNum($('sumReceive'), t.receive);
     setNum($('sumPay'), t.pay);
     $('sumMonthSub').textContent = t.monthCount + '번의 점심 · 전체 기록 ' + state.records.length + '건';
-    $('recvNote').textContent = t.meName ? (t.meName + '님이 받을 돈 · ' + t.receiveCount + '건') : '팀원을 먼저 추가해 주세요';
-    $('payNote').textContent = t.meName ? (t.meName + '님이 낼 돈 · ' + t.payCount + '건') : '—';
+    $('recvNote').textContent = t.meName ? (t.meName + ' · ' + t.receiveCount + '건') : '팀원을 먼저 추가해 주세요';
+    $('payNote').textContent = t.meName ? (t.meName + ' · ' + t.payCount + '건') : '—';
     var sel = $('meSelect');
     var me = getMe();
     sel.innerHTML = state.members.length
@@ -676,13 +676,13 @@
         var done = g.unpaid === 0;
         var text;
         if (done){
-          text = '<b>' + esc(g.payer) + '님</b>께 ' + fmtNum(g.paid) + '원 <em class="done-txt">받음</em>';
+          text = '<b>' + esc(g.payer) + '님</b>께 ' + fmtNum(g.paid) + '원';
         } else if (g.paid > 0){
           text = '<b>' + esc(g.payer) + '님</b>께 ' + fmtNum(total) + '원 중 <b>' + fmtNum(g.unpaid) + '원</b> 미납';
         } else {
           text = '<b>' + esc(g.payer) + '님</b>께 <b>' + fmtNum(g.unpaid) + '원</b>';
         }
-        if (g.refs.length > 1) text += ' <small>' + g.refs.length + '건</small>';
+        if (g.refs.length > 1) text += ' <small>· ' + g.refs.length + '건</small>';
         return '<button type="button" class="owe' + (done ? ' done' : '') + '" data-act="toggle-group" '
              + 'data-debtor="' + esc(name) + '" data-payer="' + esc(g.payer) + '" aria-pressed="' + done + '" '
              + 'aria-label="' + esc(name) + ' → ' + esc(g.payer) + ' ' + fmtNum(done ? g.paid : g.unpaid) + '원 받음 처리">'
