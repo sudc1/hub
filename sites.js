@@ -185,4 +185,15 @@ window.SITES = [
     tags: [],
     added: "2026-12-07"
   },
+  {
+    url: "https://tteokguk-card.vercel.app/",
+    title: "떡국 카드 (새해 인사)",
+    category: "홍보",
+    status: "운영",
+    audience: "공개",
+    platform: "Vercel",
+    desc: "보자기를 풀면 새해 편지가 나오는 카드 — 이름을 넣어 만들고 짧은 주소로 보내기",
+    tags: ["새해", "카드"],
+    added: "2026-12-31"
+  },
 ];
